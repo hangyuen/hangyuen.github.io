@@ -198,9 +198,15 @@
   .icon:hover .icon-box{
     transform:translateY(-4px) scale(1.04);
   }
+  /* SELECTED — like a selected icon on the Mac desktop: a soft rounded
+     plate sits around the icon (a little bigger than it, with its own
+     rounded corners) and the name turns into a blue pill with white text.
+     The face itself is left untouched. */
+  :root{ --sel-plate: rgba(255,255,255,0.16); --sel-pill:#0a84ff; }
+  html[data-theme="white"]{ --sel-plate: rgba(0,0,0,0.10); --sel-pill:#0071e3; }
+  .icon-box{ transition:transform 0.2s ease, background 0.35s ease, box-shadow 0.2s ease; }
   .icon.selected .icon-box{
-    background:linear-gradient(145deg, rgba(142,142,147,0.30), rgba(142,142,147,0.14));
-    box-shadow:0 0 0 3px rgba(142,142,147,0.85), 0 10px 24px rgba(0,0,0,0.12);
+    box-shadow:0 0 0 clamp(3px, 0.35vw, 6px) var(--sel-plate), var(--icon-box-shadow);
   }
   .icon-label{
     font-size:clamp(11px, 1.1vw, 15px);
@@ -213,8 +219,8 @@
     transition:background 0.15s ease, color 0.15s ease;
   }
   .icon.selected .icon-label{
-    background:rgba(142,142,147,0.35);
-    color:#0a84ff;
+    background:var(--sel-pill);
+    color:#ffffff;
     text-shadow:none;
   }
 
@@ -2687,6 +2693,81 @@
     .story-readtime{ opacity:1; transform:none; }
     .story-overlay.open .story-readtime{ animation:none; }
   }
+
+  /* HOVER OVERLAYS — 1982 Benz (car), ISU Graduate College (click ripple)
+     and Game Design (gamepad). Drawn as simple overlays on top of the face,
+     so the old in-SVG effects for these three are switched off. Car and
+     gamepad flip with the theme: white on black, black on white. */
+  .face-svg .fx-car, .face-svg .fx-note, .face-svg .fx-pad{ display:none !important; }
+  .icon-box{ position:relative; }
+  :root{
+    --hfx-body:#f5f5f7;
+    --hfx-detail:#1d1d1f;
+    --hfx-shadow:drop-shadow(0 1px 2px rgba(0,0,0,0.55));
+  }
+  html[data-theme="white"]{
+    --hfx-body:#1d1d1f;
+    --hfx-detail:#ffffff;
+    --hfx-shadow:drop-shadow(0 1px 2px rgba(255,255,255,0.75));
+  }
+  .hfx{ position:absolute; inset:0; pointer-events:none; overflow:hidden; border-radius:inherit; z-index:1; opacity:0; transition:opacity 0.2s ease; }
+  .icon.hovering .hfx{ opacity:1; }
+  .hfx svg{ display:block; width:100%; height:auto; overflow:visible; }
+  .hfx .b{ fill:var(--hfx-body); }
+  .hfx .d{ fill:var(--hfx-detail); }
+
+  /* 1982 Benz — a simple solid car drives across, puffing exhaust */
+  .hfx-car .car{ position:absolute; left:0; bottom:7%; width:48%; filter:var(--hfx-shadow); transform:translateX(-120%); }
+  .icon.hovering .hfx-car .car{ animation:hfxDrive 3s linear infinite; }
+  .icon.hovering .hfx-car .car svg{ animation:hfxBounce 0.32s ease-in-out infinite; }
+  @keyframes hfxDrive{ from{ transform:translateX(-120%); } to{ transform:translateX(230%); } }
+  @keyframes hfxBounce{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5%); } }
+  .hfx-car .puff{ position:absolute; left:-2%; bottom:14%; width:14%; aspect-ratio:1; border-radius:50%; background:#8e8e93; opacity:0; }
+  .icon.hovering .hfx-car .puff{ animation:hfxPuff 0.9s ease-out infinite; }
+  .icon.hovering .hfx-car .puff.q2{ animation-delay:0.3s; }
+  .icon.hovering .hfx-car .puff.q3{ animation-delay:0.6s; }
+  @keyframes hfxPuff{
+    0%   { opacity:0.8; transform:translate(0,0) scale(0.4); }
+    100% { opacity:0; transform:translate(-170%,-60%) scale(1.3); }
+  }
+
+  /* ISU Graduate College — a cursor taps the face and sends out a
+     ripple. Both follow the theme: white on black, black on white. */
+  .hfx-click .cur{ position:absolute; left:60%; top:58%; width:24%; filter:var(--hfx-shadow); transform:translate(18%,22%); }
+  .hfx-click .cur path{ stroke:var(--hfx-detail); stroke-width:2.5; stroke-linejoin:round; }
+  .icon.hovering .hfx-click .cur{ animation:hfxTap 1.6s ease-in-out infinite; }
+  @keyframes hfxTap{
+    0%,100% { transform:translate(18%,22%); }
+    40%     { transform:translate(0,0); }
+    50%     { transform:translate(0,0) scale(0.86); }
+    60%     { transform:translate(0,0); }
+  }
+  .hfx-click .ring{ position:absolute; left:61%; top:59%; width:40%; margin:-20% 0 0 -20%; overflow:visible; }
+  .hfx-click .ring circle{ fill:none; stroke:var(--hfx-body); stroke-width:4; transform-box:fill-box; filter:var(--hfx-shadow); transform-origin:center; opacity:0; }
+  .icon.hovering .hfx-click .ring circle{ animation:hfxRipple 1.6s ease-out infinite; }
+  @keyframes hfxRipple{
+    0%,45% { opacity:0; transform:scale(0.3); }
+    50%    { opacity:1; transform:scale(0.4); }
+    100%   { opacity:0; transform:scale(1.25); }
+  }
+
+  /* Game Design — a simple solid gamepad pops up and gently bobs */
+  .hfx-pad .pad{ position:absolute; right:7%; bottom:7%; width:46%; filter:var(--hfx-shadow); opacity:0; transform:translateY(40%) scale(0.4); }
+  .icon.hovering .hfx-pad .pad{
+    animation:hfxPadIn 0.45s cubic-bezier(0.34, 1.5, 0.64, 1) forwards, hfxPadBob 1.6s ease-in-out 0.45s infinite;
+  }
+  @keyframes hfxPadIn{ to{ opacity:1; transform:translateY(0) rotate(-4deg); } }
+  @keyframes hfxPadBob{
+    0%,100% { opacity:1; transform:translateY(0) rotate(-4deg); }
+    50%     { opacity:1; transform:translateY(-8%) rotate(4deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .hfx *, .hfx svg{ animation:none !important; }
+    .icon.hovering .hfx-car .car{ transform:translateX(50%); }
+    .icon.hovering .hfx-pad .pad{ opacity:1; transform:none; }
+    .icon.hovering .hfx-click .ring circle{ opacity:1; transform:scale(0.8); }
+  }
 </style>
 </head>
 <body>
@@ -2738,7 +2819,7 @@
   </div>
   <div class="icon p3" data-project="cm">
     <div class="icon-float">
-      <div class="icon-box"><img src="assets/faces/cg.svg" alt="1982 Benz (Computer Graphics)"></div>
+      <div class="icon-box"><img src="assets/faces/cg.svg" alt="1982 Benz (Computer Graphics)"><div class="hfx hfx-car" aria-hidden="true"><div class="car"><span class="puff"></span><span class="puff q2"></span><span class="puff q3"></span><svg viewBox="0 0 100 46"><path class="b" d="M9 36 C6 36 5 34 5 31 C5 26 8 24 13 23 L23 21 C28 14 33 10 42 10 L60 10 C67 10 72 14 77 21 L87 23 C93 24 95 27 95 31 C95 34 94 36 91 36 Z"/><path class="d" d="M30 21 C33 15.5 37 13.5 43 13.5 L48.5 13.5 L48.5 21 Z"/><path class="d" d="M52.5 13.5 L60 13.5 C65 13.5 68.5 16 71.5 21 L52.5 21 Z"/><circle class="b" cx="26" cy="36" r="9.5"/><circle class="b" cx="74" cy="36" r="9.5"/><circle class="d" cx="26" cy="36" r="5.5"/><circle class="d" cx="74" cy="36" r="5.5"/></svg></div></div></div>
       <div class="icon-label">1982 Benz (Computer Graphics)</div>
     </div>
   </div>
@@ -2762,13 +2843,13 @@
   </div>
   <div class="icon p7" data-project="ux">
     <div class="icon-float">
-      <div class="icon-box"><img src="assets/faces/ux.svg" alt="ISU Graduate College (UX Research)"></div>
+      <div class="icon-box"><img src="assets/faces/ux.svg" alt="ISU Graduate College (UX Research)"><div class="hfx hfx-click" aria-hidden="true"><svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/></svg><svg class="cur" viewBox="0 0 30 40"><path class="b" d="M3 2 L3 32 L11 25 L16 37 L22 34 L17 23 L27 23 Z"/></svg></div></div>
       <div class="icon-label">ISU Graduate College (UX Research)</div>
     </div>
   </div>
   <div class="icon p8" data-project="game">
     <div class="icon-float">
-      <div class="icon-box"><img src="assets/faces/game.svg" alt="Game Design"></div>
+      <div class="icon-box"><img src="assets/faces/game.svg" alt="Game Design"><div class="hfx hfx-pad" aria-hidden="true"><div class="pad"><svg viewBox="0 0 100 72"><path class="b" d="M28 6 C20 6 14 10 12 20 L6 50 C4 62 10 68 18 68 C24 68 28 62 34 54 C36 51 38 50 42 50 L58 50 C62 50 64 51 66 54 C72 62 76 68 82 68 C90 68 96 62 94 50 L88 20 C86 10 80 6 72 6 C66 6 62 9 56 9 L44 9 C38 9 34 6 28 6 Z"/><rect class="d" x="18" y="25.5" width="19" height="7" rx="3.5"/><rect class="d" x="24" y="19.5" width="7" height="19" rx="3.5"/><circle class="d" cx="71" cy="23" r="5.5"/><circle class="d" cx="62" cy="35" r="5.5"/></svg></div></div></div>
       <div class="icon-label">Game Design</div>
     </div>
   </div>
@@ -3585,8 +3666,8 @@
   <div class="story-content">
     <div class="story-hero">
       <div class="story-eyebrow">Game Design</div>
-      <h1>Game Design</h1>
-      <p class="story-tagline">Project coming soon.</p>
+      <h1>Project Title</h1>
+      <p class="story-tagline">This section is under development. New game projects will show up here soon.</p>
     </div>
   </div>
   </div>
@@ -3807,6 +3888,12 @@
     icon.addEventListener('pointerup', endDrag);
     icon.addEventListener('pointercancel', endDrag);
 
+  });
+
+  // coming back from Digital Works or 1982 Benz (browser Back button):
+  // clear any icon left selected from before leaving
+  window.addEventListener('pageshow', () => {
+    icons.forEach(i => i.classList.remove('selected', 'hovering'));
   });
 
   // clicking empty stage area deselects all icons
@@ -4376,7 +4463,7 @@
     },
     'game': {
       title: 'Game Design',
-      desc: 'Placeholder: add the game project description here.'
+      desc: 'This section is under development. New game projects will show up here soon.'
     },
     'publications': {
       title: 'Publications',
