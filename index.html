@@ -36,7 +36,10 @@
     --icon-box-grad-2: #333335;
     --icon-box-alt-grad-1: #3a3a3c;
     --icon-box-alt-grad-2: #242426;
-    --icon-box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    /* dark theme: a faint light hairline traces the rounded edge (on dark
+       backgrounds light separates, shadow alone disappears), plus a deeper
+       floating shadow */
+    --icon-box-shadow: 0 0 0 0.5px rgba(255,255,255,0.10), 0 14px 30px rgba(0,0,0,0.5);
   }
 
   html[data-theme="white"]{
@@ -597,6 +600,19 @@
     display:none;
   }
   .onboard-avatar.visible{ display:block; }
+  /* intro step: the cartoon portrait from Voyage peeks up from the
+     card's bottom edge, centered, rounded only on top */
+  .onboard-face{
+    display:none;
+    width:72px;
+    height:72px;
+    margin:20px auto -22px;   /* -22px = the card's bottom padding */
+    border-radius:18px 18px 0 0;
+    overflow:hidden;
+  }
+  .onboard-face.visible{ display:block; }
+  .onboard-face img,
+  .onboard-face svg{ width:100%; height:100%; object-fit:cover; display:block; }
   .onboard-step-label{
     font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", 'Inter', sans-serif;
     font-size:12px;
@@ -690,6 +706,7 @@
 
   @media (max-width:640px){
     .onboard-tip{ top:60px; right:14px; width:calc(100vw - 28px); max-width:320px; padding:20px 20px 18px; }
+    .onboard-face{ width:58px; height:58px; margin-bottom:-18px; border-radius:14px 14px 0 0; }
   }
 
   /* ABOUT ME MODAL */
@@ -2756,7 +2773,7 @@
   /* WHITE THEME CONTRAST — gives the light theme the same steps of
      light and dark the black theme gets from its photo and shadows:
      a toned page, brighter glass on top, deeper icon shadows, crisp
-     labels, pure-white popups and a clearer selection ring. */
+     labels, soft off-white popups and a clearer selection ring. */
   html[data-theme="white"]{
     --stage-bg:#ebebed;
     --theme-switch-bg: rgba(255,255,255,0.86);
@@ -2767,7 +2784,8 @@
     --dock-shadow: 0 12px 32px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.06);
     --icon-box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 10px 24px rgba(0,0,0,0.16);
     --icon-label-shadow: none;
-    --story-sheet:#ffffff;
+    --story-sheet:#fbfbfd;   /* soft Apple off-white, not pure white */
+    --story-card:#f2f2f4;
     --sel-ring: rgba(0,0,0,0.35);
   }
   html[data-theme="white"] body.is-focused .stage{ filter:brightness(0.92); }
@@ -2796,7 +2814,6 @@
 <!-- ONBOARDING TIP — short first-visit walkthrough: theme switcher, project
      icons, dock. Skippable at any step, remembers it's been seen. -->
 <div class="onboard-tip" id="onboardTip" role="dialog" aria-live="polite">
-  <img class="onboard-avatar visible" id="onboardAvatar" src="assets/hangyuan.jpg" alt="Hang Yuan">
   <div class="onboard-step-label" id="onboardStepLabel"></div>
   <div class="onboard-title" id="onboardTitle">Hey, I'm Hang!</div>
   <div class="onboard-desc" id="onboardDesc">Thanks for stopping by, let's take a quick look around.</div>
@@ -2810,6 +2827,11 @@
       <button type="button" class="onboard-skip" id="onboardSkip">Skip</button>
       <button type="button" class="onboard-next" id="onboardNext">Get Started</button>
     </div>
+  </div>
+  <!-- cartoon portrait (same one as in Voyage), standing at the bottom
+       edge of the card on the intro step only -->
+  <div class="onboard-face visible" id="onboardAvatar">
+    <img src="assets/faces/hy.svg" alt="Hang Yuan illustrated portrait" data-live-face>
   </div>
 </div>
 
