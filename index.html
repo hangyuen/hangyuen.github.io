@@ -198,15 +198,17 @@
   .icon:hover .icon-box{
     transform:translateY(-4px) scale(1.04);
   }
-  /* SELECTED — a thin ring that follows the icon's own rounded border,
-     with a small gap of page color in between (like Apple's focus ring),
-     and the name turns into a blue pill with white text. The face itself
-     is left untouched. */
+  /* SELECTED — no ring around the icon; the name turns into a blue
+     pill with white text. */
   :root{ --sel-ring: rgba(255,255,255,0.55); --sel-pill:#0a84ff; }
   html[data-theme="white"]{ --sel-ring: rgba(0,0,0,0.28); --sel-pill:#0071e3; }
-  .icon-box{ transition:transform 0.2s ease, background 0.35s ease, box-shadow 0.2s ease; }
-  .icon.selected .icon-box{
-    box-shadow:0 0 0 2px var(--stage-bg), 0 0 0 3.5px var(--sel-ring), var(--icon-box-shadow);
+  .icon-box{ transition:transform 0.2s ease, background 0.35s ease, box-shadow 0.2s ease, scale 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease; }
+  /* PRESS — like tapping an app icon on iPhone: while the pointer is down
+     the icon darkens and shrinks a little, then springs back on release */
+  .icon.pressing .icon-box{
+    scale:0.95;
+    filter:brightness(0.8);
+    transition:transform 0.2s ease, background 0.35s ease, box-shadow 0.2s ease, scale 0.12s ease-out, filter 0.12s ease-out;
   }
   .icon-label{
     font-size:clamp(11px, 1.1vw, 15px);
@@ -2694,7 +2696,7 @@
     .story-overlay.open .story-readtime{ animation:none; }
   }
 
-  /* HOVER OVERLAYS — 1982 Benz (car), ISU Graduate College (click ripple)
+  /* HOVER OVERLAYS — 1982 Benz (car), ISU Graduate College (cursor tap)
      and Game Design (gamepad). Drawn as simple overlays on top of the face,
      so the old in-SVG effects for these three are switched off. Car and
      gamepad flip with the theme: white on black, black on white. */
@@ -2723,8 +2725,8 @@
   @keyframes hfxDrive{ from{ transform:translateX(-120%); } to{ transform:translateX(310%); } }
   @keyframes hfxBounce{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5%); } }
 
-  /* ISU Graduate College — a cursor taps the face and sends out a
-     ripple. Both follow the theme: white on black, black on white. */
+  /* ISU Graduate College — a cursor moves in and taps the face.
+     It follows the theme: white on black, black on white. */
   .hfx-click .cur{ position:absolute; left:60%; top:58%; width:17%; filter:var(--hfx-shadow); transform:translate(18%,22%); }
   .hfx-click .cur path{ stroke:var(--hfx-detail); stroke-width:2.5; stroke-linejoin:round; }
   .icon.hovering .hfx-click .cur{ animation:hfxTap 1.6s ease-in-out infinite; }
@@ -2733,14 +2735,6 @@
     40%     { transform:translate(0,0); }
     50%     { transform:translate(0,0) scale(0.86); }
     60%     { transform:translate(0,0); }
-  }
-  .hfx-click .ring{ position:absolute; left:61%; top:59%; width:30%; margin:-15% 0 0 -15%; overflow:visible; }
-  .hfx-click .ring circle{ fill:none; stroke:var(--hfx-body); stroke-width:4; transform-box:fill-box; filter:var(--hfx-shadow); transform-origin:center; opacity:0; }
-  .icon.hovering .hfx-click .ring circle{ animation:hfxRipple 1.6s ease-out infinite; }
-  @keyframes hfxRipple{
-    0%,45% { opacity:0; transform:scale(0.3); }
-    50%    { opacity:1; transform:scale(0.4); }
-    100%   { opacity:0; transform:scale(1.25); }
   }
 
   /* Game Design — a simple solid gamepad pops up and gently bobs */
@@ -2758,7 +2752,6 @@
     .hfx *, .hfx svg{ animation:none !important; }
     .icon.hovering .hfx-car .car{ transform:translateX(50%); }
     .icon.hovering .hfx-pad .pad{ opacity:1; transform:none; }
-    .icon.hovering .hfx-click .ring circle{ opacity:1; transform:scale(0.8); }
   }
   /* WHITE THEME CONTRAST — gives the light theme the same steps of
      light and dark the black theme gets from its photo and shadows:
@@ -2861,7 +2854,7 @@
   </div>
   <div class="icon p7" data-project="ux">
     <div class="icon-float">
-      <div class="icon-box"><img src="assets/faces/ux.svg" alt="ISU Graduate College (UX Research)"><div class="hfx hfx-click" aria-hidden="true"><svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/></svg><svg class="cur" viewBox="0 0 30 40"><path class="b" d="M3 2 L3 32 L11 25 L16 37 L22 34 L17 23 L27 23 Z"/></svg></div></div>
+      <div class="icon-box"><img src="assets/faces/ux.svg" alt="ISU Graduate College (UX Research)"><div class="hfx hfx-click" aria-hidden="true"><svg class="cur" viewBox="0 0 30 40"><path class="b" d="M3 2 L3 32 L11 25 L16 37 L22 34 L17 23 L27 23 Z"/></svg></div></div>
       <div class="icon-label">ISU Graduate College (UX Research)</div>
     </div>
   </div>
@@ -3850,7 +3843,7 @@
     icon.addEventListener('pointerdown', (e) => {
       dragging = true;
       moved = 0;
-      icon.classList.add('dragging');
+      icon.classList.add('dragging', 'pressing');
       icon.setPointerCapture(e.pointerId);
 
       const stageRect = stage.getBoundingClientRect();
@@ -3873,6 +3866,7 @@
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
       moved = Math.max(moved, Math.abs(dx), Math.abs(dy));
+      if (moved >= 10) icon.classList.remove('pressing'); // dragging, not pressing
 
       const stageRect = stage.getBoundingClientRect();
       let newLeft = startLeftPx + dx;
@@ -3889,7 +3883,7 @@
     const endDrag = (e) => {
       if (!dragging) return;
       dragging = false;
-      icon.classList.remove('dragging');
+      icon.classList.remove('dragging', 'pressing');
       icon.releasePointerCapture(e.pointerId);
 
       // treat as a click (select + open) only if it barely moved
@@ -3911,7 +3905,7 @@
   // coming back from Digital Works or 1982 Benz (browser Back button):
   // clear any icon left selected from before leaving
   window.addEventListener('pageshow', () => {
-    icons.forEach(i => i.classList.remove('selected', 'hovering'));
+    icons.forEach(i => i.classList.remove('selected', 'hovering', 'pressing'));
   });
 
   // clicking empty stage area deselects all icons
