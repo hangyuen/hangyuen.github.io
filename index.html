@@ -426,7 +426,7 @@
   }
   .dock-tip-text,
   .dock-tip-measure{
-    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", 'Inter', sans-serif;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:13px;
     font-weight:500;
     letter-spacing:-0.005em;
@@ -614,7 +614,7 @@
   .onboard-face img,
   .onboard-face svg{ width:100%; height:100%; object-fit:cover; display:block; }
   .onboard-step-label{
-    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", 'Inter', sans-serif;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:12px;
     font-weight:600;
     letter-spacing:0.04em;
@@ -623,7 +623,7 @@
     margin-bottom:8px;
   }
   .onboard-title{
-    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:19px;
     font-weight:700;
     letter-spacing:-0.01em;
@@ -680,7 +680,7 @@
   }
   .onboard-skip,
   .onboard-next{
-    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", 'Inter', sans-serif;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:15px;
     font-weight:600;
     border:none;
@@ -797,7 +797,7 @@
   }
 
   .about-content h1{
-    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:30px;
     font-weight:700;
     letter-spacing:-0.02em;
@@ -1084,7 +1084,7 @@
     object-fit:contain;
   }
   .leaving-content h1{
-    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:19px;
     font-weight:700;
     letter-spacing:-0.01em;
@@ -1104,7 +1104,7 @@
   }
   .leaving-continue,
   .leaving-cancel{
-    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", 'Inter', sans-serif;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:15.5px;
     font-weight:600;
     border-radius:12px;
@@ -1237,7 +1237,7 @@
     padding:36px 40px 44px;
   }
   .project-content h1{
-    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:38px;
     font-weight:700;
     letter-spacing:-0.02em;
@@ -1709,7 +1709,7 @@
     --sheet-max-w: clamp(900px, 64vw, 1420px);
     --pad-x: clamp(56px, 3.9vw, 72px);
     color:var(--story-title);
-    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", 'Inter', sans-serif;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     opacity:0;
     visibility:hidden;
     transition:opacity 0.3s ease, visibility 0s linear 0.3s;
@@ -2310,7 +2310,7 @@
      scoped under .uxcs and colored with tokens so they follow the theme */
   .uxcs{
     container:main / inline-size;
-    --display:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    --display:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --ux-ink:#111111; --ink:#1d1d1f; --ux-text:#333333; --ux-text2:#555555;
     --body:#4a4a4a; --dim:#6e6e73; --mute:#86868b;
     /* accent: ISU Gold (#F1BE48), not blue, so highlights don't read as
@@ -2442,7 +2442,7 @@
   .uxcs .web .need{ cursor:default; }
   .uxcs .web .need-bg{ fill:transparent; }
   .uxcs .web .need:hover .need-bg{ fill:var(--soft); }
-  .uxcs .web text{ font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", 'Inter', sans-serif; }
+  .uxcs .web text{ font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
   .uxcs .web .nt{ font-size:15px; font-weight:600; fill:var(--ux-ink); }
   .uxcs .web .nq{ font-size:12.5px; fill:var(--dim); font-style:italic; }
   .uxcs .web .nr{ font-size:12px; font-weight:700; fill:#fff; }
@@ -2830,6 +2830,27 @@
   }
   @media (max-width:640px){ .icon-label{ font-size:12px; } }
   @media (max-width:640px) and (max-height:700px){ .icon-label{ font-size:11px; } }
+  /* DOCK LABELS — the hover labels (About Me, Voyage, Contact Me,
+     Instagram, LinkedIn) use the same wide Archivo as the icon names.
+     The hidden measuring copy gets it too, so the bubble sizes right. */
+  .dock-tip-text,
+  .dock-tip-measure{
+    font-family:var(--font-display);
+    font-stretch:112%;
+    font-weight:500;
+    letter-spacing:0;
+  }
+  /* ABOUT ME DETAILS — the NAME / POSITION / MAIL labels and their values
+     use the same wide Archivo as the titles and icon names */
+  .about-label,
+  .about-value{
+    font-family:var(--font-display);
+    font-stretch:112%;
+    letter-spacing:0;
+  }
+  .about-label{ font-weight:600; font-size:12px; width:78px; }   /* wider column: Archivo caps are wide */
+  @media (max-width:640px){ .about-label{ width:auto; font-size:11px; } }
+  .about-value{ font-weight:500; }
 </style>
 </head>
 <body>
