@@ -3028,6 +3028,10 @@
      paragraphs (it made the Voyage text bigger than About Me and Connect),
      so every window shows exactly the sizes set here */
   html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  /* "Off to Instagram?" / "Off to LinkedIn?" — its own title size, so the
+     larger window-title sizes above don't make it wrap onto two lines */
+  .about-content.leaving-content h1{ font-size:clamp(24px, 1.8vw, 28px); text-wrap:nowrap; }
+  @media (max-width:640px){ .about-content.leaving-content h1{ font-size:24px; } }
 </style>
 </head>
 <body>
