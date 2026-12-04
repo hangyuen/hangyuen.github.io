@@ -21,8 +21,16 @@
 <script type="module" src="model-viewer.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,500..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* NOHEMI — free display font by Rajesh Rajput (freeware, personal and
+     commercial use; files kept unmodified). Closest free match to the
+     unity.com headline font. Loads from assets/fonts/ if those files are
+     uploaded, otherwise from the jsDelivr CDN (same unmodified files). */
+  @font-face{ font-family:'Nohemi'; src:url('assets/fonts/Nohemi-Medium.ttf') format('truetype'), url('https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Medium.ttf') format('truetype'); font-weight:500; font-style:normal; font-display:swap; }
+  @font-face{ font-family:'Nohemi'; src:url('assets/fonts/Nohemi-SemiBold.ttf') format('truetype'), url('https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-SemiBold.ttf') format('truetype'); font-weight:600; font-style:normal; font-display:swap; }
+
   :root{
     --page-gutter: clamp(40px, 9vw, 123px);
     --swatch-row-width: 324px;
@@ -34,7 +42,7 @@
     padding: 0;
     overflow: hidden; /* nothing on this page ever scrolls */
     background: #050505;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", 'Inter', "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   a { text-decoration: none; }
@@ -174,7 +182,7 @@
        tiers for year/brand/model, matching how digital-works.html's
        .page-title is a single plain line. Identical clamp(), so the
        two pages' titles are pixel-for-pixel the same size always. */
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: clamp(34px, 5vw, 56px);
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -245,7 +253,7 @@
 
   .load-toast-label { display: none; }
   .load-toast-label-unused {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", 'Inter', sans-serif;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -255,7 +263,7 @@
     padding-right: 32px;
   }
   .load-toast-title {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 19px;
     font-weight: 700;
     letter-spacing: -0.01em;
@@ -287,7 +295,7 @@
   /* Refresh button, only shown if the model fails to load */
   .load-toast-retry {
     display: none;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", 'Inter', sans-serif;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 15px;
     font-weight: 600;
     color: #ffffff;
@@ -570,7 +578,7 @@
   html:not([data-theme="light"]) .load-toast-dismiss:hover { background: rgba(255,255,255,0.16); color: #ffffff; }
   /* ============ LOADING POP-UP — matches the homepage windows ============
      Same Unity-style look as the homepage tutorial and "Off to Instagram?"
-     cards: pure black (dark) or soft off-white (light) sheet, wide Archivo
+     cards: pure black (dark) or soft off-white (light) sheet, Nohemi
      title, bright Inter body at a calm line height, indigo progress bar
      and an 8px indigo Refresh button. Only this pop-up changes. */
   .load-toast,
@@ -586,8 +594,8 @@
   }
   .load-toast-title,
   html:not([data-theme="light"]) .load-toast-title{
-    font-family:'Archivo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-stretch:112%;
+    font-family:'Nohemi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-stretch:normal;
     font-weight:600;
     font-size:21px;
     letter-spacing:-0.02em;
@@ -627,13 +635,13 @@
     .load-toast-title, html:not([data-theme="light"]) .load-toast-title{ font-size:23px; }
     .load-toast-text, html:not([data-theme="light"]) .load-toast-text{ font-size:16.5px; }
   }
-  /* TITLES — same wide Archivo as the homepage titles: the car's name,
+  /* TITLES — same Nohemi as the homepage titles: the car's name,
      the paint name (Signalrot…) and the hotspot detail cards */
   .page-title,
   .color-selected-name,
   .detail-card-title{
-    font-family:'Archivo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-stretch:112%;
+    font-family:'Nohemi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-stretch:normal;
     letter-spacing:-0.02em;
   }
   .page-title{ font-weight:600; }
@@ -644,6 +652,22 @@
   @media (min-width:481px){ .load-toast{ width:360px; padding:26px 28px 24px; } }
   @media (min-width:1800px){ .load-toast{ width:400px; padding:30px 32px 28px; } }
   .load-toast-title{ text-wrap:balance; }   /* titles split into even lines */
+  /* consistency with the homepage: Inter for all reading text on every
+     device, and no iPhone Safari "text autosizing" enlarging paragraphs */
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  /* small grey label above the title, like the homepage project popups
+     ("Augmented Reality", "Animation & VFX"), so the full "Computer
+     Graphics" shows here now that the homepage icon says "(CG)" */
+  .page-eyebrow{
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:-0.005em;
+    color:rgba(255,255,255,0.6);
+    text-shadow:0 1px 12px rgba(0,0,0,0.85);
+    margin-bottom:10px;
+  }
+  html[data-theme="light"] .page-eyebrow{ color:#6e6e73; text-shadow:none; }
 </style>
 </head>
 <body>
@@ -659,6 +683,7 @@
     </a>
 
     <div class="title-block">
+      <div class="page-eyebrow">Computer Graphics</div>
       <h1 class="page-title">1982 Mercedes-Benz 190E</h1>
       <p class="page-description">Chassis remodeled and UV-unwrapped for accurate reflections, with a physically-based metallic/roughness paint shader swappable live in the browser.</p>
     </div>
