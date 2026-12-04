@@ -627,6 +627,23 @@
     .load-toast-title, html:not([data-theme="light"]) .load-toast-title{ font-size:23px; }
     .load-toast-text, html:not([data-theme="light"]) .load-toast-text{ font-size:16.5px; }
   }
+  /* TITLES — same wide Archivo as the homepage titles: the car's name,
+     the paint name (Signalrot…) and the hotspot detail cards */
+  .page-title,
+  .color-selected-name,
+  .detail-card-title{
+    font-family:'Archivo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-stretch:112%;
+    letter-spacing:-0.02em;
+  }
+  .page-title{ font-weight:600; }
+  .color-selected-name{ font-weight:600; letter-spacing:-0.01em; }
+  .color-selected-name .en{ font-weight:500; }
+  .detail-card-title{ font-weight:600; }
+  /* loading pop-up a little wider, so the text breaks into fewer, even lines */
+  @media (min-width:481px){ .load-toast{ width:360px; padding:26px 28px 24px; } }
+  @media (min-width:1800px){ .load-toast{ width:400px; padding:30px 32px 28px; } }
+  .load-toast-title{ text-wrap:balance; }   /* titles split into even lines */
 </style>
 </head>
 <body>
