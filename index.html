@@ -3001,6 +3001,10 @@
   .story-readtime{ color:#F1BE48; }
   /* tutorial: bold words in a step's text (the charcoal / chalk step) */
   .onboard-desc strong{ font-weight:600; color:var(--story-title); }
+  /* tutorial card a little wider, same as the other pages' pop-ups */
+  @media (min-width:641px){ .onboard-tip{ width:360px; padding:26px 28px 22px; } }
+  @media (min-width:1800px){ .onboard-tip{ width:400px; } }
+  .onboard-title, .leaving-content h1{ text-wrap:balance; }   /* titles split into even lines */
 </style>
 </head>
 <body>
