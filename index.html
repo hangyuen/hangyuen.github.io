@@ -3005,6 +3005,14 @@
   @media (min-width:641px){ .onboard-tip{ width:360px; padding:26px 28px 22px; } }
   @media (min-width:1800px){ .onboard-tip{ width:400px; } }
   .onboard-title, .leaving-content h1{ text-wrap:balance; }   /* titles split into even lines */
+  /* tutorial: one-word labels (Start / Next / Done) with a small shared
+     minimum width, so the button stays put without being oversized */
+  .onboard-next{ min-width:84px; text-align:center; }
+  /* text sits at the bottom of the fixed-height text area, so a shorter
+     step (like the last one) gets its extra room above the text, and
+     every step has the same comfortable gap above the buttons */
+  .onboard-body{ display:flex; flex-direction:column; justify-content:flex-end; }
+  .onboard-body .onboard-desc{ margin-bottom:24px; }
 </style>
 </head>
 <body>
@@ -3022,10 +3030,14 @@
 <!-- ONBOARDING TIP — short first-visit walkthrough: theme switcher, project
      icons, dock. Skippable at any step, remembers it's been seen. -->
 <div class="onboard-tip" id="onboardTip" role="dialog" aria-live="polite">
+  <!-- text area: kept the same height on every step (see lockBodyHeight),
+       so the buttons below never move and visitors can keep clicking -->
+  <div class="onboard-body" id="onboardBody">
   <div class="onboard-step-label" id="onboardStepLabel"></div>
   <div class="onboard-title" id="onboardTitle">Hey, I'm Hang!</div>
   <div class="onboard-desc" id="onboardDesc">Thanks for stopping by, let's take a quick look around.</div>
   <div class="onboard-aside" id="onboardAside"></div>
+  </div>
   <div class="onboard-footer">
     <div class="onboard-dots is-hidden" id="onboardDots">
       <span class="onboard-dot"></span>
@@ -3034,7 +3046,7 @@
     </div>
     <div class="onboard-actions">
       <button type="button" class="onboard-skip" id="onboardSkip">Skip</button>
-      <button type="button" class="onboard-next" id="onboardNext">Get Started</button>
+      <button type="button" class="onboard-next" id="onboardNext">Start</button>
     </div>
   </div>
   <!-- cartoon portrait (same one as in Voyage), standing at the bottom
@@ -4006,7 +4018,7 @@
     const skipBtn = document.getElementById('onboardSkip');
     if (!tip) return;
 
-    // step 0 is the intro card (no number, no dots, "Get Started" button).
+    // step 0 is the intro card (no number, no dots, "Start" button).
     // steps 1–2 are the real walkthrough, numbered "Step 1 of 2" etc. The
     // theme switcher isn't a numbered step, it's just a quiet footnote on
     // the last screen since the swatches are already visible up top.
@@ -4033,7 +4045,7 @@
       if (avatarEl) avatarEl.classList.toggle('visible', !!s.avatar);
       dotsWrap.classList.toggle('is-hidden', !!s.intro);
       dots.forEach((d, i) => d.classList.toggle('is-active', i === step - 1));
-      nextBtn.textContent = s.intro ? 'Get Started' : (step === steps.length - 1 ? 'Done' : 'Next');
+      nextBtn.textContent = s.intro ? 'Start' : (step === steps.length - 1 ? 'Done' : 'Next');
     }
 
     function dismiss(){
@@ -4041,8 +4053,28 @@
       try { localStorage.setItem(ONBOARD_STORAGE_KEY, '1'); } catch (e) { /* ignore */ }
     }
 
+    // STEADY BUTTONS — measure every step's text, then give the text area
+    // the tallest of those heights, so Start / Next / Next / Done all
+    // sit in exactly the same spot and the mouse never has to move.
+    const bodyEl = document.getElementById('onboardBody');
+    function lockBodyHeight(){
+      if (!bodyEl) return;
+      const current = step;
+      bodyEl.style.minHeight = '';
+      let tallest = 0;
+      for (let i = 0; i < steps.length; i++){
+        step = i; render();
+        tallest = Math.max(tallest, bodyEl.offsetHeight);
+      }
+      step = current; render();
+      bodyEl.style.minHeight = tallest + 'px';
+    }
+
     if (!onboardWasAlreadySeenOnLoad) {
       render();
+      lockBodyHeight();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockBodyHeight);
+      window.addEventListener('resize', lockBodyHeight);
       setTimeout(() => tip.classList.add('visible'), 500);
     }
 
