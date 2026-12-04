@@ -2851,6 +2851,156 @@
   .about-label{ font-weight:600; font-size:12px; width:78px; }   /* wider column: Archivo caps are wide */
   @media (max-width:640px){ .about-label{ width:auto; font-size:11px; } }
   .about-value{ font-weight:500; }
+  /* "HEADING OUT?" WINDOW (Instagram / LinkedIn) — unity.com-style:
+     a pure black (or clean white) sheet, bright body text at a bigger,
+     comfortable size, a deep indigo-blue main button, an outlined
+     secondary button, and squarer 8px corners on both buttons. */
+  :root{
+    --leave-bg:#000000;
+    --leave-text:rgba(255,255,255,0.90);
+    --leave-outline:rgba(255,255,255,0.30);
+    --leave-outline-hover:rgba(255,255,255,0.08);
+    --cta:#3a5ce5;
+    --cta-hover:#2f4fd4;
+  }
+  html[data-theme="white"]{
+    --leave-bg:#fbfbfd;
+    --leave-text:#1d1d1f;
+    --leave-outline:rgba(0,0,0,0.22);
+    --leave-outline-hover:rgba(0,0,0,0.05);
+    --cta:#2f4fd4;
+    --cta-hover:#2642b8;
+  }
+  #leavingWindow{ background:var(--leave-bg); }
+  .leaving-content{ padding:24px 28px 30px; }
+  .leaving-content h1{
+    font-size:26px;
+    line-height:1.15;
+    margin-bottom:14px;
+    color:var(--story-title);
+  }
+  .leaving-body{
+    font-size:16px;
+    line-height:1.45;
+    color:var(--leave-text);
+    margin-bottom:28px;
+  }
+  .leaving-continue,
+  .leaving-cancel{
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size:16px;
+    font-weight:600;
+    border-radius:8px;
+    padding:13px 16px;
+  }
+  .leaving-continue{ background:var(--cta); color:#ffffff; }
+  .leaving-continue:hover{ background:var(--cta-hover); }
+  .leaving-cancel{
+    background:transparent;
+    color:var(--story-title);
+    box-shadow:inset 0 0 0 1px var(--leave-outline);
+  }
+  .leaving-cancel:hover{ background:var(--leave-outline-hover); filter:none; }
+  /* =========================================================
+     UNITY-STYLE POLISH — one shared look for every window,
+     after unity.com: pure black (Charcoal) or clean off-white
+     (Chalk) sheets, brighter and larger reading text with a
+     calmer 1.45–1.5 line height, one indigo-blue for buttons,
+     links and highlights, and squarer 8px buttons everywhere.
+     ========================================================= */
+  :root{
+    --story-sheet:#000000;
+    --story-card:#151517;
+    --story-body:rgba(255,255,255,0.86);
+    --story-gray:#9a9aa0;
+    --story-edge:rgba(255,255,255,0.16);
+    --story-fill-a:rgba(58,92,229,0.55);
+    --story-fill-b:#3a5ce5;
+    --link:#8ea4ff;
+    --sel-pill:#3a5ce5;
+  }
+  html[data-theme="white"]{
+    --story-body:#2c2c2e;
+    --story-fill-a:rgba(47,79,212,0.50);
+    --story-fill-b:#2f4fd4;
+    --link:#2f4fd4;
+    --sel-pill:#2f4fd4;
+  }
+  /* the Voyage window keeps its fade so the portrait's dark hair shows */
+  html:not([data-theme="white"]) #journeyWindow{
+    background:linear-gradient(180deg, #000 0%, #000 38%, #1e1e22 78%, #2a2a2e 100%);
+  }
+
+  /* READING TEXT — bigger, brighter, calmer line height */
+  .story-tagline{ font-size:clamp(18px, 1.35vw, 21px); line-height:1.4; letter-spacing:0; }
+  .story-lead,
+  .uxcs .lead{ font-size:clamp(17px, 1.2vw, 18px); line-height:1.5; letter-spacing:0; }
+  .story-note{ line-height:1.45; }
+  .about-bio p{ font-size:16px; line-height:1.5; }
+  .journey-text{ font-size:16px; line-height:1.5; }   /* same as About, Contact and Heading out? */
+  .contact-intro{ font-size:16px; line-height:1.5; }
+  .story-pub-venue{ line-height:1.45; }
+  html:not([data-theme="white"]) .uxcs{ --body:rgba(255,255,255,0.86); --soft:#17171a; --ux-surface:#0e0e10; }
+
+  /* LINKS — one link color, from the same indigo family */
+  .about-value.about-link,
+  html[data-theme="white"] .about-value.about-link,
+  .story-pub-link,
+  html[data-theme="white"] .story-pub-link{ color:var(--link); }
+
+  /* BUTTONS — every main button is the indigo CTA, every second
+     choice is an outline, all with 8px corners */
+  .onboard-next,
+  .contact-send{
+    background:var(--cta);
+    color:#ffffff;
+    border-radius:8px;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight:600;
+  }
+  .onboard-next:hover,
+  .contact-send:hover{ background:var(--cta-hover); }
+  .contact-send{ padding:12px 26px; font-size:16px; }
+  .contact-send:disabled{ background:#30a46c; }
+  .onboard-skip,
+  html:not([data-theme="white"]) .onboard-skip{
+    background:transparent;
+    color:var(--story-title);
+    box-shadow:inset 0 0 0 1px var(--leave-outline);
+    border-radius:8px;
+  }
+  .onboard-skip:hover,
+  html:not([data-theme="white"]) .onboard-skip:hover{ background:var(--leave-outline-hover); }
+  .onboard-skip, .onboard-next{ padding:10px 16px; }
+  .contact-field input,
+  .contact-field textarea{ border-radius:8px; font-size:16px; }
+  .contact-field input:focus,
+  .contact-field textarea:focus{ border-color:var(--cta); }
+
+  /* WELCOME TUTORIAL — same sheet, text and accent as the windows */
+  .onboard-tip,
+  html:not([data-theme="white"]) .onboard-tip,
+  html[data-theme="white"] .onboard-tip{
+    background:var(--leave-bg);
+    border-color:var(--story-edge);
+  }
+  html[data-theme="white"] .onboard-tip{ border-color:rgba(0,0,0,0.08); }
+  .onboard-title,
+  html:not([data-theme="white"]) .onboard-title{ font-size:21px; color:var(--story-title); margin-bottom:10px; }
+  .onboard-desc,
+  html:not([data-theme="white"]) .onboard-desc{ font-size:15.5px; line-height:1.45; color:var(--leave-text); }
+  .onboard-aside,
+  html:not([data-theme="white"]) .onboard-aside{ background:var(--story-card); color:var(--leave-text); line-height:1.45; border-radius:10px; }
+  .onboard-aside strong,
+  html:not([data-theme="white"]) .onboard-aside strong{ color:var(--story-title); }
+  .onboard-dot.is-active,
+  html:not([data-theme="white"]) .onboard-dot.is-active{ background:var(--cta); }
+
+  /* small accents follow the same indigo */
+  .theme-swatch.is-active{ box-shadow:0 0 0 2px var(--theme-switch-bg), 0 0 0 4px var(--cta); }
+  .story-readtime{ color:#F1BE48; }
+  /* tutorial: bold words in a step's text (the charcoal / chalk step) */
+  .onboard-desc strong{ font-weight:600; color:var(--story-title); }
 </style>
 </head>
 <body>
@@ -2874,6 +3024,7 @@
   <div class="onboard-aside" id="onboardAside"></div>
   <div class="onboard-footer">
     <div class="onboard-dots is-hidden" id="onboardDots">
+      <span class="onboard-dot"></span>
       <span class="onboard-dot"></span>
       <span class="onboard-dot"></span>
     </div>
@@ -3062,7 +3213,7 @@
     </div>
     <div class="about-scroll">
       <div class="about-content">
-        <h1 id="contactTitle">Let's Connect</h1>
+        <h1 id="contactTitle">Connect. Collaborate.</h1>
         <p class="contact-intro">Got a project, a question, or just want to say hi? I'd love to hear from you.</p>
 
         <form class="contact-form" id="contactForm">
@@ -3858,7 +4009,9 @@
     const steps = [
       { title: "Hey, I'm Hang!", desc: "Thanks for stopping by, let's take a quick look around.", avatar: true, intro: true },
       { title: 'Those floating icons? Poke them.', desc: 'Each one is a project waiting to show off. Click and it pops open.' },
-      { title: 'The dock has your back', desc: 'About, Voyage, Contact, plus social links, all parked down below.', aside: 'Oh, and the swatches up top let you pick your vibe: <strong>charcoal</strong> or <strong>chalk</strong>.' }
+      { title: 'The dock has your back', desc: 'About, Voyage, Contact, plus social links, all parked down below.' },
+      // its own short step, right under the swatches it talks about
+      { title: '', html: 'Oh, and the swatches up top let you pick your vibe: <strong>charcoal</strong> or <strong>chalk</strong>.' }
     ];
     const totalRealSteps = steps.length - 1;
     let step = 0;
@@ -3867,7 +4020,8 @@
       const s = steps[step];
       stepLabel.textContent = s.intro ? '' : `Step ${step} of ${totalRealSteps}`;
       titleEl.textContent = s.title;
-      descEl.textContent = s.desc;
+      titleEl.style.display = s.title ? '' : 'none';
+      if (s.html) descEl.innerHTML = s.html; else descEl.textContent = s.desc;
       if (asideEl) {
         asideEl.innerHTML = s.aside || '';
         asideEl.classList.toggle('visible', !!s.aside);
