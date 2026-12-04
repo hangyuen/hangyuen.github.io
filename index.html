@@ -3013,6 +3013,21 @@
      every step has the same comfortable gap above the buttons */
   .onboard-body{ display:flex; flex-direction:column; justify-content:flex-end; }
   .onboard-body .onboard-desc{ margin-bottom:24px; }
+  /* TITLE SIZES — scale with the screen: About Me, Voyage, Connect.
+     Collaborate. and the welcome card's titles grow a little on larger
+     screens, stay as before on laptops, and step down on phones */
+  .about-content h1, #journeyWindow .about-content h1{ font-size:clamp(30px, 2.4vw, 38px); }
+  .onboard-title, html:not([data-theme="white"]) .onboard-title{ font-size:clamp(21px, 1.6vw, 24px); }
+  /* the card itself grows to 400px from 1800px wide, so the title can too */
+  @media (min-width:1800px){ .onboard-title, html:not([data-theme="white"]) .onboard-title{ font-size:26px; } }
+  @media (max-width:640px){
+    .about-content h1, #journeyWindow .about-content h1{ font-size:26px; }
+    .onboard-title, html:not([data-theme="white"]) .onboard-title{ font-size:21px; }
+  }
+  /* PHONES — stop iPhone Safari's "text autosizing" from enlarging long
+     paragraphs (it made the Voyage text bigger than About Me and Connect),
+     so every window shows exactly the sizes set here */
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 </style>
 </head>
 <body>
