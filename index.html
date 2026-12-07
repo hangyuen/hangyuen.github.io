@@ -3040,6 +3040,40 @@
      larger window-title sizes above don't make it wrap onto two lines */
   .about-content.leaving-content h1{ font-size:clamp(24px, 1.8vw, 28px); text-wrap:nowrap; }
   @media (max-width:640px){ .about-content.leaving-content h1{ font-size:24px; } }
+
+  /* =========================================================
+     UNITY DARK SURFACES — Charcoal popups use Unity's own dark
+     theme: #2A2A2A modal on a dimmed page, #333 cards inside,
+     #EEE titles and #B4B4B4 secondary text, so each window
+     clearly lifts off the page like it does in Chalk.
+     ========================================================= */
+  html:not([data-theme="white"]){
+    --story-sheet:#2a2a2a;
+    --story-card:#333333;
+    --story-title:#eeeeee;
+    --story-body:#d6d6d6;
+    --story-gray:#b4b4b4;
+    --story-edge:rgba(255,255,255,0.10);
+    --story-highlight:rgba(255,255,255,0.06);
+    --leave-bg:#2a2a2a;
+    --leave-text:#d6d6d6;
+  }
+  html:not([data-theme="white"]) body.is-focused .stage{ filter:brightness(0.4); }
+  html:not([data-theme="white"]) .story-sheet,
+  html:not([data-theme="white"]) .about-window,
+  html:not([data-theme="white"]) #leavingWindow,
+  html:not([data-theme="white"]) .onboard-tip{
+    box-shadow:inset 0 1px 0 var(--story-highlight), 0 24px 60px rgba(0,0,0,0.55), 0 4px 14px rgba(0,0,0,0.25);
+  }
+  html:not([data-theme="white"]) #journeyWindow{
+    background:linear-gradient(180deg, #2a2a2a 0%, #2a2a2a 38%, #323234 78%, #3a3a3c 100%);
+  }
+  html:not([data-theme="white"]) .uxcs{
+    --ux-surface:#333333; --soft:#3c3c3e; --ux-dark:#4a4a4e;
+    --ux-line:#48484a; --ux-line2:#565659; --track:rgba(255,255,255,0.12);
+  }
+  /* landing page labels: pure white like unity.com (Charcoal only) */
+  html:not([data-theme="white"]){ --icon-label-color:#ffffff; }
 </style>
 </head>
 <body>
