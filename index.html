@@ -3074,6 +3074,22 @@
   }
   /* landing page labels: pure white like unity.com (Charcoal only) */
   html:not([data-theme="white"]){ --icon-label-color:#ffffff; }
+  /* unity.com match (Charcoal): #262626 cards, pure white titles,
+     subtitles and reading text; grey kept only for tiny captions */
+  html:not([data-theme="white"]){
+    --story-sheet:#262626;
+    --leave-bg:#262626;
+    --story-card:#303030;
+    --story-title:#ffffff;
+    --story-body:#ffffff;
+    --leave-text:#ffffff;
+  }
+  html:not([data-theme="white"]) .story-eyebrow,
+  html:not([data-theme="white"]) .story-tagline{ color:#ffffff; }
+  html:not([data-theme="white"]) #journeyWindow{
+    background:linear-gradient(180deg, #262626 0%, #262626 38%, #2e2e30 78%, #363638 100%);
+  }
+  html:not([data-theme="white"]) .uxcs{ --ux-surface:#303030; --soft:#393939; }
 </style>
 </head>
 <body>
