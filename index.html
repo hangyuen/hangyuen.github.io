@@ -3128,6 +3128,7 @@
     .story-tagline,
     html:not([data-theme="white"]) .story-tagline{ font-size:clamp(17px, 1.3cqw, 20px); }
   }
+
 </style>
 </head>
 <body>
@@ -5792,6 +5793,18 @@
     const mo = new MutationObserver(update);
     panes.forEach(p => mo.observe(p, { attributes:true, attributeFilter:['class'] }));
     update();
+  })();
+
+  // ONE WINDOW AT A TIME — clicking anything in the dock (About Me,
+  // Voyage, Contact, Instagram, LinkedIn) while a project popup is open
+  // closes that popup first, so the new window never opens underneath it.
+  // Same rule the dock windows already follow with each other.
+  (function(){
+    const dock = document.querySelector('.dock');
+    if (!dock) return;
+    dock.addEventListener('click', (e) => {
+      if (storyOpen && e.target.closest('.dock-item')) closeStory();
+    }, true);
   })();
 </script>
 
