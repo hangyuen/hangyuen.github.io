@@ -3098,6 +3098,17 @@
   .uxcs .lead{ line-height:1.65; max-width:62ch; }
   html:not([data-theme="white"]) .story-lead{ color:rgba(255,255,255,0.80); }
   html:not([data-theme="white"]) .uxcs{ --body:rgba(255,255,255,0.80); }
+
+  /* FILL THE WIDTH — same layout as before; on wide screens the reading
+     text now runs the full width of the popup instead of stopping at
+     62 characters, and grows slightly with the popup so long lines
+     stay comfortable to read. */
+  .story-lead,
+  .uxcs .lead{ max-width:none; }
+  @container (min-width:1000px){
+    .story-lead,
+    .uxcs .lead{ font-size:clamp(17px, 1.3cqw, 20px); }
+  }
 </style>
 </head>
 <body>
@@ -3396,10 +3407,10 @@
       <p class="story-lead"><strong>I translated the film's 2D design into a fully modeled 3D asset in Autodesk Maya, textured it with Substance Designer and Substance Painter, and built the experience in Unity.</strong> Because people could walk around the castle and lean in close, every surface and mechanical detail had to hold up from any viewing angle while still running smoothly in real time.</p>
     </div>
     <div class="story-tools" style="grid-template-columns:repeat(4, max-content)">
+      <div><div class="story-tool-label">Year</div><div class="story-tool-name">2024</div></div>
+      <div><div class="story-tool-label">Built in</div><div class="story-tool-name">Unity</div></div>
       <div><div class="story-tool-label">Modeled in</div><div class="story-tool-name">Maya</div></div>
       <div><div class="story-tool-label">Textured in</div><div class="story-tool-name">Substance</div></div>
-      <div><div class="story-tool-label">Built in</div><div class="story-tool-name">Unity</div></div>
-      <div><div class="story-tool-label">Year</div><div class="story-tool-name">2024</div></div>
     </div>
 
     <div class="story-section" data-part="3">
