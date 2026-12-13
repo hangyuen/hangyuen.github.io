@@ -1883,6 +1883,12 @@
   html[data-theme="grey"] .story-pub-link{ color:#003f8f; }
   .story-pub-link:hover{ text-decoration:underline; }
 
+  /* SCREENINGS (Papel > Recognition): one festival per line, a step
+     smaller than the reading text; cities step back in grey. */
+  .story-screenings{ list-style:none; margin:4px 0 0; padding:0; font-size:15px; line-height:1.75; color:var(--story-body); }
+  html:not([data-theme="white"]) .story-screenings{ color:rgba(255,255,255,0.80); }
+  .story-screenings .place{ color:var(--story-gray); margin-left:0.35em; }
+
   /* progress tube on the right: fills with "liquid" as you scroll, with a
      light ripple flowing through it. Click anywhere on it to jump there. */
   .story-progress{
@@ -3589,9 +3595,23 @@
     </div>
 
     <div class="story-section">
-      <div class="story-eyebrow">Recognition</div>
-      <p class="story-statement">Awards at regional and national film festivals.</p>
-      <p class="story-lead">Autodesk Flow Production Tracking kept every stage of the pipeline running smoothly.</p>
+      <div class="story-eyebrow">Selected Screenings</div>
+      <ul class="story-screenings">
+        <li>2D &amp; 3D Animation Film Festival <span class="place">Italy</span></li>
+        <li>BAM! Festival <span class="place">West Palm Beach, FL</span></li>
+        <li>Chaniartoon International Comic &amp; Animation Festival <span class="place">Chania, Greece</span></li>
+        <li>7th Annual Reedy Reels Film Festival <span class="place">Greenville, SC</span></li>
+        <li>Lonely Wolf International Film Fest <span class="place">London, UK</span></li>
+        <li>Big Teeth Small Shorts Film Fest <span class="place">Chicago, IL</span></li>
+        <li>Santorini Film Festival <span class="place">Santorini, Greece</span></li>
+        <li>Venice Shorts Film Fest <span class="place">Hollywood, CA</span></li>
+        <li>Cucalorus Festival <span class="place">Wilmington, NC</span></li>
+        <li>Seattle Film Summit <span class="place">Seattle, WA</span></li>
+        <li>Miami Short Film Festival <span class="place">Miami, FL</span></li>
+        <li>Orlando Film Festival <span class="place">Orlando, FL</span></li>
+        <li>Charlotte Film Festival <span class="place">Charlotte, NC</span></li>
+        <li>WIFTA Short Film Showcase <span class="place">Atlanta, GA</span></li>
+      </ul>
     </div>
   </div>
   </div>
