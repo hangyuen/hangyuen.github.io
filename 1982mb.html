@@ -19,10 +19,9 @@
   })();
 </script>
 <script type="module" src="model-viewer.min.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://use.typekit.net/iko2ntz.css">
 <style>
   /* NOHEMI — free display font by Rajesh Rajput (freeware, personal and
      commercial use; files kept unmodified). Closest free match to the
@@ -42,7 +41,7 @@
     padding: 0;
     overflow: hidden; /* nothing on this page ever scrolls */
     background: #050505;
-    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   a { text-decoration: none; }
@@ -182,9 +181,9 @@
        tiers for year/brand/model, matching how digital-works.html's
        .page-title is a single plain line. Identical clamp(), so the
        two pages' titles are pixel-for-pixel the same size always. */
-    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: clamp(34px, 5vw, 56px);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.05;
     color: rgba(255,255,255,0.96);
@@ -253,7 +252,7 @@
 
   .load-toast-label { display: none; }
   .load-toast-label-unused {
-    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -263,9 +262,9 @@
     padding-right: 32px;
   }
   .load-toast-title {
-    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 19px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.01em;
     color: #111111;
     margin-bottom: 10px;
@@ -295,7 +294,7 @@
   /* Refresh button, only shown if the model fails to load */
   .load-toast-retry {
     display: none;
-    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 15px;
     font-weight: 600;
     color: #ffffff;
@@ -475,7 +474,7 @@
   }
   .detail-card.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
   .detail-card-title {
-    font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+    font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
     color: rgba(255,255,255,0.95); margin-bottom: 6px; padding-right: 20px;
   }
   .detail-card-body { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.68); }
@@ -594,7 +593,7 @@
   }
   .load-toast-title,
   html:not([data-theme="light"]) .load-toast-title{
-    font-family:'Nohemi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:'Nohemi', "sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
     font-stretch:normal;
     font-weight:600;
     font-size:21px;
@@ -605,7 +604,7 @@
   html[data-theme="light"] .load-toast-title{ color:#111111; }
   .load-toast-text,
   html:not([data-theme="light"]) .load-toast-text{
-    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:15.5px;
     line-height:1.45;
     color:rgba(255,255,255,0.90);
@@ -622,7 +621,7 @@
   html[data-theme="light"] .load-toast-bar{ background:#2f4fd4; }
   html[data-theme="light"] .load-toast-track{ background:rgba(0,0,0,0.10); }
   .load-toast-retry{
-    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:16px;
     background:#3a5ce5;
     border-radius:8px;
@@ -640,7 +639,7 @@
   .page-title,
   .color-selected-name,
   .detail-card-title{
-    font-family:'Nohemi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:'Nohemi', "sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
     font-stretch:normal;
     letter-spacing:-0.02em;
   }
@@ -659,7 +658,7 @@
      ("Augmented Reality", "Animation & VFX"), so the full "Computer
      Graphics" shows here now that the homepage icon says "(CG)" */
   .page-eyebrow{
-    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:15px;
     font-weight:600;
     letter-spacing:-0.005em;
@@ -673,6 +672,21 @@
   html:not([data-theme="light"]) .load-toast{ background:#262626; border-color:rgba(255,255,255,0.10); box-shadow:inset 0 1px 0 rgba(255,255,255,0.06), 0 24px 60px rgba(0,0,0,0.55), 0 4px 14px rgba(0,0,0,0.25); }
   html:not([data-theme="light"]) .load-toast-title{ color:#ffffff; }
   html:not([data-theme="light"]) .load-toast-text{ color:#ffffff; }
+
+  /* SOFIA PRO — body text uses the Adobe Fonts kit (Regular 400, Medium 500,
+     Semi Bold 600). Bold words use Semi Bold too, so nothing is faked. */
+  b, strong{ font-weight:600; }
+  /* APPLE-STYLE READING — loading pop-up text steps back from its title */
+  html:not([data-theme="light"]) .load-toast-text{ color:rgba(255,255,255,0.72); }
+  html[data-theme="light"] .load-toast-text{ color:#515154; }
+  /* LIGHTER TEXT (after niallhoran.com) — one calm weight for content,
+     smooth font rendering so light-on-dark text doesn't look bold,
+     and a touch of letter spacing so Sofia Pro breathes. */
+  html, body{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+  b, strong{ font-weight:500; }
+
+  .page-description, .load-toast-text, .detail-card-body, .footnote{ font-weight:400; letter-spacing:0.01em; }
+  .hero-hint, .color-selected-meta{ font-weight:400; }
 </style>
 </head>
 <body>
