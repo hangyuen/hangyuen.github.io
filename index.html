@@ -7,7 +7,16 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/iko2ntz.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=swap" rel="stylesheet">
 <style>
+  /* BACKUP FONTS — only download if Sofia Pro (Adobe) ever fails to load.
+     Titles fall back to Nohemi (the original Unity-style title font);
+     reading text falls back to Nunito Sans, the closest free match. */
+  @font-face{ font-family:'Nohemi'; src:url('assets/fonts/Nohemi-SemiBold.ttf') format('truetype'), url('https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-SemiBold.ttf') format('truetype'); font-weight:600 700; font-style:normal; font-display:swap; }
+  @font-face{ font-family:'Nohemi'; src:url('assets/fonts/Nohemi-Medium.ttf') format('truetype'), url('https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Medium.ttf') format('truetype'); font-weight:400 500; font-style:normal; font-display:swap; }
+
 
   :root{
     --bg: #101012;
@@ -91,7 +100,7 @@
   body{
     background:var(--stage-bg);
     color:var(--ink);
-    font-family:"sofia-pro", sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", sans-serif;
     overflow-x:hidden;
     transition:background 0.35s ease;
   }
@@ -426,7 +435,7 @@
   }
   .dock-tip-text,
   .dock-tip-measure{
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:13px;
     font-weight:500;
     letter-spacing:-0.005em;
@@ -614,7 +623,7 @@
   .onboard-face img,
   .onboard-face svg{ width:100%; height:100%; object-fit:cover; display:block; }
   .onboard-step-label{
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:12px;
     font-weight:600;
     letter-spacing:0.04em;
@@ -623,7 +632,7 @@
     margin-bottom:8px;
   }
   .onboard-title{
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:19px;
     font-weight:600;
     letter-spacing:-0.01em;
@@ -680,7 +689,7 @@
   }
   .onboard-skip,
   .onboard-next{
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:15px;
     font-weight:600;
     border:none;
@@ -797,7 +806,7 @@
   }
 
   .about-content h1{
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:30px;
     font-weight:600;
     letter-spacing:-0.02em;
@@ -865,7 +874,7 @@
   .about-field:first-child{ padding-top:2px; }
 
   .about-label{
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:13px;
     letter-spacing:-0.006em;
     color:#111;
@@ -912,7 +921,7 @@
   }
 
   .contact-field label{
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:13px;
     letter-spacing:-0.006em;
     color:#8a8a8a;
@@ -920,7 +929,7 @@
 
   .contact-field input,
   .contact-field textarea{
-    font-family:"sofia-pro", sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", sans-serif;
     font-size:15px;
     color:#111;
     background:#f2f2f2;
@@ -967,7 +976,7 @@
   }
 
   .contact-send{
-    font-family:"sofia-pro", sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", sans-serif;
     font-size:15px;
     font-weight:600;
     color:#ffffff;
@@ -1027,7 +1036,7 @@
     margin-top:22px;
   }
   .journey-label{
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:12px;
     font-weight:600;
     text-transform:uppercase;
@@ -1084,7 +1093,7 @@
     object-fit:contain;
   }
   .leaving-content h1{
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:19px;
     font-weight:600;
     letter-spacing:-0.01em;
@@ -1104,7 +1113,7 @@
   }
   .leaving-continue,
   .leaving-cancel{
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:15.5px;
     font-weight:600;
     border-radius:12px;
@@ -1237,7 +1246,7 @@
     padding:36px 40px 44px;
   }
   .project-content h1{
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:38px;
     font-weight:600;
     letter-spacing:-0.02em;
@@ -1257,7 +1266,7 @@
     gap:4px;
   }
   .project-meta-label{
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:13px;
     letter-spacing:-0.006em;
     color:#8a8a8a;
@@ -1353,7 +1362,7 @@
     margin-top:28px;
   }
   .embed-block-label{
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:13px;
     letter-spacing:-0.006em;
     color:#8a8a8a;
@@ -1709,7 +1718,7 @@
     --sheet-max-w: clamp(900px, 64vw, 1420px);
     --pad-x: clamp(56px, 3.9vw, 72px);
     color:var(--story-title);
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     opacity:0;
     visibility:hidden;
     transition:opacity 0.3s ease, visibility 0s linear 0.3s;
@@ -2316,7 +2325,7 @@
      scoped under .uxcs and colored with tokens so they follow the theme */
   .uxcs{
     container:main / inline-size;
-    --display:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    --display:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --ux-ink:#111111; --ink:#1d1d1f; --ux-text:#333333; --ux-text2:#555555;
     --body:#4a4a4a; --dim:#6e6e73; --mute:#86868b;
     /* accent: ISU Gold (#F1BE48), not blue, so highlights don't read as
@@ -2448,7 +2457,7 @@
   .uxcs .web .need{ cursor:default; }
   .uxcs .web .need-bg{ fill:transparent; }
   .uxcs .web .need:hover .need-bg{ fill:var(--soft); }
-  .uxcs .web text{ font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif; }
+  .uxcs .web text{ font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
   .uxcs .web .nt{ font-size:15px; font-weight:600; fill:var(--ux-ink); }
   .uxcs .web .nq{ font-size:12.5px; fill:var(--dim); font-style:italic; }
   .uxcs .web .nr{ font-size:12px; font-weight:600; fill:#fff; }
@@ -2806,7 +2815,7 @@
   /* DISPLAY FONT — big titles use Nohemi,
      the free look-alike of unity.com's wide headline font. Body text,
      icon names and long headings stay in Inter / the system font. */
-  :root{ --font-display:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif; }
+  :root{ --font-display:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
   .story-hero h1,
   .story-section h2,
   .story-tool-name,
@@ -2893,7 +2902,7 @@
   }
   .leaving-continue,
   .leaving-cancel{
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:16px;
     font-weight:600;
     border-radius:8px;
@@ -2961,7 +2970,7 @@
     background:var(--cta);
     color:#ffffff;
     border-radius:8px;
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight:600;
   }
   .onboard-next:hover,
@@ -3113,7 +3122,7 @@
      steps back a little */
   .story-tagline,
   html:not([data-theme="white"]) .story-tagline{
-    font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:clamp(17px, 1.2vw, 18px);
     font-weight:400;
     line-height:1.65;
@@ -3495,7 +3504,7 @@
 
   /* FLOW BOARD — titles in Sofia Pro (the Adobe font) like the rest of
      the reading text, with typed stage numbers 01–05 in blue */
-  .lb-stage, .lb-title, .lb-opt b, .lb-opt em, .lb-ask{ font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing:0; }
+  .lb-stage, .lb-title, .lb-opt b, .lb-opt em, .lb-ask{ font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing:0; }
   .lb-k{ color:var(--cta); font-weight:600; margin-right:calc(8 * var(--u)); font-variant-numeric:tabular-nums; }
   .lb-ask .lb-k{ color:#ffffff; }
   .lb .lb-opt em{ font-size:calc(17 * var(--u)); color:var(--story-title); }
@@ -3511,7 +3520,7 @@
      board units (--u = 1/1000 of the chart's width), so the chart scales
      like a picture. */
   .lbf-wrap{ container-type:inline-size; margin-top:32px; }
-  .lbf{ --u:0.1cqw; display:flex; flex-direction:column; color:var(--story-title); font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif; }
+  .lbf{ --u:0.1cqw; display:flex; flex-direction:column; color:var(--story-title); font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
   .lbf-stage{ display:flex; align-items:center; gap:calc(10 * var(--u)); margin-bottom:calc(12 * var(--u)); font-size:calc(17 * var(--u)); font-weight:600; color:var(--story-title); }
   .lbf-k{ font-size:calc(28 * var(--u)); font-weight:700; line-height:1; letter-spacing:-0.02em; color:var(--cta); font-variant-numeric:tabular-nums; }
   .lbf-c{ background:var(--story-card); border-radius:calc(18 * var(--u)); padding:calc(16 * var(--u)) calc(18 * var(--u)); font-size:calc(15.5 * var(--u)); line-height:1.45; color:var(--story-body); }
@@ -3543,6 +3552,20 @@
   .icon-label{ font-weight:600; font-size:clamp(13px, 1.15vw, 16px); letter-spacing:0.005em; }
   @media (max-width:640px){ .icon-label{ font-size:12.5px; } }
   @media (max-width:640px) and (max-height:700px){ .icon-label{ font-size:11.5px; } }
+
+  /* SIZES THAT SCALE WITH THE SCREEN — 13" laptop up to 20"+ monitors.
+     Project names under the eight icons: about 15px on a 13" laptop,
+     up to 19px on a big monitor. Dock hover labels (About Me, Voyage…):
+     Semi Bold, about 15px on a laptop up to 17px on a big monitor, in a
+     slightly taller bubble. */
+  .icon-label{ font-size:clamp(14px, 0.6vw + 7px, 19px); font-weight:600; }
+  .dock-tip{ height:clamp(34px, 0.3vw + 30px, 38px); }
+  .dock-tip-drop{ top:calc(24px + clamp(34px, 0.3vw + 30px, 38px) - 8px); }
+  .dock-tip-text, .dock-tip-measure{ font-size:clamp(14.5px, 0.2vw + 12px, 17px); font-weight:600; letter-spacing:0.005em; }
+  @media (max-width:640px){ .icon-label{ font-size:13px; } }
+  @media (max-width:640px) and (max-height:700px){ .icon-label{ font-size:12px; } }
+
+  :root{ --font-display:"sofia-pro", 'Nohemi', "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
 </style>
 </head>
 <body>
@@ -3835,6 +3858,30 @@
     <div class="story-media model">
       <iframe data-src="https://sketchfab.com/models/c77dced0571944fbac9ec956a35fd2c5/embed?ui_hint=2" title="Howl's Moving Castle 3D model" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
     </div>
+
+    <div class="story-section">
+      <h2>Hold it up, watch it come alive.</h2>
+      <p class="story-lead">The flow chart below shows how a visit unfolds: visitors pick up the painting, face it to the camera, and the castle rises out of it with music. A hand on the painting turns the castle, so they can see it from every angle.</p>
+    </div>
+    <div class="lbf-wrap"><div class="lbf" role="img" aria-label="Flow chart. 01 Hold up the painting: visitors pick up the painting, face it toward the camera, the app recognizes the image, and the castle pops up with music. 02 The castle comes alive: music plays, small fires flicker beneath it, and clouds drift past. 03 Touch to turn it: a hand on the painting rotates the castle so visitors can see it from different angles.">
+        <div class="lbf-stage"><span class="lbf-k">01</span>Hold up the painting</div>
+        <div class="lbf-row1">
+          <div class="lbf-c lbf-plain">Visitors pick up the painting</div><svg class="lbf-ar" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 6.8 H17 V0 L29 10 L17 20 V13.2 H2 Z"/></svg>
+          <div class="lbf-c lbf-plain">They face it toward the camera</div><svg class="lbf-ar" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 6.8 H17 V0 L29 10 L17 20 V13.2 H2 Z"/></svg>
+          <div class="lbf-c lbf-plain">The app recognizes the image</div><svg class="lbf-ar" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 6.8 H17 V0 L29 10 L17 20 V13.2 H2 Z"/></svg>
+          <div class="lbf-c lbf-ask">The castle pops up, with music</div>
+        </div>
+        <div class="lbf-down" style="--ax:810"><svg viewBox="0 0 20 48" aria-hidden="true"><path d="M6.8 0 V36 H0 L10 48 L20 36 H13.2 V0 Z"/></svg><span>it comes to life</span></div>
+        <div class="lbf-stage"><span class="lbf-k">02</span>The castle comes alive</div>
+        <div class="lbf-grid c3">
+          <div class="lbf-c "><b>Music</b>A soundtrack begins the moment the castle appears and plays as it moves.</div>
+          <div class="lbf-c "><b>Little fires</b>Small flames flicker beneath the castle as it strides forward.</div>
+          <div class="lbf-c "><b>Drifting clouds</b>Clouds float past while smoke curls from its chimneys.</div>
+        </div>
+        <div class="lbf-down" style="--ax:380"><svg viewBox="0 0 20 48" aria-hidden="true"><path d="M6.8 0 V36 H0 L10 48 L20 36 H13.2 V0 Z"/></svg><span>visitors reach out</span></div>
+        <div class="lbf-stage"><span class="lbf-k">03</span>Touch to turn it</div>
+        <div class="lbf-c lbf-pick"><b>Hand on the painting</b>Resting a hand on the painting turns the castle around, so visitors can see it from different angles, up close and from afar.</div>
+      </div></div>
 
     <div class="story-section" data-part="2">
       <h2>From 2D film to real-time 3D.</h2>
@@ -5985,7 +6032,7 @@
       active = item;
       textEl.textContent = item.dataset.tip;
       measure.textContent = item.dataset.tip;
-      tip.style.width = Math.ceil(measure.offsetWidth + 26) + 'px';
+      tip.style.width = Math.ceil(measure.offsetWidth + 32) + 'px';
 
       if (!wasVisible) {
         // appear right where it belongs, then drip in
