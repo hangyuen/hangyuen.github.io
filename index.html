@@ -6,15 +6,8 @@
 <title>Hang Yuan's Website</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/iko2ntz.css">
 <style>
-  /* NOHEMI — free display font by Rajesh Rajput (freeware, personal and
-     commercial use; files kept unmodified). Closest free match to the
-     unity.com headline font. Loads from assets/fonts/ if those files are
-     uploaded, otherwise from the jsDelivr CDN (same unmodified files). */
-  @font-face{ font-family:'Nohemi'; src:url('assets/fonts/Nohemi-Medium.ttf') format('truetype'), url('https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Medium.ttf') format('truetype'); font-weight:500; font-style:normal; font-display:swap; }
-  @font-face{ font-family:'Nohemi'; src:url('assets/fonts/Nohemi-SemiBold.ttf') format('truetype'), url('https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-SemiBold.ttf') format('truetype'); font-weight:600; font-style:normal; font-display:swap; }
 
   :root{
     --bg: #101012;
@@ -2813,7 +2806,7 @@
   /* DISPLAY FONT — big titles use Nohemi,
      the free look-alike of unity.com's wide headline font. Body text,
      icon names and long headings stay in Inter / the system font. */
-  :root{ --font-display:'Nohemi', "sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif; }
+  :root{ --font-display:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif; }
   .story-hero h1,
   .story-section h2,
   .story-tool-name,
@@ -3237,6 +3230,306 @@
   .uxcs .mstep-n, .uxcs .fcell .n, .uxcs .nx-tag, .uxcs .next-k, .uxcs .lesson-k,
   .uxcs .m-dir, .uxcs .rule-chip b, .uxcs .fstep-num small{ font-weight:500; }
   .uxcs .quote blockquote{ font-weight:500; }
+
+
+  /* JOURNEY POINTS (A Thousand Li popup) — the trip as points along a
+     river line. Tap a point (or use the arrows / arrow keys) to read it;
+     the ride and the stops have their own small choices to try. */
+  .jf{ margin-top:36px; }
+  .jf-track{ overflow-x:auto; scrollbar-width:none; padding:2px 2px 4px; }
+  .jf-rail{ position:relative; display:flex; justify-content:space-between; gap:4px; min-width:100%; width:max-content; }
+  .jf-track::-webkit-scrollbar{ display:none; }
+  .jf-line{ position:absolute; left:calc(var(--jf-half) + 2px); right:calc(var(--jf-half) + 2px); top:15px; height:2px; border-radius:1px; background:var(--story-edge); pointer-events:none; }
+  .jf-line-fill{ display:block; height:100%; width:var(--jf-p, 0%); border-radius:1px; background:var(--cta); transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .jf{ --jf-half:36px; }
+  .jf-pt{ position:relative; z-index:1; flex:1 0 72px; display:flex; flex-direction:column; align-items:center; gap:10px; padding:0; border:0; background:none; cursor:pointer; font:inherit; color:var(--story-gray); }
+  .jf-dot{ width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--story-sheet); box-shadow:inset 0 0 0 2px var(--story-edge); transition:box-shadow 0.2s ease, background 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1); }
+  .jf-dot::after{ content:''; width:8px; height:8px; border-radius:50%; background:var(--story-gray); transition:background 0.2s ease, transform 0.2s ease; }
+  .jf-pt.done .jf-dot{ box-shadow:inset 0 0 0 2px var(--cta); }
+  .jf-pt.done .jf-dot::after{ background:var(--cta); }
+  .jf-pt.on .jf-dot{ background:var(--cta); box-shadow:0 0 0 6px color-mix(in srgb, var(--cta) 22%, transparent); transform:scale(1.08); }
+  .jf-pt.on .jf-dot::after{ background:#ffffff; }
+  .jf-pt:hover .jf-dot{ transform:scale(1.08); }
+  .jf-lab{ font-size:13px; font-weight:500; line-height:1.25; text-align:center; white-space:nowrap; transition:color 0.2s ease; }
+  .jf-pt.on .jf-lab{ color:var(--story-title); }
+  .jf-pt:focus-visible{ outline:none; }
+  .jf-pt:focus-visible .jf-dot{ outline:2px solid var(--cta); outline-offset:3px; }
+
+  .jf-panel{ margin-top:26px; background:var(--story-card); border-radius:18px; padding:28px 30px 22px; min-height:280px; display:flex; flex-direction:column; }
+  .jf-panel.swap > *:not(.jf-nav){ animation:jfIn 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes jfIn{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+  .jf-k{ font-size:14px; font-weight:500; color:var(--story-gray); font-variant-numeric:tabular-nums; }
+  .jf-t{ margin-top:6px; font-family:var(--font-display); font-weight:600; font-size:clamp(24px, 2.2vw, 30px); letter-spacing:-0.02em; line-height:1.15; color:var(--story-title); }
+  .jf-d{ margin:12px 0 0; max-width:62ch; font-size:16px; line-height:1.6; letter-spacing:0.01em; color:var(--story-body); }
+  html:not([data-theme="white"]) .jf-d{ color:rgba(255,255,255,0.72); }
+  .jf-opts{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .jf-opts:empty, .jf-opt-d:empty, .jf-note:empty{ display:none; }
+  .jf-opt{ font:inherit; font-size:14.5px; font-weight:500; color:var(--story-title); background:transparent; border:0; box-shadow:inset 0 0 0 1px var(--story-edge); border-radius:999px; padding:8px 14px; cursor:pointer; transition:background 0.15s ease, box-shadow 0.15s ease, color 0.15s ease; }
+  .jf-opt:hover{ box-shadow:inset 0 0 0 1px var(--story-gray); }
+  .jf-opt[aria-pressed="true"]{ background:var(--cta); color:#ffffff; box-shadow:none; }
+  .jf-opt small{ font-size:11.5px; font-weight:500; opacity:0.8; margin-left:6px; }
+  .jf-opt-d{ margin:14px 0 0; max-width:62ch; font-size:15px; line-height:1.55; letter-spacing:0.01em; color:var(--story-title); }
+  .jf-note{ margin:12px 0 0; font-size:13.5px; line-height:1.5; color:var(--story-gray); }
+  .jf-nav{ margin-top:auto; padding-top:22px; display:flex; align-items:center; justify-content:flex-end; gap:12px; }
+  .jf-count{ font-size:13px; color:var(--story-gray); font-variant-numeric:tabular-nums; min-width:40px; text-align:center; }
+  .jf-btn{ width:36px; height:36px; border-radius:50%; border:0; padding:0; cursor:pointer; display:flex; align-items:center; justify-content:center; background:transparent; color:var(--story-title); box-shadow:inset 0 0 0 1px var(--story-edge); transition:background 0.15s ease; }
+  .jf-btn:hover{ background:var(--story-sheet); }
+  .jf-btn:disabled{ opacity:0.3; cursor:default; background:transparent; }
+  .jf-btn svg{ width:16px; height:16px; }
+  .story-gallery-cap{ margin:clamp(48px, 5vw, 72px) 0 0; font-size:15px; font-weight:500; color:var(--story-gray); }
+  .story-gallery-cap + .story-gallery{ margin-top:14px; }
+  @container (max-width:640px){
+    .jf-track{ margin:0 -4px; }
+    .jf-rail{ justify-content:flex-start; gap:0; }
+    .jf-pt{ flex:0 0 76px; }
+    .jf-panel{ padding:22px 20px 18px; border-radius:16px; min-height:0; }
+    .jf-d{ font-size:15.5px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .jf-panel.swap > *{ animation:none; }
+    .jf-line-fill, .jf-dot{ transition:none; }
+  }
+
+  /* JOURNEY PANEL — one column; the choices sit under the point */
+  .jf-body{ display:block; }
+  .jf-side .jf-opts{ margin-top:18px; }
+
+  /* THE BOAT — a little rowboat rides the line and glides to the picked
+     point, bobbing gently on the water. */
+  .jf-rail{ padding-top:18px; }
+  .jf-line{ top:31px; }
+  .jf-boat{ position:absolute; left:0; top:10px; width:56px; height:27px; color:var(--story-title); pointer-events:none; transform:translateX(var(--jf-x, 0px)); transition:transform 0.7s cubic-bezier(0.45, 0, 0.2, 1); }
+  .jf-boat.instant{ transition:none; }
+  .jf-boat-in{ width:100%; height:100%; transition:transform 0.3s ease; }
+  .jf-boat.back .jf-boat-in{ transform:scaleX(-1); }
+  .jf-boat svg{ display:block; width:100%; height:100%; overflow:visible; animation:jfBob 2.4s ease-in-out infinite; transform-origin:50% 80%; }
+  @keyframes jfBob{
+    0%, 100% { transform:translateY(0) rotate(0deg); }
+    50%      { transform:translateY(-2px) rotate(-2deg); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .jf-boat{ transition:none; }
+    .jf-boat svg{ animation:none; }
+  }
+
+  /* NO DOTS — the boat is the marker: it sits on the river line at the
+     picked point. The labels are what people tap. */
+  .jf-dot, .jf-pt.on .jf-dot, .jf-pt.done .jf-dot{ background:none; box-shadow:none; transform:none; }
+  .jf-dot::after, .jf-pt.on .jf-dot::after, .jf-pt.done .jf-dot::after{ display:none; }
+  .jf-pt:hover .jf-dot{ transform:none; }
+  .jf-pt:hover .jf-lab{ color:var(--story-title); }
+  .jf-pt:focus-visible .jf-dot{ outline:none; }
+  .jf-pt:focus-visible .jf-lab{ outline:2px solid var(--cta); outline-offset:3px; border-radius:4px; }
+  .jf-dot{ height:18px; }
+  .jf-line{ top:26px; }
+  .jf-boat{ top:6px; }
+
+  /* PAINTING PALETTE — the journey uses the scroll's own mineral
+     blue-green (azurite and malachite) instead of the site's indigo. */
+  #liFlow{ --li-accent:#8fc9bd; --li-on:#10201d; --li-faint:rgba(255,255,255,0.16); }
+  html[data-theme="white"] #liFlow{ --li-accent:#2f7a6f; --li-on:#ffffff; --li-faint:rgba(0,0,0,0.12); }
+
+  /* RIVER — a soft wavy line drawn to fit; the stretch already travelled
+     fills in with the mineral green as the boat moves */
+  .jf-rail{ padding-top:26px; }
+  .jf-river{ position:absolute; left:0; top:27px; height:16px; overflow:visible; pointer-events:none; }
+  .jf-river path{ fill:none; stroke-linecap:round; stroke-width:2.2; }
+  .jf-river-bg{ stroke:var(--li-faint); }
+  .jf-river-fg{ stroke:var(--li-accent); transition:stroke-dashoffset 0.7s cubic-bezier(0.45, 0, 0.2, 1); }
+  .jf-boat{ top:9px; width:68px; height:34px; }
+  @media (prefers-reduced-motion: reduce){ .jf-river-fg{ transition:none; } }
+
+  /* TEXT RIGHT ON THE PAGE — no grey box */
+  .jf-panel{ background:none; border-radius:0; padding:0; margin-top:26px; }
+  .jf-opt[aria-pressed="true"]{ background:var(--li-accent); color:var(--li-on); }
+  .jf-pt:focus-visible .jf-lab{ outline-color:var(--li-accent); }
+  .jf-nav{ justify-content:flex-start; padding-top:24px; }
+  @container (max-width:640px){
+    .jf-panel{ padding:0; }
+  }
+
+  /* PLAIN TABS — no line, no boat: the stage names are the tabs, the
+     current one bright with a short mineral-green bar under it */
+  .jf-rail{ padding-top:0; }
+  .jf-dot{ display:none; }
+  .jf-pt{ gap:0; padding:8px 0 12px; }
+  .jf-lab{ position:relative; font-size:14px; }
+  .jf-lab::after{ content:''; position:absolute; left:50%; bottom:-10px; width:18px; height:2px; margin-left:-9px; border-radius:1px; background:var(--li-accent); opacity:0; transform:scaleX(0.4); transition:opacity 0.2s ease, transform 0.25s ease; }
+  .jf-pt.on .jf-lab{ color:var(--story-title); font-weight:600; }
+  .jf-pt.on .jf-lab::after{ opacity:1; transform:none; }
+  .jf-track{ border-bottom:1px solid var(--story-edge); }
+
+  /* PLAYER FLOW CHART (A Thousand Li popup) — boxes and arrows, in the
+     popup's own theme colours; rows stack into one column on narrow
+     screens and the arrows turn to point down. */
+  .lif{ --lif-accent:#8fc9bd; margin-top:32px; display:flex; flex-direction:column; align-items:stretch; }
+  html[data-theme="white"] .lif{ --lif-accent:#2f7a6f; }
+  .lif-row{ display:flex; align-items:stretch; gap:10px; }
+  .lif-row > .lif-node{ flex:1 1 0; min-width:0; }
+  .lif-solo{ justify-content:center; }
+  .lif-solo > .lif-node{ flex:0 1 520px; }
+  .lif-arr{ flex:none; align-self:center; width:20px; height:20px; color:var(--story-gray); }
+  .lif-node{ background:var(--story-card); border-radius:12px; padding:14px 16px; font-size:14.5px; line-height:1.45; color:var(--story-title); display:flex; flex-direction:column; justify-content:center; }
+  .lif-node .n-k{ font-size:12px; font-weight:500; color:var(--story-gray); margin-bottom:4px; }
+  .lif-node .n-t{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:15px; font-weight:600; margin-bottom:4px; }
+  .lif-node .n-d{ font-size:13.5px; line-height:1.5; color:var(--story-body); }
+  html:not([data-theme="white"]) .lif-node .n-d{ color:rgba(255,255,255,0.72); }
+  .lif-decide{ background:none; padding:0; position:relative; min-height:96px; align-items:center; text-align:center; font-weight:600; }
+  .lif-decide::before{ content:''; position:absolute; inset:0; background:var(--story-card); clip-path:polygon(50% 0, 100% 50%, 50% 100%, 0 50%); box-shadow:none; }
+  .lif-decide::after{ content:''; position:absolute; inset:0; background:var(--lif-accent); clip-path:polygon(50% 0, 100% 50%, 50% 100%, 0 50%, 50% 0, 50% 2px, 1.6% 50%, 50% calc(100% - 2px), 98.4% 50%, 50% 2px); }
+  .lif-decide span{ position:relative; z-index:1; padding:0 28px; font-size:14px; line-height:1.3; }
+  .lif-pick{ box-shadow:inset 0 0 0 1.5px var(--lif-accent); }
+  .lif-tag{ font-size:11px; font-weight:500; color:var(--story-sheet); background:var(--lif-accent); border-radius:999px; padding:2px 8px; }
+  html[data-theme="white"] .lif-tag{ color:#ffffff; }
+  .lif-down{ display:flex; align-items:center; justify-content:center; gap:10px; height:56px; color:var(--story-gray); }
+  .lif-down svg{ width:16px; height:40px; flex:none; }
+  .lif-down span{ font-size:13px; }
+  .lif-group{ border:1px solid var(--story-edge); border-radius:16px; padding:16px 16px 18px; }
+  .lif-dashed{ border-style:dashed; }
+  .lif-g-t{ font-size:13.5px; font-weight:500; color:var(--story-gray); margin:0 2px 12px; }
+  .lif-grid{ display:grid; gap:10px; }
+  .lif-grid.c3{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .lif-grid.c5{ grid-template-columns:repeat(5, minmax(0, 1fr)); }
+  .lif-grid > .lif-node{ justify-content:flex-start; }
+  .lif-note{ margin:12px 2px 0; font-size:13px; line-height:1.5; color:var(--story-gray); }
+  .lif-center{ text-align:center; max-width:640px; align-self:center; }
+  .lif-end{ text-align:center; }
+  @container (max-width:960px){
+    .lif-grid.c5{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  }
+  @container (max-width:700px){
+    .lif-row{ flex-direction:column; gap:6px; }
+    .lif-row > .lif-node{ flex:none; }
+    .lif-solo > .lif-node, .lif-solo > .lif-year{ flex:none; }
+    .lif-arr{ transform:rotate(90deg); }
+    .lif-decide{ min-height:110px; }
+    .lif-grid.c3, .lif-grid.c5{ grid-template-columns:minmax(0, 1fr); }
+    .lif-down{ height:52px; }
+    .lif-down span{ max-width:60%; }
+  }
+  .lif-year{ text-align:left; }
+  .lif-solo > .lif-year{ flex:0 1 640px; }
+  @container (max-width:700px){
+    .lif .lif-solo > .lif-node{ flex:none; }
+  }
+
+  /* PLAYER FLOW BOARD (A Thousand Li popup) — the whiteboard layout,
+     drawn on a 1000-unit-wide board that scales with the popup like a
+     picture. Every size is in board units (--u = 1/1000 of the width). */
+  .lb-wrap{ container-type:inline-size; margin-top:32px; }
+  .lb{ --u:0.1cqw; --lb-accent:#8fc9bd; position:relative; width:100%; height:calc(900 * var(--u)); }
+  html[data-theme="white"] .lb{ --lb-accent:#2f7a6f; }
+  .lb > *{ position:absolute; left:calc(var(--x) * var(--u)); top:calc(var(--y) * var(--u)); width:calc(var(--w) * var(--u)); }
+  .lb-n, .lb-sec{ height:calc(var(--h) * var(--u)); box-sizing:border-box; }
+  .lb-arrows{ left:0; top:0; width:100%; height:100%; overflow:visible; color:var(--story-gray); }
+  .lb-arrows path{ fill:none; stroke:currentColor; stroke-width:1.4; vector-effect:non-scaling-stroke; stroke-linecap:round; stroke-linejoin:round; }
+  .lb-sec{ border:1px solid var(--story-edge); border-radius:calc(16 * var(--u)); }
+  .lb-dash{ border-style:dashed; }
+  .lb-n{ display:flex; flex-direction:column; justify-content:center; background:var(--story-card); border-radius:calc(12 * var(--u)); padding:calc(10 * var(--u)) calc(13 * var(--u)); font-size:calc(14 * var(--u)); line-height:1.4; color:var(--story-title); }
+  .lb-pill{ border-radius:999px; text-align:center; align-items:center; }
+  .lb-end{ text-align:center; }
+  .lb-opt{ justify-content:flex-start; font-size:calc(13 * var(--u)); line-height:1.45; color:var(--story-body); }
+  html:not([data-theme="white"]) .lb-opt{ color:rgba(255,255,255,0.72); }
+  .lb-opt b{ display:flex; align-items:center; gap:calc(6 * var(--u)); font-size:calc(14.5 * var(--u)); font-weight:600; color:var(--story-title); margin-bottom:calc(4 * var(--u)); }
+  .lb-opt i{ font-style:normal; font-size:calc(10.5 * var(--u)); font-weight:500; color:var(--story-sheet); background:var(--lb-accent); border-radius:999px; padding:calc(1.5 * var(--u)) calc(7 * var(--u)); }
+  html[data-theme="white"] .lb-opt i{ color:#ffffff; }
+  .lb-opt em{ font-style:normal; font-size:calc(12 * var(--u)); font-weight:500; color:var(--story-gray); margin-bottom:calc(3 * var(--u)); }
+  .lb-river{ padding:calc(16 * var(--u)) calc(18 * var(--u)); }
+  .lb-pick{ box-shadow:inset 0 0 0 1.5px var(--lb-accent); }
+  .lb-dia{ background:none; padding:0; align-items:center; text-align:center; font-weight:600; }
+  .lb-dia::before, .lb-dia::after{ content:''; position:absolute; inset:0; clip-path:polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .lb-dia::before{ background:var(--lb-accent); }
+  .lb-dia::after{ inset:1.5px; background:var(--story-card); }
+  .lb-dia span{ position:relative; z-index:1; padding:0 calc(26 * var(--u)); font-size:calc(13.5 * var(--u)); line-height:1.3; }
+  .lb-lab{ font-size:calc(12.5 * var(--u)); line-height:1.4; color:var(--story-gray); }
+  .lb-title{ font-size:calc(13 * var(--u)); font-weight:500; }
+  .lb-note{ font-size:calc(12 * var(--u)); }
+  .lb-arrow-lab{ font-size:calc(12 * var(--u)); }
+  .lb-right{ text-align:right; }
+
+  /* FLOW BOARD v2 — site blue, left-aligned text, bigger type */
+  .lb{ --lb-accent:var(--cta); height:calc(1030 * var(--u)); }
+  html[data-theme="white"] .lb{ --lb-accent:var(--cta); }
+  .lb-n{ font-size:calc(16.5 * var(--u)); text-align:left; align-items:flex-start; padding:calc(12 * var(--u)) calc(15 * var(--u)); }
+  .lb-opt{ font-size:calc(15.5 * var(--u)); }
+  .lb-opt b{ font-size:calc(17 * var(--u)); }
+  .lb-opt i{ font-size:calc(12 * var(--u)); color:#ffffff; }
+  .lb-opt em{ font-size:calc(14 * var(--u)); }
+  .lb-river{ padding:calc(18 * var(--u)) calc(20 * var(--u)); }
+  .lb-end{ text-align:left; }
+  .lb-dia{ align-items:center; }
+  .lb-dia span{ font-size:calc(16 * var(--u)); text-align:center; padding:0 calc(24 * var(--u)); }
+  .lb-lab, .lb-arrow-lab{ font-size:calc(14 * var(--u)); }
+  .lb-title{ font-size:calc(15 * var(--u)); }
+  .lb-note{ font-size:calc(14 * var(--u)); }
+  .lb{ height:calc(1090 * var(--u)); }
+
+  /* FLOW BOARD v3 — numbered stages read top to bottom; rounded arrows in
+     the same stroke style as the site's icons; one-line stop titles */
+  .lb{ height:calc(960 * var(--u)); }
+  .lb-arrows path{ stroke-width:1.8; }
+  .lb-num{ display:inline-flex; align-items:center; justify-content:center; width:calc(22 * var(--u)); height:calc(22 * var(--u)); margin-right:calc(8 * var(--u)); border-radius:50%; background:var(--cta); color:#ffffff; font-family:var(--font-display); font-weight:600; font-size:calc(12.5 * var(--u)); line-height:1; flex:none; }
+  .lb-stage{ display:flex; align-items:center; font-size:calc(15.5 * var(--u)); font-weight:600; color:var(--story-title); }
+  .lb-opt em{ display:flex; align-items:center; color:var(--story-title); font-weight:600; font-size:calc(15 * var(--u)); margin-bottom:calc(6 * var(--u)); }
+  .lb-river b{ font-size:calc(15.5 * var(--u)); color:var(--story-gray); font-weight:500; }
+  .lb-end{ font-size:calc(15.5 * var(--u)); }
+  .lb-stop b{ white-space:nowrap; }
+  .lb-arrow-lab{ color:var(--story-gray); }
+  .lb-ask{ font-weight:600; box-shadow:inset 0 0 0 1.5px var(--cta); }
+
+  /* FLOW BOARD — geometric / Apple pass: solid arrows (thick bar, filled
+     triangle head), Nohemi titles, rounder cards, no section outlines,
+     and one solid blue block for the choice */
+  .lb-arrows{ color:var(--story-gray); opacity:0.75; }
+  .lb-arrows path{ stroke-width:4; vector-effect:none; stroke-linecap:butt; }
+  .lb-sec{ border:0; background:none; }
+  .lb-n{ border-radius:calc(18 * var(--u)); }
+  .lb-stage, .lb-title{ font-family:var(--font-display); font-weight:600; letter-spacing:-0.01em; font-size:calc(17 * var(--u)); color:var(--story-title); }
+  .lb-opt b, .lb-opt em{ font-family:var(--font-display); font-weight:600; letter-spacing:-0.01em; }
+  .lb-river b{ font-family:inherit; }
+  .lb-ask{ background:var(--cta); color:#ffffff; box-shadow:none; font-family:var(--font-display); font-weight:600; font-size:calc(18 * var(--u)); letter-spacing:-0.01em; }
+  .lb-pick{ box-shadow:inset 0 0 0 2px var(--cta); }
+  .lb-arrow-lab{ font-size:calc(13.5 * var(--u)); }
+  .lb-arrows{ opacity:0.55; }
+  .lb-arrows path{ fill:currentColor; stroke:none; }
+
+  /* FLOW BOARD — titles in Sofia Pro (the Adobe font) like the rest of
+     the reading text, with typed stage numbers 01–05 in blue */
+  .lb-stage, .lb-title, .lb-opt b, .lb-opt em, .lb-ask{ font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing:0; }
+  .lb-k{ color:var(--cta); font-weight:600; margin-right:calc(8 * var(--u)); font-variant-numeric:tabular-nums; }
+  .lb-ask .lb-k{ color:#ffffff; }
+  .lb .lb-opt em{ font-size:calc(17 * var(--u)); color:var(--story-title); }
+
+  .lb-def{ font-size:calc(11.5 * var(--u)); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--cta); margin-left:calc(4 * var(--u)); }
+  .lb .lb-k{ font-size:calc(28 * var(--u)); font-weight:700; line-height:1; letter-spacing:-0.02em; margin-right:calc(10 * var(--u)); }
+  .lb .lb-stage, .lb .lb-opt em{ align-items:center; }
+  .lb{ height:calc(1104 * var(--u)); }
+  .lb .lb-stage{ height:calc(32 * var(--u)); }
+
+  /* FLOW CHART (normal flow) — every card sizes to its own text, so the
+     space above and below the words is always the same. All sizes are in
+     board units (--u = 1/1000 of the chart's width), so the chart scales
+     like a picture. */
+  .lbf-wrap{ container-type:inline-size; margin-top:32px; }
+  .lbf{ --u:0.1cqw; display:flex; flex-direction:column; color:var(--story-title); font-family:"sofia-pro", -apple-system, BlinkMacSystemFont, sans-serif; }
+  .lbf-stage{ display:flex; align-items:center; gap:calc(10 * var(--u)); margin-bottom:calc(12 * var(--u)); font-size:calc(17 * var(--u)); font-weight:600; color:var(--story-title); }
+  .lbf-k{ font-size:calc(28 * var(--u)); font-weight:700; line-height:1; letter-spacing:-0.02em; color:var(--cta); font-variant-numeric:tabular-nums; }
+  .lbf-c{ background:var(--story-card); border-radius:calc(18 * var(--u)); padding:calc(16 * var(--u)) calc(18 * var(--u)); font-size:calc(15.5 * var(--u)); line-height:1.45; color:var(--story-body); }
+  html:not([data-theme="white"]) .lbf-c{ color:rgba(255,255,255,0.72); }
+  .lbf-c b{ display:flex; align-items:center; gap:calc(8 * var(--u)); font-size:calc(17 * var(--u)); font-weight:600; color:var(--story-title); margin-bottom:calc(5 * var(--u)); white-space:nowrap; }
+  .lbf-plain{ font-size:calc(16.5 * var(--u)); color:var(--story-title) !important; display:flex; align-items:center; }
+  .lbf-row1{ display:grid; grid-template-columns:calc(180 * var(--u)) calc(40 * var(--u)) calc(200 * var(--u)) calc(40 * var(--u)) calc(200 * var(--u)) calc(40 * var(--u)) calc(220 * var(--u)); align-items:stretch; }
+  .lbf-ar{ align-self:center; justify-self:center; width:calc(26 * var(--u)); height:calc(18 * var(--u)); fill:var(--story-gray); opacity:0.6; }
+  .lbf-ask{ display:flex; align-items:center; background:var(--cta); color:#ffffff !important; font-size:calc(18 * var(--u)); font-weight:600; }
+  .lbf-down{ position:relative; height:calc(64 * var(--u)); }
+  .lbf-down svg{ position:absolute; left:calc((var(--ax) - 10) * var(--u)); top:calc(8 * var(--u)); width:calc(20 * var(--u)); height:calc(48 * var(--u)); fill:var(--story-gray); opacity:0.6; }
+  .lbf-down span{ position:absolute; left:calc((var(--ax) + 16) * var(--u)); top:50%; transform:translateY(-50%); font-size:calc(13.5 * var(--u)); color:var(--story-gray); white-space:nowrap; }
+  .lbf-grid{ display:grid; gap:calc(18 * var(--u)); align-items:stretch; }
+  .lbf-grid.c3{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .lbf-grid.c5{ grid-template-columns:repeat(5, minmax(0, 1fr)); }
+  .lbf-pick{ box-shadow:inset 0 0 0 2px var(--cta); }
+  .lbf-def{ font-size:calc(11.5 * var(--u)); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--cta); }
+  .lbf-note{ margin:calc(10 * var(--u)) 0 0; font-size:calc(14 * var(--u)); line-height:1.45; color:var(--story-gray); }
 </style>
 </head>
 <body>
@@ -3584,16 +3877,48 @@
       <h2>Step inside the painting.</h2>
       <p class="story-lead"><strong>A Thousand Li is a VR learning experience designed to close that gap.</strong> Developed as my MFA &amp; MS in Human-Computer Interaction thesis, it reconstructs a historic landscape painting as a space people can step inside, and explores how immersive interaction can make art history and environmental education more engaging and accessible.</p>
     </div>
-    <div class="story-tools">
-      <div><div class="story-tool-label">Thesis</div><div class="story-tool-name">MFA &amp; MS</div></div>
-      <div><div class="story-tool-label">School</div><div class="story-tool-name">Iowa State</div></div>
-      <div><div class="story-tool-label">Built in</div><div class="story-tool-name">Unity</div></div>
-    </div>
 
     <div class="story-section">
       <h2>Play first, learn on demand.</h2>
       <p class="story-lead"><strong>The core design principle was play first, learn on demand.</strong> Users pilot a boat across the painting, watch petals drift on the wind, follow fish weaving through the water, and climb a path toward a mountain temple. I designed and built each mechanic, from particle systems driving the petals to scripted fish behavior, so the painting invites action instead of passive viewing. Optional info points let curious users dig into the art history of the era without interrupting those who just want to explore, and reframe an 11th-century way of seeing nature through a contemporary lens on our place in the environment.</p>
     </div>
+    <div class="story-section">
+      <h2>Fifteen minutes, one year.</h2>
+      <p class="story-lead">The whole trip takes about 15 minutes. The flow chart below maps it from start to finish: how players enter the painting, choose a comfortable way to move, travel the river through all four seasons, and stop for the interactions along the way.</p>
+    </div>
+    <div class="lbf-wrap"><div class="lbf" role="img" aria-label="Player flow chart. 01 Enter the painting: headset on, seated or standing; the scroll unrolls around them; they step through into the painting and pick a way to move. 02 Choose a way to move: Glide (default), Teleport or Row by hand, with comfort vignette, snap turning, seated mode, height reset and subtitles always on. 03 Down the river through one year, about 15 minutes. 04 Interactions along the river, anytime: catch petals, go fishing, visit the temple, meet the painter, info points. 05 Step out and see the whole painting with their route traced across it.">
+        <div class="lbf-stage"><span class="lbf-k">01</span>Enter the painting</div>
+        <div class="lbf-row1">
+          <div class="lbf-c lbf-plain">Headset on, seated or standing</div><svg class="lbf-ar" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 6.8 H17 V0 L29 10 L17 20 V13.2 H2 Z"/></svg>
+          <div class="lbf-c lbf-plain">The scroll unrolls all around them</div><svg class="lbf-ar" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 6.8 H17 V0 L29 10 L17 20 V13.2 H2 Z"/></svg>
+          <div class="lbf-c lbf-plain">They step through into the painting</div><svg class="lbf-ar" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 6.8 H17 V0 L29 10 L17 20 V13.2 H2 Z"/></svg>
+          <div class="lbf-c lbf-ask">Pick a way to move</div>
+        </div>
+        <div class="lbf-down" style="--ax:810"><svg viewBox="0 0 20 48" aria-hidden="true"><path d="M6.8 0 V36 H0 L10 48 L20 36 H13.2 V0 Z"/></svg><span>players choose</span></div>
+        <div class="lbf-stage"><span class="lbf-k">02</span>Choose a way to move: comfort and access</div>
+        <div class="lbf-grid c3">
+          <div class="lbf-c lbf-pick"><b>Glide <span class="lbf-def">Default</span></b>Smooth auto-locomotion along the river at a steady pace. No stick input needed.</div>
+          <div class="lbf-c "><b>Teleport</b>Point and jump from dock to dock with a quick fade. Zero continuous motion.</div>
+          <div class="lbf-c "><b>Row by hand</b>Physical rowing with tracked controllers. The most agency, and the most motion.</div>
+        </div>
+        <p class="lbf-note">Always on: comfort vignette, snap turning, seated mode, height reset and subtitles. Change anytime from the wrist menu.</p>
+        <div class="lbf-down" style="--ax:380"><svg viewBox="0 0 20 48" aria-hidden="true"><path d="M6.8 0 V36 H0 L10 48 L20 36 H13.2 V0 Z"/></svg><span>set off down the river</span></div>
+        <div class="lbf-stage"><span class="lbf-k">03</span>Down the river, about 15 minutes</div>
+        <div class="lbf-c "><b>Through one year</b>The world shifts around players from spring to winter: petals on the wind, lotus on the water, red autumn trees, snow on the peaks. The seasons follow the 24 solar terms, the calendar that once told farmers when to plant and harvest, so players feel time pass the way the painters did, in step with nature.</div>
+        <div class="lbf-down" style="--ax:380"><svg viewBox="0 0 20 48" aria-hidden="true"><path d="M10 0 L20 12 H13.2 V36 H20 L10 48 L0 36 H6.8 V12 H0 Z"/></svg><span>dock anytime, then carry on</span></div>
+        <div class="lbf-stage"><span class="lbf-k">04</span>Interactions along the river</div>
+        <div class="lbf-grid c5">
+          <div class="lbf-c "><b>Catch petals</b>Reach out to catch what drifts past: blossom, lotus, leaves, snow.</div>
+          <div class="lbf-c "><b>Go fishing</b>Grab the net and scoop up fish. In winter, fish through the ice.</div>
+          <div class="lbf-c "><b>Visit the temple</b>Walk or teleport up the path into a Northern Song temple.</div>
+          <div class="lbf-c "><b>Meet the painter</b>A voiced, subtitled talk on how the scroll was made.</div>
+          <div class="lbf-c "><b>Info points</b>Point to open a short history panel, or skip it.</div>
+        </div>
+        <div class="lbf-down" style="--ax:380"><svg viewBox="0 0 20 48" aria-hidden="true"><path d="M6.8 0 V36 H0 L10 48 L20 36 H13.2 V0 Z"/></svg><span>at the end of the scroll</span></div>
+        <div class="lbf-stage"><span class="lbf-k">05</span>Step out</div>
+        <div class="lbf-c lbf-plain">Players leave the scroll and see the whole painting, with their route traced across it.</div>
+      </div></div>
+    <p class="story-gallery-cap">Stills from the experience, and a few moments from my MFA/MS thesis exhibition.</p>
     <div class="story-gallery">
       <img src="assets/VR01.jpg" alt="A Thousand Li, still 1" loading="lazy">
       <img src="assets/VR02.jpg" alt="A Thousand Li, still 2" loading="lazy">
@@ -5928,6 +6253,7 @@
       if (storyOpen && e.target.closest('.dock-item')) closeStory();
     }, true);
   })();
+
 </script>
 
 </body>
