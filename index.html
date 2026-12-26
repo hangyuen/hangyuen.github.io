@@ -6345,8 +6345,11 @@
       if (story.classList.contains('open')){
         if (box.firstChild) return;
         const f = document.createElement('iframe');
-        f.src = 'game.html'; f.title = 'Love at First Sight';
+        f.title = 'Love at First Sight';
         box.appendChild(f);
+        // ask which version is on the server, so a newly uploaded game.html shows at once instead of a saved copy
+        const open = v => { if (!f.src) f.src = 'game.html' + v; }; setTimeout(open, 1500, '');
+        fetch('game.html', { method:'HEAD', cache:'no-store' }).then(r => { const v = r.headers.get('etag') || r.headers.get('last-modified'); open(v ? '?v=' + encodeURIComponent(v.replace(/[^\w]/g, '')) : ''); }).catch(() => open(''));
       } else timer = setTimeout(() => box.replaceChildren(), 700);
     }
     new MutationObserver(sync).observe(story, { attributes:true, attributeFilter:['class'] });
