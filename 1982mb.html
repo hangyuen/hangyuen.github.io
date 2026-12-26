@@ -694,6 +694,22 @@
   .page-title{ font-size:clamp(38px, 5.6vw, 64px); font-weight:700; letter-spacing:-0.025em; font-synthesis-weight:none; }
 
   .page-title, .color-selected-name, .detail-card-title, .load-toast-title{ font-family:"sofia-pro", 'Nohemi', "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
+
+  /* Larger computers: the reading text grows a little with the screen, by the
+     same steps as the homepage popups. Titles, spacing and layout are unchanged. */
+  :root{ --read:1; }
+  @media (min-width:1280px){ :root{ --read:1.09; } }
+  @media (min-width:1500px){ :root{ --read:1.15; } }
+  @media (min-width:1800px){ :root{ --read:1.21; } }
+  @media (min-width:1280px){
+    .page-description{ font-size:calc(17px * var(--read)); }
+    .color-selected-name{ font-size:calc(17px * var(--read)); }
+    .color-selected-meta, .hero-hint{ font-size:calc(13.5px * var(--read)); }
+    .footnote{ font-size:calc(12.5px * var(--read)); max-width:760px; }
+    .back-link{ font-size:calc(16px * var(--read)); }
+    .detail-card-title{ font-size:calc(16px * var(--read)); }
+    .detail-card-body{ font-size:calc(14px * var(--read)); }
+  }
 </style>
 </head>
 <body>
