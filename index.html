@@ -3606,6 +3606,24 @@
     .story-overlay .story-tool-label, .story-overlay .story-credits-label{ font-size:calc(13.5px * var(--read)) !important; }
     .story-overlay .uxcs .source{ font-size:calc(13px * var(--read)) !important; }
   }
+
+  /* iMac and 4K screens: the windows that open from the dock (About Me, Voyage,
+     Contact, Instagram, LinkedIn) are shown larger as a whole, so their design
+     and proportions stay the same, and the dock's labels grow too.
+     Laptops are not affected. */
+  @media (min-width:1800px) and (min-height:850px){
+    .about-overlay .about-window{ zoom:1.08; }
+    .dock-tip{ height:40px; }
+    .dock-tip-drop{ top:56px; }
+    .dock-tip-text, .dock-tip-measure{ font-size:18px; }
+  }
+  @media (min-width:1800px) and (min-height:1040px){ .about-overlay .about-window{ zoom:1.14; } }
+  @media (min-width:2200px) and (min-height:1200px){
+    .about-overlay .about-window{ zoom:1.22; }
+    .dock-tip{ height:42px; }
+    .dock-tip-drop{ top:58px; }
+    .dock-tip-text, .dock-tip-measure{ font-size:19px; }
+  }
 </style>
 </head>
 <body>
