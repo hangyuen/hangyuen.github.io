@@ -3591,6 +3591,21 @@
 
   /* visitors who arrive on a share link see the popup first, not the tip */
   body.from-link .onboard-tip{ display:none; }
+
+  /* Larger computers: the reading text in every popup grows a little with the screen.
+     1 = the original sizes. game.html copies these sizes by itself. */
+  :root{ --read:1; }
+  @media (min-width:1280px){ :root{ --read:1.09; } }
+  @media (min-width:1500px){ :root{ --read:1.15; } }
+  @media (min-width:1800px){ :root{ --read:1.21; } }
+  @media (min-width:1280px){
+    .story-overlay .story-lead, .story-overlay .story-tagline, .story-overlay .uxcs .lead{ font-size:calc(17px * var(--read)) !important; }
+    .story-overlay .story-eyebrow, .story-overlay .uxcs .eyebrow, .story-overlay .story-readtime, .story-overlay .story-screenings, .story-overlay .story-pub-venue, .story-overlay .story-gallery-cap{ font-size:calc(15px * var(--read)) !important; }
+    .story-overlay .story-pub-authors, .story-overlay .story-pub-link, .story-overlay .story-credits-value{ font-size:calc(16px * var(--read)) !important; }
+    .story-overlay .story-pub-meta, .story-overlay .uxcs .takeaway{ font-size:calc(14px * var(--read)) !important; }
+    .story-overlay .story-tool-label, .story-overlay .story-credits-label{ font-size:calc(13.5px * var(--read)) !important; }
+    .story-overlay .uxcs .source{ font-size:calc(13px * var(--read)) !important; }
+  }
 </style>
 </head>
 <body>
