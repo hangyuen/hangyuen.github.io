@@ -910,6 +910,20 @@
   .art-title{ font-weight:700; font-synthesis-weight:none; }
 
   .page-title, .art-title, .intro-toast-title{ font-family:"sofia-pro", 'Nohemi', "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
+
+  /* Larger computers: the reading text grows a little with the screen, more gently than
+     on the other pages, so the artworks keep their size. Titles, spacing and layout are unchanged. */
+  :root{ --read:1; }
+  @media (min-width:1280px){ :root{ --read:1.09; } }
+  @media (min-width:1500px){ :root{ --read:1.09; } }
+  @media (min-width:1800px){ :root{ --read:1.13; } }
+  @media (min-width:1400px){
+    .art-description{ font-size:calc(15.6px * var(--read)); line-height:1.46; }
+    .art-title{ font-size:calc(18.4px * var(--read)); }
+    .art-meta, .art-exhibition{ font-size:calc(12.6px * var(--read)); line-height:1.4; }
+    .art-link{ font-size:calc(14px * var(--read)); }
+    .back-link{ font-size:calc(16px * var(--read)); }
+  }
 </style>
 </head>
 <body>
