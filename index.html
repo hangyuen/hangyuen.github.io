@@ -6364,6 +6364,10 @@
   // name in the URL (…/#ar), and visiting that URL opens the popup right away.
   // The browser's Back button closes it again.
   (function(){
+    // tidy address: hangyuen.github.io/index.html#game becomes hangyuen.github.io/#game
+    if (/^https?:$/.test(location.protocol) && /\/index\.html$/i.test(location.pathname))
+      history.replaceState(history.state, '', location.pathname.replace(/index\.html$/i, '') + location.search + location.hash);
+
     const PAGES = {   // name in the URL: [the popup's id, how to open it, how to close it]
       ar:           ['arStory',        () => openStory('ar'),           () => closeStory()],
       vr:           ['vrStory',        () => openStory('vr'),           () => closeStory()],
