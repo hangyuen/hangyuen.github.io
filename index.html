@@ -3572,6 +3572,25 @@
   #gameStory .story-progress{ display:none; }
   #gameStory .story-scroll{ overflow:hidden; }
   .game-frame, .game-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+
+  /* PHONES: About me, Voyage, Let's Connect and Heading out? stop above the
+     dock (20px + 60px high + a gap), so the dock never covers their content */
+  @media (max-width:640px){
+    .about-overlay{ padding:64px 20px 94px; }
+    .about-overlay .about-window,
+    .about-overlay #journeyWindow{ max-height:100%; }
+    .about-overlay .about-scroll{ min-height:0; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+  }
+
+  /* GAME DESIGN popup: close button in the scene's own colors (wall red and
+     sky cream), the same in the black and white versions */
+  #gameStory .story-close{ background:#76261a; border-color:transparent; }
+  #gameStory .story-close:hover{ background:#8a3022; }
+  #gameStory .story-close:focus-visible{ outline-color:#fcf2cd; }
+  #gameStory .story-close svg{ stroke:#fcf2cd; }
+
+  /* visitors who arrive on a share link see the popup first, not the tip */
+  body.from-link .onboard-tip{ display:none; }
 </style>
 </head>
 <body>
@@ -6335,6 +6354,53 @@
       if (e.data === 'game:close' && box.firstChild && e.source === box.firstChild.contentWindow)
         document.dispatchEvent(new KeyboardEvent('keydown', { key:'Escape', bubbles:true }));
     });
+  })();
+
+
+  // SHARE LINKS — every popup has its own address. Opening a popup puts its
+  // name in the URL (…/#ar), and visiting that URL opens the popup right away.
+  // The browser's Back button closes it again.
+  (function(){
+    const PAGES = {   // name in the URL: [the popup's id, how to open it, how to close it]
+      ar:           ['arStory',        () => openStory('ar'),           () => closeStory()],
+      vr:           ['vrStory',        () => openStory('vr'),           () => closeStory()],
+      animation:    ['vfxStory',       () => openStory('vfx'),          () => closeStory()],
+      publications: ['pubStory',       () => openStory('publications'), () => closeStory()],
+      ux:           ['uxStory',        () => openStory('ux'),           () => closeStory()],
+      game:         ['gameStory',      () => openStory('game'),         () => closeStory()],
+      about:        ['aboutOverlay',   () => openAbout(),               () => closeAbout()],
+      voyage:       ['journeyOverlay', () => openJourney(),             () => closeJourney()],
+      contact:      ['contactOverlay', () => openContact(),             () => closeContact()]
+    };
+    const ALSO = { vfx:'animation', papel:'animation', journey:'voyage' };   // other spellings that work too
+    const names = Object.keys(PAGES), pane = n => document.getElementById(PAGES[n][0]);
+    const inUrl = () => { const h = location.hash.slice(1).toLowerCase(); return ALSO[h] || (names.includes(h) ? h : ''); };
+    const onScreen = () => names.find(n => pane(n).classList.contains('open')) || '';
+
+    // address -> popup
+    function follow(){
+      const want = inUrl(), now = onScreen();
+      if (want === now) return;
+      if (now) PAGES[now][2]();
+      if (want) PAGES[want][1]();
+    }
+    // popup -> address (waits a moment, so swapping two popups counts as one step)
+    let timer;
+    function record(){
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const now = onScreen();
+        if (!now) document.body.classList.remove('from-link');
+        if (now === inUrl()) return;
+        if (now) history[inUrl() ? 'replaceState' : 'pushState'](null, '', '#' + now);
+        else history.replaceState(null, '', location.pathname + location.search);
+      }, 80);
+    }
+    const watcher = new MutationObserver(record);
+    names.forEach(n => watcher.observe(pane(n), { attributes:true, attributeFilter:['class'] }));
+    window.addEventListener('popstate', follow);
+    window.addEventListener('hashchange', follow);
+    if (inUrl()){ document.body.classList.add('from-link'); follow(); }   // the welcome tip waits until the popup is closed
   })();
 
 </script>
