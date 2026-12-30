@@ -12,8 +12,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=swap" rel="stylesheet">
 <script>
-  // THEME — follows the main page: the same saved choice ("off" = dark,
-  // "white" = light), or the system appearance if nothing is saved yet.
   (function(){
     var saved = null;
     try { saved = localStorage.getItem('site-theme'); } catch (e) {}
@@ -31,23 +29,17 @@
   })();
 </script>
 <style>
-  /* BACKUP FONTS — only download if Sofia Pro (Adobe) ever fails to load.
-     Titles fall back to Nohemi (the original Unity-style title font);
-     reading text falls back to Nunito Sans, the closest free match. */
   @font-face{ font-family:'Nohemi'; src:url('assets/fonts/Nohemi-SemiBold.ttf') format('truetype'), url('https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-SemiBold.ttf') format('truetype'); font-weight:600 700; font-style:normal; font-display:swap; }
   @font-face{ font-family:'Nohemi'; src:url('assets/fonts/Nohemi-Medium.ttf') format('truetype'), url('https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Medium.ttf') format('truetype'); font-weight:400 500; font-style:normal; font-display:swap; }
 
 
   :root{
-    --bg: #f5f5f7;   /* light grey, same as the homepage's white theme */
+    --bg: #f5f5f7;
     --ink: #1d1d1f;
     --dim: #6e6e73;
     --accent: #0071e3;
     --hairline: rgba(0,0,0,0.08);
     --page-gutter: clamp(40px, 9vw, 123px);
-    /* fixed height for the text block under each frame, so a card with a
-       long description and a card with none still line up along the same
-       baseline in the row */
     --caption-height: 150px;
   }
 
@@ -61,7 +53,7 @@
     font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing:antialiased;
     -moz-osx-font-smoothing:grayscale;
-    padding-bottom:56px; /* same as the 56px above the Back link */
+    padding-bottom:56px;
   }
 
   a{ color:inherit; text-decoration:none; }
@@ -76,9 +68,6 @@
     *{ transition-duration:0.01ms !important; scroll-behavior:auto !important; animation-duration:0.01ms !important; animation-iteration-count:1 !important; }
   }
 
-  /* PAGE HEADER */
-  /* Header matches 1982mb.html: Back 56px from the top and one page
-     gutter from the left, title 40px below Back, intro 10px below title */
   .page-header{
     padding:56px var(--page-gutter) 0;
   }
@@ -110,14 +99,6 @@
     margin-bottom:48px;
   }
 
-  /* INTRO POP-UP — restyled to match the homepage tutorial card and the
-     "Off to Instagram?" pop-up: dark rounded icon tile, 19px bold title,
-     14.5px grey body, blue rounded "Got it" button. Because this page's
-     background is white, the card is a slightly warm-grey solid panel with
-     a visible hairline border and a deeper shadow, so it still reads as a
-     floating card instead of blending into the page. It slides in on every
-     visit; the blue bar counts down the time before it leaves, and hovering
-     pauses it so people can finish reading. */
   .intro-toast{
     position:fixed;
     top:56px;
@@ -169,10 +150,8 @@
     font-weight:600;
     color:#1d1d1f;
   }
-  /* keep the label/title clear of the close X */
   .intro-toast-label,
   .intro-toast-title{ padding-right:32px; }
-  /* no small all-caps label above the title */
   .intro-toast-label{ display:none; }
 
   .intro-toast-footer{
@@ -215,7 +194,6 @@
   .intro-toast-ok:hover{ background:#2f95ff; transform:translateY(-1px); }
   .intro-toast-ok:active{ transform:translateY(0) scale(0.97); }
 
-  /* small close X, top-right corner of the card */
   .intro-toast-close{
     position:absolute;
     top:14px;
@@ -235,7 +213,6 @@
   .intro-toast-close:hover{ background:rgba(0,0,0,0.10); color:rgba(0,0,0,0.85); }
   .intro-toast-close svg{ width:14px; height:14px; }
 
-  /* big screens: a touch larger so it doesn't look tiny on an iMac */
   @media (min-width:1800px){
     .intro-toast{ width:380px; padding:28px 30px 26px; }
     .intro-toast-title{ font-size:21px; }
@@ -257,7 +234,6 @@
     .intro-toast{ transform:none; }
   }
 
-  /* CAROUSEL */
   .carousel-wrap{
     position:relative;
     padding-bottom:12px;
@@ -271,10 +247,6 @@
     scroll-behavior:smooth;
     scroll-padding-inline:var(--page-gutter);
     -webkit-overflow-scrolling:touch;
-    /* a little breathing room above the cards: a scrolling row clips
-       anything that pokes out of it, so without this the top edge of a
-       hovered card got cut off. The negative margin keeps the layout
-       exactly where it was. */
     padding:20px var(--page-gutter) 0;
     margin-top:-20px;
     scrollbar-width:none;
@@ -282,9 +254,6 @@
   }
   .carousel-track::-webkit-scrollbar{ display:none; }
 
-  /* MOUSE DRAG — with a mouse you can click and drag the row sideways,
-     just like swiping with a finger. Fingers still use the browser's
-     own native swipe. */
   @media (hover:hover) and (pointer:fine){
     .carousel-track{ cursor:grab; }
   }
@@ -295,17 +264,9 @@
     user-select:none;
     -webkit-user-select:none;
   }
-  /* while dragging, the mouse slides over videos and 3D models instead of
-     getting stuck inside them */
   .carousel-track.is-dragging iframe{ pointer-events:none; }
   .carousel-track img{ -webkit-user-drag:none; user-select:none; }
 
-  /* Card width follows BOTH the screen's width and its height, so the
-     whole card (artwork + full caption) always fits on screen at once:
-     - 13" laptops (~1280–1470 wide, ~700–830 tall): ~660–760px cards
-     - iMac / large monitors: grows up to 1120px
-     The height term reserves room for the caption and dots below the
-     frame, then converts the leftover height to a 16:9 width. */
   .art-item{
     --card-w: clamp(320px, min(52vw, calc((100svh - 300px) * 16 / 9)), 1120px);
     flex:0 0 var(--card-w);
@@ -331,10 +292,6 @@
     height:100%;
     object-fit:cover;
   }
-  /* HOVER (mouse only) — calm, gallery-like: the frame keeps its rounded
-     corners, lifts a few pixels onto a soft shadow, and the artwork inside
-     drifts slightly closer. The title underlines itself thinly. Videos and
-     3D models just lift, since you interact with them directly. */
   .art-frame{ box-shadow:0 0 0 0 rgba(0,0,0,0); isolation:isolate; }
   .art-frame > img{ transition:transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
   .art-caption .art-title{ align-self:flex-start; }
@@ -347,7 +304,6 @@
     .art-item:hover .art-title{ font-style:italic; }
   }
 
-  /* video facade */
   .video-facade{
     position:absolute;
     inset:0;
@@ -376,9 +332,6 @@
     border:0;
   }
 
-  /* LIVE WEBSITE PREVIEW — the site renders at desktop width (1440px),
-     then JS scales it down to fit the frame. Clicks go to the overlay
-     link, which opens the real site in a new tab. */
   .site-frame{ background:#fff; }
   .site-embed{
     position:absolute;
@@ -443,7 +396,6 @@
   }
   .art-link:hover{ text-decoration:underline; }
 
-  /* round nav arrows */
   .carousel-arrow{
     position:absolute;
     top:50%;
@@ -467,8 +419,6 @@
     z-index:5;
     transition:background 0.2s ease, opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
-  /* hover: a little bigger and more solid, the chevron nudges the way
-     it will go. No color, no glow. */
   .carousel-arrow:hover{
     background:linear-gradient(155deg, rgba(255,255,255,0.98), rgba(255,255,255,0.82));
     transform:translateY(-50%) scale(1.06);
@@ -489,7 +439,6 @@
     pointer-events:none;
   }
 
-  /* progress dots */
   .carousel-dots{
     display:flex;
     justify-content:center;
@@ -512,23 +461,18 @@
     transform:scale(1.15);
   }
 
-  /* Tall screens (iMac, large monitors): there's enough height to fit
-     the header AND the whole card with no scrolling, so size for that. */
   @media (min-height:1000px){
     .art-item{
       --card-w: clamp(320px, min(52vw, calc((100svh - 590px) * 16 / 9)), 1120px);
     }
   }
 
-  /* SHORT LAPTOP SCREENS (13"/14" with browser bars, under ~900px tall):
-     tighten the spacing around the title and dots, not the title itself,
-     so the whole card and the dots fit on one screen */
   @media (min-width:901px) and (max-height:900px){
     .page-header{ padding-top:32px; }
     .back-link{ margin-bottom:24px; }
     .page-title{ margin-bottom:28px; }
     .carousel-dots{ padding-top:16px; }
-    body{ padding-bottom:32px; }   /* same as the space above Back */
+    body{ padding-bottom:32px; }
     .art-caption{ padding-top:12px; }
     .art-description{ margin-top:8px; }
   }
@@ -540,37 +484,27 @@
     .art-exhibition{ font-size:14px; }
   }
 
-  /* TABLETS & PHONES — one card at a time, swiped with a finger.
-     Width also respects screen height so a phone held sideways never
-     gets a frame taller than the screen. */
   @media (max-width:900px){
     :root{ --caption-height: 0px; }
     .art-item{ --card-w: min(78vw, calc((100svh - 150px) * 16 / 9)); }
     .carousel-arrow{ display:none; }
-    /* each card only as tall as its own caption, and the exhibition
-       line follows the text instead of being pushed to the bottom */
     .carousel-track{ align-items:flex-start; }
     .art-exhibition{ margin-top:0; }
-    /* no hover-lift on touch screens */
     .art-item:hover .art-frame{ transform:none; box-shadow:none; }
     .art-item:hover .art-frame > img{ transform:none; }
   }
-  /* phones: same top spacing as 1982mb.html (Back at 32px, title at 98px) */
   @media (max-width:480px){
     .page-header{ padding-top:32px; }
-    body{ padding-bottom:32px; } /* keep bottom gap equal to the top gap */
+    body{ padding-bottom:32px; }
     .back-link{ margin-bottom:39px; }
   }
   @media (max-width:560px){
-    /* card lines up exactly with the title above it on both sides,
-       and the next card peeks in at the right edge as a swipe hint */
     .carousel-track{ gap:14px; }
     .art-item{ --card-w: calc(100vw - var(--page-gutter) * 2); }
     .art-frame{ border-radius:14px; }
     .art-title{ font-size:18px; }
     .art-description{ font-size:15px; line-height:1.6; }
   }
-  /* bigger tap area for the dots on touch screens, same dot look */
   @media (hover:none){
     .carousel-dots{ gap:0; padding-top:8px; }
     .carousel-dot{
@@ -592,11 +526,9 @@
     .carousel-dot:hover{ background:transparent; }
     .carousel-dot.active{ background:transparent; transform:none; }
     .carousel-dot.active::before{ background:rgba(0,0,0,0.72); transform:scale(1.15); }
-    /* close button easier to hit on phones */
     .lightbox-close{ top:16px; right:16px; }
   }
 
-  /* ZOOM TRIGGER */
   .zoom-trigger{
     position:absolute;
     top:50%;
@@ -642,7 +574,6 @@
     .zoom-trigger{ opacity:1; pointer-events:auto; transform:translate(-50%, -50%) scale(1); }
   }
 
-  /* ZOOM LIGHTBOX */
   .lightbox{
     position:fixed;
     inset:0;
@@ -749,8 +680,6 @@
     font-variant-numeric:tabular-nums;
   }
 
-  /* DARK VERSION — used when the main page is on black (or the system is
-     in dark mode and no choice was saved). Same layout, same title size. */
   html[data-theme="dark"]{
     --bg:#101012;
     --ink:#f5f5f7;
@@ -816,11 +745,6 @@
   html[data-theme="dark"] .intro-toast-close{ background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.6); }
   html[data-theme="dark"] .intro-toast-close:hover{ background:rgba(255,255,255,0.16); color:#ffffff; }
   html[data-theme="dark"] .lightbox{ background:rgba(10,10,12,0.94); }
-  /* INTRO POP-UP — matches the homepage windows (tutorial card and
-     "Off to Instagram?"): soft off-white (light) or pure black (dark)
-     sheet, Nohemi title, bright Inter body at a calm line height,
-     indigo countdown bar and an 8px indigo "Got it" button. Only this
-     pop-up changes. */
   .intro-toast{
     background:#fbfbfd;
     border:1px solid rgba(0,0,0,0.08);
@@ -847,7 +771,7 @@
     font-size:15.5px;
     line-height:1.45;
     color:#1d1d1f;
-    text-wrap:pretty;   /* no lonely last word */
+    text-wrap:pretty;
   }
   html[data-theme="dark"] .intro-toast-text{ color:rgba(255,255,255,0.90); }
   .intro-toast-bar{ background:#2f4fd4; }
@@ -866,8 +790,6 @@
     .intro-toast-title, html[data-theme="dark"] .intro-toast-title{ font-size:23px; }
     .intro-toast-text{ font-size:16.5px; }
   }
-  /* TITLES — same Nohemi as the homepage titles: the page title
-     and each artwork's title */
   .page-title,
   .art-title{
     font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -875,44 +797,31 @@
     font-weight:600;
     letter-spacing:-0.02em;
   }
-  /* intro pop-up a little wider, so the text breaks into fewer, even lines */
   @media (min-width:481px){ .intro-toast{ width:360px; padding:26px 28px 24px; } }
   @media (min-width:1800px){ .intro-toast{ width:400px; padding:30px 32px 28px; } }
-  .intro-toast-title{ text-wrap:balance; }   /* titles split into even lines */
-  /* consistency with the homepage: Inter for all reading text on every
-     device, and no iPhone Safari "text autosizing" enlarging paragraphs */
+  .intro-toast-title{ text-wrap:balance; }
   html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 
-  /* Unity dark surfaces: #2A2A2A sheet, #EEE title, #D6D6D6 text */
   html[data-theme="dark"] .intro-toast{ background:#262626; border-color:rgba(255,255,255,0.10); box-shadow:inset 0 1px 0 rgba(255,255,255,0.06), 0 24px 60px rgba(0,0,0,0.55), 0 4px 14px rgba(0,0,0,0.25); }
   html[data-theme="dark"] .intro-toast-title{ color:#ffffff; }
   html[data-theme="dark"] .intro-toast-text{ color:#ffffff; }
 
-  /* SOFIA PRO — body text uses the Adobe Fonts kit (Regular 400, Medium 500,
-     Semi Bold 600). Bold words use Semi Bold too, so nothing is faked. */
   b, strong{ font-weight:600; }
-  /* APPLE-STYLE READING — titles stay dark/bright, descriptions step back */
   .art-description{ color:#515154; }
   html[data-theme="dark"] .art-description{ color:#a1a1a6; }
   .intro-toast-text{ color:#515154; }
   html[data-theme="dark"] .intro-toast-text{ color:rgba(255,255,255,0.72); }
-  /* LIGHTER TEXT (after niallhoran.com) — one calm weight for content,
-     smooth font rendering so light-on-dark text doesn't look bold,
-     and a touch of letter spacing so Sofia Pro breathes. */
   html, body{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
   b, strong{ font-weight:500; }
 
   .art-description, .intro-toast-text{ font-weight:400; letter-spacing:0.01em; }
   .art-meta, .art-exhibition{ letter-spacing:0.01em; }
 
-  /* BIGGER TITLES — same step up as the homepage */
   .page-title{ font-size:clamp(38px, 5.6vw, 64px); font-weight:700; letter-spacing:-0.025em; font-synthesis-weight:none; }
   .art-title{ font-weight:700; font-synthesis-weight:none; }
 
   .page-title, .art-title, .intro-toast-title{ font-family:"sofia-pro", 'Nohemi', "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
 
-  /* Larger computers: the reading text grows a little with the screen, more gently than
-     on the other pages, so the artworks keep their size. Titles, spacing and layout are unchanged. */
   :root{ --read:1; }
   @media (min-width:1280px){ :root{ --read:1.09; } }
   @media (min-width:1500px){ :root{ --read:1.09; } }
@@ -1055,7 +964,6 @@
     </div>
   `).join('');
 
-  // shrink the live-site preview so the full desktop layout fits the frame
   function scaleSites(){
     document.querySelectorAll('.site-frame').forEach(f => {
       const s = f.offsetWidth / 1440;
@@ -1065,7 +973,6 @@
   scaleSites();
   window.addEventListener('resize', scaleSites);
 
-  // swap a video facade for a real iframe only on click
   track.querySelectorAll('.video-facade').forEach(btn => {
     btn.addEventListener('click', () => {
       const iframe = document.createElement('iframe');
@@ -1085,7 +992,6 @@
     return item.offsetWidth + gap;
   }
 
-  // vertically center the arrow buttons against the rendered image height
   function positionArrows(){
     const frame = track.querySelector('.art-frame');
     if (!frame) return;
@@ -1103,19 +1009,13 @@
     track.scrollBy({ left: itemStep(), behavior: 'smooth' });
   });
 
-  // ---- mouse drag to swipe ----
-  // Touch screens already swipe natively. This adds the same thing for a
-  // mouse (and pen): press anywhere on the row, drag left or right, let go,
-  // and it settles on the nearest piece. A quick flick moves one piece even
-  // if the drag was short.
   (function(){
     let down = false, startX = 0, startScroll = 0, startIndex = 0;
     let moved = 0, lastX = 0, lastT = 0, velocity = 0, pointerId = null;
-    const DRAG_THRESHOLD = 6;   // px before it counts as a drag, not a click
+    const DRAG_THRESHOLD = 6;
 
     function snapAfter(targetLeft){
       track.scrollTo({ left: targetLeft, behavior: 'smooth' });
-      // put snapping back once the glide has finished
       let done = false;
       const restore = () => {
         if (done) return;
@@ -1143,7 +1043,6 @@
       if (!down || e.pointerId !== pointerId) return;
       const dx = e.clientX - startX;
       if (moved < DRAG_THRESHOLD && Math.abs(dx) >= DRAG_THRESHOLD){
-        // it's a real drag now: take over the pointer and switch off snapping
         track.setPointerCapture(pointerId);
         track.classList.add('is-dragging');
         hideIntro();
@@ -1153,7 +1052,7 @@
       track.scrollLeft = startScroll - dx;
       const now = performance.now();
       const dt = now - lastT;
-      if (dt > 0) velocity = (e.clientX - lastX) / dt;   // px per ms
+      if (dt > 0) velocity = (e.clientX - lastX) / dt;
       lastX = e.clientX;
       lastT = now;
       e.preventDefault();
@@ -1163,19 +1062,16 @@
       if (!down || (e && e.pointerId !== pointerId)) return;
       down = false;
       if (track.hasPointerCapture && track.hasPointerCapture(pointerId)) track.releasePointerCapture(pointerId);
-      if (moved < DRAG_THRESHOLD) return;   // just a click, leave it alone
+      if (moved < DRAG_THRESHOLD) return;
 
       const step = itemStep() || 1;
       const maxScroll = track.scrollWidth - track.clientWidth;
-      const dragged = startScroll - track.scrollLeft;   // + means moved back
-      // ignore the speed if the mouse paused before letting go
+      const dragged = startScroll - track.scrollLeft;
       if (performance.now() - lastT > 120) velocity = 0;
       let index = Math.round(track.scrollLeft / step);
       if (Math.abs(velocity) > 0.4){
-        // a quick flick moves one piece in that direction
         index = velocity < 0 ? startIndex + 1 : startIndex - 1;
       } else if (index === startIndex && Math.abs(dragged) > step * 0.18){
-        // a short, slow drag still counts as "next" / "previous"
         index = dragged < 0 ? startIndex + 1 : startIndex - 1;
       }
       index = Math.max(0, Math.min(artworks.length - 1, index));
@@ -1185,7 +1081,6 @@
     track.addEventListener('pointercancel', endDrag);
     track.addEventListener('lostpointercapture', endDrag);
 
-    // after a drag, swallow the click so it doesn't open the zoom view
     track.addEventListener('click', (e) => {
       if (moved >= DRAG_THRESHOLD){
         e.preventDefault();
@@ -1194,11 +1089,9 @@
       }
     }, true);
 
-    // stop the browser's own "drag this image" ghost
     track.addEventListener('dragstart', (e) => e.preventDefault());
   })();
 
-  // dots
   dotsWrap.innerHTML = artworks.map((_, i) =>
     `<button type="button" class="carousel-dot" data-index="${i}" aria-label="Go to piece ${i + 1}"></button>`
   ).join('');
@@ -1214,7 +1107,6 @@
     const step = itemStep();
     if (!step) return;
     const maxScroll = track.scrollWidth - track.clientWidth - 1;
-    // at the far end, light up the last dot even if it can't snap to the start
     const active = track.scrollLeft >= maxScroll ? artworks.length - 1 : Math.round(track.scrollLeft / step);
     dots.forEach((dot, i) => dot.classList.toggle('active', i === active));
   }
@@ -1235,20 +1127,12 @@
   updateArrowState();
   updateDots();
 
-  // DESKTOP SCREENS (laptops, iMac, 4K monitors like the Dell P2723QE at
-  // any scaling setting): grow or shrink the cards until the page is
-  // exactly one screen tall, so nothing scrolls and the gap under the dots
-  // matches the 56px gap above the Back link. Phones and tablets keep the
-  // CSS sizing and scroll normally.
   const items = Array.from(track.querySelectorAll('.art-item'));
   function fitToScreen(){
     items.forEach(it => it.style.removeProperty('--card-w'));
     if (window.innerWidth <= 900) return;
     const gutter = parseFloat(getComputedStyle(document.querySelector('.page-header')).paddingLeft) || 0;
-    // leave room on the right so the next card still peeks in
     const maxW = Math.min(window.innerWidth * 0.7, window.innerWidth - gutter - 200);
-    // never shrink the art below ~40% of the screen width; on a very short
-    // laptop screen a little scrolling beats a postage-stamp painting
     const minW = Math.max(460, window.innerWidth * 0.34);
     const bottomGap = parseFloat(getComputedStyle(document.body).paddingBottom) || 56;
     let w = items[0].getBoundingClientRect().width;
@@ -1257,7 +1141,7 @@
       const extra = window.innerHeight - bottom;
       if (extra >= 0 && extra < 2) break;
       const next = Math.max(minW, Math.min(maxW, w + extra * 16 / 9));
-      if (Math.abs(next - w) < 0.5) break; // hit the min/max size
+      if (Math.abs(next - w) < 0.5) break;
       w = next;
       items.forEach(it => it.style.setProperty('--card-w', w + 'px'));
     }
@@ -1270,7 +1154,6 @@
   window.addEventListener('load', fitToScreen);
   if (document.fonts) document.fonts.ready.then(fitToScreen);
 
-  // ---- intro pop-up: in after a short beat, out when the bar runs down ----
   const introToast = document.getElementById('introToast');
   const introToastBar = document.getElementById('introToastBar');
   function hideIntro(){ introToast.classList.remove('visible'); }
@@ -1278,10 +1161,8 @@
   introToastBar.addEventListener('animationend', hideIntro);
   document.getElementById('introToastClose').addEventListener('click', hideIntro);
   document.getElementById('introToastOk').addEventListener('click', hideIntro);
-  // swiping or clicking an arrow means they've got it, so tidy it away
   track.addEventListener('scroll', () => { if (track.scrollLeft > 40) hideIntro(); }, { passive:true });
 
-  // ---- zoom lightbox ----
   const lightbox = document.getElementById('lightbox');
   const lightboxStage = document.getElementById('lightboxStage');
   const lightboxImg = document.getElementById('lightboxImg');
@@ -1347,9 +1228,6 @@
     if (e.key === '-') zoomOutBtn.click();
   });
 
-  // drag to pan (mouse or one finger), pinch to zoom (two fingers),
-  // double-tap / double-click to toggle 2x — works the same on phone,
-  // tablet and desktop
   const pointers = new Map();
   let pinchStartDist = 0, pinchStartZoom = 1, lastTap = 0;
 
@@ -1405,7 +1283,7 @@
     pointers.delete(e.pointerId);
     if (pointers.size < 2) pinchStartDist = 0;
     if (pointers.size === 1){
-      startPan(Array.from(pointers.values())[0]);   // keep panning with the remaining finger
+      startPan(Array.from(pointers.values())[0]);
     } else if (pointers.size === 0){
       dragging = false;
       lightboxStage.classList.remove('dragging');
@@ -1415,12 +1293,10 @@
   lightboxStage.addEventListener('pointerup', endPointer);
   lightboxStage.addEventListener('pointercancel', endPointer);
 
-  // tapping the dark area around the image closes it (phones have no Esc key)
   lightboxStage.addEventListener('click', (e) => {
     if (e.target === lightboxStage && zoom === ZOOM_MIN) closeLightbox();
   });
 
-  // scroll/pinch to zoom
   lightboxStage.addEventListener('wheel', (e) => {
     e.preventDefault();
     const delta = e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP;
