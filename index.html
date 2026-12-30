@@ -11,9 +11,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=swap" rel="stylesheet">
 <style>
-  /* BACKUP FONTS — only download if Sofia Pro (Adobe) ever fails to load.
-     Titles fall back to Nohemi (the original Unity-style title font);
-     reading text falls back to Nunito Sans, the closest free match. */
   @font-face{ font-family:'Nohemi'; src:url('assets/fonts/Nohemi-SemiBold.ttf') format('truetype'), url('https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-SemiBold.ttf') format('truetype'); font-weight:600 700; font-style:normal; font-display:swap; }
   @font-face{ font-family:'Nohemi'; src:url('assets/fonts/Nohemi-Medium.ttf') format('truetype'), url('https://cdn.jsdelivr.net/npm/@tamagui/font-nohemi@3.3.3/fonts/Nohemi-Medium.ttf') format('truetype'); font-weight:400 500; font-style:normal; font-display:swap; }
 
@@ -24,10 +21,6 @@
     --ink: #1d1d1f;
     --dim: #86868b;
 
-    /* THEME TOKENS — "off" (dark, default), "white", "grey".
-       Switching data-theme on <html> repoints these; every themed
-       element below reads from these variables instead of hardcoding
-       colors, so the three presets stay visually consistent. */
     --stage-bg: #101012;
     --stage-bg-image: url('assets/bg.jpg');
     --icon-label-color: #f5f5f5;
@@ -45,9 +38,6 @@
     --icon-box-grad-2: #333335;
     --icon-box-alt-grad-1: #3a3a3c;
     --icon-box-alt-grad-2: #242426;
-    /* dark theme: a faint light hairline traces the rounded edge (on dark
-       backgrounds light separates, shadow alone disappears), plus a deeper
-       floating shadow */
     --icon-box-shadow: 0 0 0 0.5px rgba(255,255,255,0.10), 0 14px 30px rgba(0,0,0,0.5);
   }
 
@@ -107,9 +97,6 @@
 
   a{ color:inherit; text-decoration:none; }
 
-  /* STAGE — full-screen area that will later hold a background video/image.
-     To add it: give .stage a background-image, or insert a <video class="stage-media">
-     as the FIRST child of .stage (position it absolute, inset:0, object-fit:cover). */
   .stage{
     position:relative;
     width:100%;
@@ -124,7 +111,6 @@
     overflow:hidden;
   }
 
-  /* FLOATING PROJECT ICONS */
   .icon{
     position:absolute;
     transform:translate(-50%,-50%);
@@ -141,9 +127,6 @@
     z-index:5;
   }
 
-  /* Inner wrapper that carries the gentle drifting animation, kept
-     separate from the outer .icon element so the drag logic (which sets
-     left/top directly on .icon) never fights with the animated transform. */
   .icon-float{
     display:flex;
     flex-direction:column;
@@ -154,7 +137,6 @@
     animation-iteration-count: infinite;
     will-change: transform;
   }
-  /* pause the drift while the user is actively dragging the icon */
   .icon.dragging .icon-float{
     animation-play-state: paused;
   }
@@ -167,8 +149,6 @@
     100% { transform: translate(0px, 0px); }
   }
 
-  /* slightly different duration/delay per icon so the drifting reads as
-     organic rather than every icon bobbing in perfect unison */
   .icon.p1 .icon-float{ animation-duration: 8.5s; animation-delay: -1.2s; }
   .icon.p2 .icon-float{ animation-duration: 7.8s; animation-delay: -4.6s; }
   .icon.p3 .icon-float{ animation-duration: 9.2s; animation-delay: -0.8s; }
@@ -201,7 +181,6 @@
     user-select:none;
     pointer-events:none;
   }
-  /* Slightly darker background for VR and AR covers */
   .icon.p1 .icon-box,
   .icon.p2 .icon-box{
     background:linear-gradient(145deg, var(--icon-box-alt-grad-1), var(--icon-box-alt-grad-2));
@@ -210,13 +189,9 @@
   .icon:hover .icon-box{
     transform:translateY(-4px) scale(1.04);
   }
-  /* SELECTED — no ring around the icon; the name turns into a blue
-     pill with white text. */
   :root{ --sel-ring: rgba(255,255,255,0.55); --sel-pill:#0a84ff; }
   html[data-theme="white"]{ --sel-ring: rgba(0,0,0,0.28); --sel-pill:#0071e3; }
   .icon-box{ transition:transform 0.2s ease, background 0.35s ease, box-shadow 0.2s ease, scale 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease; }
-  /* PRESS — like tapping an app icon on iPhone: while the pointer is down
-     the icon darkens and shrinks a little, then springs back on release */
   .icon.pressing .icon-box{
     scale:0.95;
     filter:brightness(0.8);
@@ -238,25 +213,16 @@
     text-shadow:none;
   }
 
-  /* approximate positions, matching the scattered layout */
-  /* Desktop: a loose, "tossed on a desk" scatter. Everything stays inside a
-     central zone (nothing hugs the edges or overlaps), Publications sits
-     near the middle as the anchor, and each icon has a slight tilt. */
-  .icon.p2{ top:32%; left:27%; --tilt:-3deg; }  /* Howl's Moving Castle (AR) */
-  .icon.p1{ top:20%; left:42%; --tilt:2deg; }   /* A Thousand Li (VR) */
-  .icon.p3{ top:25%; left:63%; --tilt:-2deg; }  /* 1982 Benz (Computer Graphics) */
-  .icon.p8{ top:40%; left:78%; --tilt:3deg; }   /* Game Design */
-  .icon.p4{ top:57%; left:36%; --tilt:2deg; }   /* Papel (Animation & VFX) */
-  .icon.p6{ top:45%; left:54%; --tilt:-1deg; }  /* Publications (anchor) */
-  .icon.p5{ top:61%; left:67%; --tilt:-3deg; }  /* Digital Works */
-  .icon.p7{ top:69%; left:47%; --tilt:2deg; }   /* ISU Graduate College (UX Research) */
+  .icon.p2{ top:32%; left:27%; --tilt:-3deg; }
+  .icon.p1{ top:20%; left:42%; --tilt:2deg; }
+  .icon.p3{ top:25%; left:63%; --tilt:-2deg; }
+  .icon.p8{ top:40%; left:78%; --tilt:3deg; }
+  .icon.p4{ top:57%; left:36%; --tilt:2deg; }
+  .icon.p6{ top:45%; left:54%; --tilt:-1deg; }
+  .icon.p5{ top:61%; left:67%; --tilt:-3deg; }
+  .icon.p7{ top:69%; left:47%; --tilt:2deg; }
   .icon-box{ rotate:var(--tilt, 0deg); }
 
-  /* Phones: "ordered scatter". Two columns x four rows as the skeleton so it
-     works on every phone size, but each character is nudged left/right and
-     up/down a little with a slight tilt, like the desktop version. Row gap
-     and the amount of up/down nudge (--jit) shrink on short screens, and the
-     group is centred between the theme switcher and the dock. */
   @media (max-width:640px){
     .stage{ --row: clamp(104px, calc((100vh - 300px) / 3), 128px); --mid: calc(50vh - 14px); --jit: 1; }
     .icon.p6{ top:calc(var(--mid) + var(--row) * -1.5 + var(--row) * -0.12 * var(--jit)); left:34%; --tilt:-2deg !important; }
@@ -271,7 +237,6 @@
     .icon-float{ gap:7px; }
     .icon-label{ white-space:normal; text-align:center; max-width:min(150px, 36vw); line-height:1.25; font-size:12px; }
   }
-  /* short phones (e.g. iPhone SE): slightly smaller icons so 4 rows fit */
   @media (max-width:640px) and (max-height:700px){
     .stage{ --jit: 0.55; }
   }
@@ -284,14 +249,7 @@
     .icon-label{ font-size:11px; max-width:min(140px, 36vw); }
   }
 
-  /* DOCK — macOS-style magnification. Every icon's size is
-     var(--dock-size) × var(--mag); the script near the bottom of the page
-     sets --mag per icon from the cursor's distance, so the icon under the
-     pointer swells and its neighbours rise with it in a smooth wave. The
-     glass bar keeps its height and the icons grow up out of it, like the
-     real dock. Phones and touch screens keep the plain dock. */
   .dock{
-    /* 44px on a 13" laptop, ~46px on 14", 52px on an iMac */
     --dock-size:clamp(44px, calc(34px + 0.8vw), 52px);
     --dock-pad:12px;
     position:fixed;
@@ -324,7 +282,6 @@
     transition:width 0.14s ease-out, height 0.14s ease-out, transform 0.15s ease;
     position:relative;
   }
-  /* when the pointer leaves, settle back a little slower, like macOS */
   .dock:not(.magnifying) .dock-item{
     transition:width 0.32s cubic-bezier(0.22, 1, 0.36, 1), height 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease;
   }
@@ -364,13 +321,6 @@
     outline-offset:3px;
   }
 
-  /* DOCK LABEL — a liquid drop. One shared label floats above whichever
-     icon is hovered. The bubble and the little drop under it are drawn on a
-     "gooey" layer (blur + alpha threshold, see the #dockGoo filter), so the
-     drop melts into the bubble like water instead of being a hard triangle:
-     it drips down and settles when the label appears, and when you slide
-     along the dock it lags behind, stretches, then snaps back into place.
-     The text sits on its own layer above, so it stays perfectly crisp. */
   :root{
     --tip-bg: #3a3a3d;
     --tip-text: #f5f5f7;
@@ -424,8 +374,6 @@
     60%  { transform:scale(1.04, 1.07); }
     100% { transform:scale(1, 1); }
   }
-  /* the drop forms inside the bubble, sinks and stretches like a drip
-     about to fall, then springs back up into a little rounded tail */
   @keyframes tipDrip{
     0%   { transform:translateY(-12px) scale(0.5); }
     35%  { transform:translateY(7px) scale(0.85, 1.15); }
@@ -482,9 +430,6 @@
     border:none;
     padding:0;
   }
-  /* subtle glossy highlight across the top half of each icon, like a real app
-     icon — a real element rather than ::after, since ::after is already used
-     by the tooltip on these same items */
   .icon-gloss{
     position:absolute;
     inset:0;
@@ -500,9 +445,6 @@
     margin:0 4px;
   }
 
-  /* THEME SWITCHER — Apple-style segmented pill, top-right of the landing page.
-     Three swatches (off/white/grey); the active one gets a raised, bordered
-     "thumb" look, mirroring macOS's Appearance control. */
   .theme-switcher{
     position:fixed;
     top:22px;
@@ -573,8 +515,6 @@
     .theme-swatch{ width:26px; height:26px; }
   }
 
-  /* ONBOARDING TIP — styled to match the "Heading out?" (Instagram/LinkedIn)
-     modal: same frosted-glass card, same type sizes, same button shapes. */
   .onboard-tip{
     position:fixed;
     top:78px;
@@ -598,7 +538,6 @@
     transform:translateY(0) scale(1);
     pointer-events:auto;
   }
-  /* small portrait shown only on the intro step */
   .onboard-avatar{
     width:72px;
     height:72px;
@@ -609,13 +548,11 @@
     display:none;
   }
   .onboard-avatar.visible{ display:block; }
-  /* intro step: the cartoon portrait from Voyage peeks up from the
-     card's bottom edge, centered, rounded only on top */
   .onboard-face{
     display:none;
     width:72px;
     height:72px;
-    margin:20px auto -22px;   /* -22px = the card's bottom padding */
+    margin:20px auto -22px;
     border-radius:18px 18px 0 0;
     overflow:hidden;
   }
@@ -645,7 +582,6 @@
     color:#48484a;
     margin-bottom:20px;
   }
-  /* theme-choice note: its own tinted box so it doesn't fade into the card */
   .onboard-aside{
     font-size:14px;
     line-height:1.5;
@@ -718,7 +654,6 @@
     .onboard-face{ width:58px; height:58px; margin-bottom:-18px; border-radius:14px 14px 0 0; }
   }
 
-  /* ABOUT ME MODAL */
   .about-overlay{
     position:fixed;
     inset:0;
@@ -828,28 +763,19 @@
     background:#e4e4e4;
     flex-shrink:0;
   }
-  /* About window: a little narrower so the info lines end close to the text */
   #aboutOverlay .about-window{ max-width:452px; }
   @media (min-width:641px){
     .about-value.about-link{ white-space:nowrap; }
-    /* Name / Position / Mail block sits centred against the photo:
-       the space above NAME equals the space below the MAIL line */
     .about-profile{ align-items:center; }
     .about-field:first-child{ padding-top:0; }
-    .about-fields{ margin-top:-6px; } /* offsets the empty space above the NAME letters */
+    .about-fields{ margin-top:-6px; }
   }
-  /* Voyage illustration: same size as the floating character icons
-     (7vw, 64–140px; 58px on phones), rounded only on top so it still
-     peeks up from the bottom edge of the window */
   .voyage-face{
     width:clamp(64px, 7vw, 140px);
     height:clamp(64px, 7vw, 140px);
     border-radius:clamp(11px, 1.27vw, 25px) clamp(11px, 1.27vw, 25px) 0 0;
     overflow:hidden;
   }
-  /* dark mode only: the Voyage window fades from black at the top to dark
-     grey at the bottom, so the black hair of the figure standing there
-     keeps its detail (no tile behind him) */
   html:not([data-theme="white"]) #journeyWindow{
     background:linear-gradient(180deg, var(--story-sheet) 0%, var(--story-sheet) 38%, #2a2a2e 78%, #343438 100%);
   }
@@ -900,7 +826,6 @@
   }
   .about-bio p + p{ margin-top:14px; }
 
-  /* CONTACT ME MODAL — mirrors the About Me window chrome, with a form inside */
   .contact-intro{
     font-size:15px;
     line-height:1.55;
@@ -1017,7 +942,6 @@
     min-height:160px;
   }
 
-  /* JOURNEY MODAL — same window chrome as About Me, sized larger than Let's Connect */
   #journeyWindow{
     max-width:680px;
     max-height:88vh;
@@ -1030,8 +954,6 @@
     margin-bottom:22px;
   }
 
-  /* JOURNEY — simplified: plain paragraph(s), with small inline institution logos.
-     No years, no colored degree tags, no card styling. */
   .journey-section + .journey-section{
     margin-top:22px;
   }
@@ -1057,8 +979,6 @@
     margin:0 6px;
   }
 
-  /* LEAVING SITE MODAL — small, glassy, friendly heads-up before handing
-     off to a third-party login-walled platform */
   #leavingWindow{
     max-width:380px;
     background:rgba(255,255,255,0.72);
@@ -1141,7 +1061,6 @@
     background:#e8e8e8;
   }
 
-  /* PROJECT WINDOW — spawned per project, all identical size, all independently draggable */
   .project-window{
     position:fixed;
     left:50%;
@@ -1164,13 +1083,10 @@
     transform:translate(-50%, -50%) scale(0.97);
     transition:transform 0.2s ease, opacity 0.2s ease;
   }
-  /* wider variant, opted into per-project via data.wide — used for the
-     Howl's Moving Castle (AR) window's two-column layout */
   .project-window.wide{
     max-width:1140px;
     height:min(760px, 90vh);
   }
-  /* two-column split: text on the left, video/3D-model embeds on the right */
   .project-split{
     display:grid;
     grid-template-columns: 1fr 1.15fr;
@@ -1384,8 +1300,6 @@
     border:0;
   }
 
-  /* PROJECT IMAGE GALLERY — used for projects that show a set of stills
-     (e.g. A Thousand Li VR) instead of, or alongside, video/3D embeds */
   .project-gallery{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -1410,8 +1324,6 @@
     .about-content{ padding:22px 20px 26px; }
     .about-content h1{ font-size:24px; }
     .about-photo{ width:76px; height:76px; }
-    /* phones: label sits above its value so long values like the
-       email address get the full row width instead of overflowing */
     .about-profile{ gap:14px; }
     .about-field{ flex-direction:column; align-items:flex-start; gap:3px; padding:8px 0; }
     .about-field:first-child{ padding-top:0; }
@@ -1426,16 +1338,10 @@
       margin-left:-7px;
     }
   }
-  /* small phones (iPhone SE etc.): shrink the email a little so it
-     always stays on one line */
   @media (max-width:380px){
     .about-value.about-link{ font-size:12.5px; white-space:nowrap; overflow-wrap:normal; letter-spacing:-0.01em; }
   }
 
-  /* LIVE FACES — the six character SVGs are inlined at load time so their
-     pupils can follow the cursor and their mouths can swap to a smile on
-     hover. If inlining fails (e.g. opening the file straight from disk),
-     the plain <img> stays in place and the icons just look static. */
   .icon-box svg.face-svg{
     width:100%;
     height:100%;
@@ -1452,21 +1358,16 @@
   .icon.hovering .face-svg .mouth-closed{ opacity:0; }
   .icon.hovering .face-svg .blush{ opacity:0.32; }
 
-  /* PER-CHARACTER HOVER EFFECTS — each face has its own little moment:
-     AR: camera flash · VR: falling petals · CG: squint + earring twinkle ·
-     Papel: squint + paper airplane · Digital Works: sparkles · Pubs: wink */
   .face-svg .fx{ opacity:0; transition:opacity 0.2s ease; }
   .icon.hovering .face-svg .fx{ opacity:1; }
   .face-svg .fx *{ transform-box:fill-box; transform-origin:center; }
 
-  /* happy squint: lower lid slides up into a ^ shape */
   .face-svg .squint{
     transform:translateY(var(--drop));
     transition:transform 0.24s cubic-bezier(0.34, 1.3, 0.64, 1);
   }
   .icon.hovering .face-svg .squint{ transform:translateY(0); }
 
-  /* AR — phone camera flash: one bright pop, then a soft steady glow */
   .fx-flash .flash-glow,
   .fx-flash .flash-star{ opacity:0; }
   .icon.hovering .fx-flash .flash-glow{
@@ -1494,7 +1395,6 @@
     50%      { opacity:0.6; transform:scale(0.55) rotate(90deg); }
   }
 
-  /* VR — petals drifting down, like the petals in A Thousand Li */
   .fx-petals .petal{ opacity:0; }
   .icon.hovering .fx-petals .petal{
     animation-name:petalFall;
@@ -1509,7 +1409,6 @@
     100% { opacity:0; transform:translate(0, 900px) rotate(var(--rot)); }
   }
 
-  /* Publications — a wink with a little heart popping up */
   .fx-wink .wink-heart{ transform:scale(0); }
   .icon.hovering .fx-wink .wink-heart{
     animation:heartPop 1.8s ease-out infinite;
@@ -1522,7 +1421,6 @@
     100% { opacity:0; transform:translate(-26px, -130px) scale(0.85); }
   }
 
-  /* 1982 Benz — a tiny classic sedan drives across, puffing exhaust */
   .fx-car .car{ transform:translateX(-300px); }
   .icon.hovering .fx-car .car{ animation:carDrive 3.2s linear infinite; }
   .icon.hovering .fx-car .car-body{ animation:carBounce 0.32s ease-in-out infinite; }
@@ -1543,7 +1441,6 @@
     100% { opacity:0; transform:translate(-60px, -18px) scale(1.4); }
   }
 
-  /* Digital Works — her bow catches the light and twinkles */
   .fx-bow .bow-glow{ opacity:0; }
   .fx-bow .tw{ transform:scale(0); }
   .icon.hovering .fx-bow .bow-glow{ animation:bowGlow 1.8s ease-in-out infinite; }
@@ -1561,7 +1458,6 @@
     80%      { transform:scale(0) rotate(60deg); }
   }
 
-  /* UX Design — a sticky note flutters in and gets ticked off */
   .fx-note .note{ opacity:0; transform:translate(60px, -90px) rotate(28deg) scale(0.6); }
   .fx-note .tick{ stroke-dasharray:100; stroke-dashoffset:100; }
   .icon.hovering .fx-note .note{ animation:noteIn 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) forwards; }
@@ -1578,7 +1474,6 @@
     100% { stroke-dashoffset:100; opacity:0; }
   }
 
-  /* Game Design — a simple outline gamepad pops up and gets played */
   .fx-pad .pad{ opacity:0; transform:translateY(40px) scale(0.3) rotate(-14deg); }
   .icon.hovering .fx-pad .pad{
     animation:padIn 0.45s cubic-bezier(0.34, 1.6, 0.64, 1) forwards, padWiggle 1s ease-in-out 0.45s infinite;
@@ -1601,7 +1496,6 @@
     33% { fill:#ffffff; }
   }
 
-  /* Papel — a paper airplane glides across */
   .fx-plane .plane{ transform:translate(-260px, 330px) rotate(-14deg); }
   .icon.hovering .fx-plane .plane{
     animation:planeFly 2.4s ease-in-out infinite;
@@ -1612,7 +1506,6 @@
     100% { transform:translate(1320px, 60px) rotate(-16deg); }
   }
 
-  /* a tiny happy hop when the smile appears */
   @keyframes faceHappyHop{
     0%   { transform:translateY(-4px) scale(1.04); }
     40%  { transform:translateY(-9px) scale(1.07); }
@@ -1634,11 +1527,6 @@
     }
   }
 
-  /* STORY SHEET — Howl's Moving Castle (AR). The site behind goes frosted and
-     a fixed-size sheet floats in the middle, like the popups on apple.com.
-     The sheet never grows past 1080px, so big monitors just show more of the
-     frosted background. On phones the sheet fills the screen. The close
-     button sits outside the scrolling layer, so it never scrolls away. */
   :root{
     --story-backdrop: rgba(0,0,0,0.55);
     --story-sheet: #101012;
@@ -1702,8 +1590,6 @@
     --story-shine: rgba(255,255,255,0.50);
   }
 
-  /* sits under the dock (z 100) and theme switcher (z 110), so both stay
-     visible and usable; no dark backdrop, the landing page stays in view */
   .story-overlay{
     position:fixed;
     inset:0;
@@ -1711,7 +1597,7 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    padding:24px 24px 124px;   /* bottom: the dock (34px + ~76px) + gap */
+    padding:24px 24px 124px;
     box-sizing:border-box;
     background:transparent;
     --sheet-h: min(1000px, calc(100vh - 148px));
@@ -1732,7 +1618,6 @@
 
   .story-sheet{
     position:relative;
-    /* same size as the original project window */
     width:min(var(--sheet-max-w, 900px), calc((var(--sheet-h) - var(--head-h, 272px)) * 16 / 9 + var(--pad-x, 56px) * 2 + 2px), 100vw - 48px);
     min-width:340px;
     height:var(--sheet-h);
@@ -1759,7 +1644,6 @@
   }
   .story-scroll::-webkit-scrollbar{ display:none; }
 
-  /* credits row at the end of a story, like film credits */
   .story-credits{
     margin-top:clamp(48px, 6vw, 72px);
     padding-top:24px;
@@ -1768,8 +1652,6 @@
     grid-template-columns:repeat(3, minmax(0, 1fr));
     gap:16px 32px;
   }
-  /* PEER BENCHMARK TABLE (UX story) — follows the story theme tokens, so
-     it works in both the dark and light popups */
   .bx{
     margin-top:32px;
     border:1px solid var(--story-edge);
@@ -1884,14 +1766,10 @@
   html[data-theme="grey"] .story-pub-link{ color:#003f8f; }
   .story-pub-link:hover{ text-decoration:underline; }
 
-  /* SCREENINGS (Papel > Recognition): one festival per line, a step
-     smaller than the reading text; cities step back in grey. */
   .story-screenings{ list-style:none; margin:4px 0 0; padding:0; font-size:15px; line-height:1.75; color:var(--story-body); }
   html:not([data-theme="white"]) .story-screenings{ color:rgba(255,255,255,0.80); }
   .story-screenings .place{ color:var(--story-gray); margin-left:0.35em; }
 
-  /* progress tube on the right: fills with "liquid" as you scroll, with a
-     light ripple flowing through it. Click anywhere on it to jump there. */
   .story-progress{
     position:absolute;
     right:18px;
@@ -1905,7 +1783,7 @@
     overflow:hidden;
     cursor:pointer;
   }
-  .story-progress::before{           /* wider invisible hit area */
+  .story-progress::before{
     content:'';
     position:absolute;
     inset:-6px -10px;
@@ -1919,7 +1797,7 @@
     overflow:hidden;
     transition:height 0.18s ease-out;
   }
-  .story-progress-fill::after{       /* the flowing ripple */
+  .story-progress-fill::after{
     content:'';
     position:absolute;
     left:0; right:0;
@@ -1929,7 +1807,7 @@
     opacity:0.7;
     animation:storyFlow 2.6s ease-in-out infinite;
   }
-  .story-progress-fill::before{      /* rounded "meniscus" at the liquid's edge */
+  .story-progress-fill::before{
     content:'';
     position:absolute;
     left:-1px; right:-1px;
@@ -1949,8 +1827,6 @@
   }
   .story-progress.is-hidden{ display:none; }
 
-  /* a few springy hops when a story opens, like a water drop bouncing,
-     so people notice there's more to scroll; stops on the first scroll */
   .story-progress.hint{ animation:storyHop 1.1s cubic-bezier(.3,1.5,.5,1) 0.7s 3 both; }
   .story-progress.hint .story-progress-fill::before{ animation-duration:0.55s; }
   @keyframes storyHop{
@@ -1965,8 +1841,6 @@
     .story-progress-fill::after, .story-progress-fill::before{ animation:none; }
   }
 
-  /* while the story is open, the dock and theme switcher step back a little
-     (full again on hover), so their bright glass edges don't compete */
   .dock, .theme-switcher{ transition:opacity 0.3s ease, background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
   body.story-open .dock, body.story-open .theme-switcher{ opacity:0.5; }
   body.story-open .dock:hover, body.story-open .theme-switcher:hover{ opacity:1; }
@@ -1974,8 +1848,6 @@
   html[data-theme="white"] body.story-open .theme-switcher{ opacity:0.85; }
 
   .story-frame{ position:relative; }
-  /* close button: a separate glass button just outside the window's
-     top-left corner (moves inside on narrow screens) */
   .story-close{
     position:absolute;
     top:0;
@@ -2011,8 +1883,6 @@
     text-align:left;
     gap:10px;
   }
-  /* small label above a title: normal capitalization in a quiet grey.
-     Not blue, since blue text reads as a link people can click. */
   .story-eyebrow{
     font-size:15px;
     font-weight:600;
@@ -2021,7 +1891,7 @@
   }
   .story-hero h1{
     margin:0;
-    font-size:clamp(34px, 5vw, 56px);   /* same as Digital Works and 1982 Benz page titles */
+    font-size:clamp(34px, 5vw, 56px);
     line-height:1.05;
     font-weight:600;
     letter-spacing:-0.02em;
@@ -2075,7 +1945,6 @@
     letter-spacing:-0.006em;
     color:var(--story-body);
   }
-  /* plain, even reading text: no white or bold lead-in */
   .story-lead strong{ color:inherit; font-weight:inherit; }
 
   .story-tools{
@@ -2126,11 +1995,9 @@
     color:var(--story-gray);
   }
 
-  /* narrow screens: no room beside the window, so the close button sits
-     above it at the top-left, still outside the box and always visible */
   @media (max-width:1040px){
     .story-overlay{ padding-top:76px; --sheet-h: min(680px, calc(100vh - 200px)); }
-    .story-close{ top:-54px; left:0; right:auto; }   /* same row as the theme switcher (top 22px, 44px tall) */
+    .story-close{ top:-54px; left:0; right:auto; }
   }
   @media (max-width:900px){
     .story-content{ padding:48px 32px 80px; }
@@ -2139,7 +2006,6 @@
     .story-overlay{ padding:66px 12px 92px; --sheet-h:100%; }
     .story-sheet{ width:100%; min-width:0; border-radius:14px; }
     .story-frame{ width:100%; height:100%; }
-    /* phones: same size and row as the theme switcher pill (top 14px, 38px tall) */
     .story-close{ top:-52px; left:2px; right:auto; width:38px; height:38px; }
     .story-close svg{ width:14px; height:14px; }
     .story-content{ padding:36px 20px 72px; }
@@ -2153,9 +2019,6 @@
     .story-credits.four{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
   }
 
-  /* UTILITY WINDOWS (About, Journey, Let's Connect, Heading out?) follow the
-     theme like the project popups, and use the same round close button,
-     outside the window's top-left corner (above it on phones). */
   .about-window{
     position:relative;
     overflow:visible;
@@ -2226,14 +2089,10 @@
     .about-overlay{ padding-top:64px; }
   }
 
-  /* FOCUS DIM — when any window or project story is open, the landing page
-     steps back (brightness only, no color tint) so the eye goes straight to
-     the window. The dock stays bright so you can see where it came from. */
   .stage{ transition:filter 0.35s ease, background-color 0.35s ease; }
   body.is-focused .stage{ filter:brightness(0.55); }
   html[data-theme="white"] body.is-focused .stage{ filter:brightness(0.9); }
 
-  /* windows opened from the dock rise up out of it */
   .about-window{ transform-origin:50% 100%; }
   .about-overlay .about-window{ transform:translateY(60px) scale(0.9); transition:transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
   .about-overlay.open .about-window{ transform:translateY(0) scale(1); }
@@ -2242,13 +2101,6 @@
     .about-overlay .about-window{ transform:none; transition:none; }
   }
 
-  /* =========================================================
-     LIGHT-THEME POLISH — overrides only, kept together here.
-     ========================================================= */
-
-  /* 1. POPUP vs BACKGROUND — bring them closer together.
-     The page now barely dims behind a popup, and the sheet is a soft
-     off-white; a gentle shadow does the separating, like Apple's sheets. */
   html[data-theme="white"]{
     --story-sheet: #f9f9fb;
     --story-card: #eeeef1;
@@ -2261,8 +2113,6 @@
     box-shadow:0 0 0 0.5px rgba(0,0,0,0.04), 0 24px 60px rgba(0,0,0,0.10), 0 6px 18px rgba(0,0,0,0.05);
   }
 
-  /* 2. DOCK — no bright white line along the top. Frosted light grey
-     glass with a hairline edge and a soft drop shadow. */
   html[data-theme="white"]{
     --dock-grad-1: rgba(246,246,248,0.72);
     --dock-grad-2: rgba(232,232,237,0.72);
@@ -2271,8 +2121,6 @@
     --dock-divider: rgba(0,0,0,0.08);
   }
 
-  /* 3. THEME SWITCHER (top right) — soft off-white swatch instead of
-     pure white, and a pill that matches the dock glass. */
   .theme-swatch[data-theme-option="white"]{
     background:linear-gradient(145deg, #fafafc, #e3e3e8);
   }
@@ -2287,15 +2135,8 @@
     box-shadow:0 6px 18px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.04);
   }
 
-  /* 4. ONBOARDING — Apple-style details.
-     Page dots: small, equal-size, neutral grey dots like iOS's page control
-     (the current one is just darker, no color, no animation).
-     Buttons: plain fills with the same lift-on-hover as the contact form's
-     Send button. The card follows the theme: dark glass in dark mode, a
-     soft off-white in light mode. */
   .onboard-dot{ width:7px; height:7px; border-radius:50%; background:rgba(0,0,0,0.18); transition:background 0.2s ease; }
   .onboard-dot.is-active{ width:7px; border-radius:50%; background:#0a84ff; }
-  /* no "Step 1 of 2" label: the dots already show where you are */
   .onboard-step-label{ display:none; }
 
   .onboard-next{ background:#0a84ff; box-shadow:none; }
@@ -2321,16 +2162,11 @@
   html:not([data-theme="white"]) .onboard-dot.is-active{ background:#2997ff; }
   .onboard-tip{ transition:opacity 0.22s ease, transform 0.22s ease, background 0.35s ease; }
 
-  /* UX CASE STUDY (inside the ISU popup) — the original page's charts,
-     scoped under .uxcs and colored with tokens so they follow the theme */
   .uxcs{
     container:main / inline-size;
     --display:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --ux-ink:#111111; --ink:#1d1d1f; --ux-text:#333333; --ux-text2:#555555;
     --body:#4a4a4a; --dim:#6e6e73; --mute:#86868b;
-    /* accent: ISU Gold (#F1BE48), not blue, so highlights don't read as
-       clickable links; on white it's deepened so small text stays readable.
-       ISU Cardinal is kept only for "missing" (e.g. Menu: none). */
     --blue:#8f6400; --blue-soft:#fdf4dc; --ux-blue-deep:#6e4c00;
     --track:#ececf0; --hairline:rgba(0,0,0,0.08); --soft:#f2f2f5;
     --ux-surface:#ffffff; --ux-dark:#1d1d1f; --ux-line:#d2d2d7; --ux-line2:#c7c7cc; --ux-bar:#3a3a3c;
@@ -2343,7 +2179,6 @@
     --track:rgba(255,255,255,0.10); --hairline:rgba(255,255,255,0.10); --soft:#2a2a2d;
     --ux-surface:#1c1c1e; --ux-dark:#3a3a3e; --ux-line:#3a3a3c; --ux-line2:#4a4a4e; --ux-bar:#8e8e93;
   }
-  /* dark mode: strokes and dots that were near-black become light */
   html:not([data-theme="white"]) .uxcs .web .dotn{ fill:var(--ux-ink); }
   html:not([data-theme="white"]) .uxcs .web .dotp{ stroke:var(--ux-ink); }
   html:not([data-theme="white"]) .uxcs .jr-dot.hi,
@@ -2355,7 +2190,6 @@
   .uxcs .swipe{ display:none; font-size:12px; color:var(--dim); margin-top:10px; }
   .uxcs .bx{ background:var(--ux-surface); border-color:var(--hairline); border-radius:22px; }
 
-/* ===== CHAPTERS (Apple-style big numbers) ===== */
   .uxcs .chapter{ padding-top:58px; }
   .uxcs .tldr + .chapter{ padding-top:76px; }
   .uxcs .ch-head{ display:flex; align-items:center; gap:16px; padding-top:22px; border-top:1px solid var(--hairline); margin-bottom:22px; }
@@ -2376,7 +2210,7 @@
   .uxcs .source a:hover{ color:var(--blue); }
   .uxcs .question{ margin-top:28px; padding:26px 30px; border-radius:18px; background:var(--soft); }
   .uxcs .question-k{ font-size:12px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--dim); margin-bottom:8px; }
-  .uxcs .question-q{ font-family:var(--display); font-size:clamp(20px, 2vw, 24px); font-weight:600; letter-spacing:-0.018em; line-height:1.3; color:var(--ux-ink); text-wrap:balance; }/* ===== VIZ CARD ===== */
+  .uxcs .question-q{ font-family:var(--display); font-size:clamp(20px, 2vw, 24px); font-weight:600; letter-spacing:-0.018em; line-height:1.3; color:var(--ux-ink); text-wrap:balance; }
 
   
   .uxcs .viz{ margin-top:28px; border:1px solid var(--hairline); border-radius:22px; padding:28px 30px 24px; background:var(--ux-surface); }
@@ -2388,7 +2222,7 @@
 
   .uxcs [data-tip]{ position:relative; }
   .uxcs [data-tip]::after{ content:attr(data-tip); position:absolute; bottom:calc(100% + 8px); left:50%; transform:translate(-50%, 4px); background:var(--ux-dark); color:#fff; font-size:12px; font-weight:500; line-height:1.35; white-space:nowrap; padding:6px 10px; border-radius:8px; opacity:0; pointer-events:none; transition:opacity 0.15s ease, transform 0.15s ease; z-index:5; }
-  @media (hover:hover){ .uxcs [data-tip]:hover::after{ opacity:1; transform:translate(-50%, 0); } }/* ===== FUNNEL ===== */
+  @media (hover:hover){ .uxcs [data-tip]:hover::after{ opacity:1; transform:translate(-50%, 0); } }
 
   
   .uxcs .funnel-wrap{ display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); gap:40px; margin-top:26px; align-items:start; }
@@ -2410,7 +2244,7 @@
   .uxcs .bfill{ height:100%; width:0; border-radius:4px; background:var(--ux-blue-deep); transition:width 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s; }
   .uxcs .viz.in .bfill{ width:var(--v); }
   .uxcs .rule-chip{ display:inline-block; margin-top:18px; font-size:13px; color:var(--ux-text); background:var(--soft); border-radius:999px; padding:7px 12px; line-height:1.4; }
-  .uxcs .rule-chip b{ font-weight:600; color:var(--ux-ink); }/* ===== METHOD STRIP ===== */
+  .uxcs .rule-chip b{ font-weight:600; color:var(--ux-ink); }
 
   
   .uxcs .method-strip{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); margin-top:26px; border:1px solid var(--hairline); border-radius:20px; overflow:hidden; }
@@ -2420,7 +2254,7 @@
   .uxcs .mstep-t{ font-size:15.5px; font-weight:600; letter-spacing:-0.012em; color:var(--ux-ink); margin-bottom:5px; }
   .uxcs .mstep-d{ font-size:13.5px; line-height:1.5; color:var(--ux-text2); text-wrap:pretty; }
   .uxcs .mstep-o{ margin-top:12px; font-size:12px; color:var(--dim); }
-  .uxcs .mstep-o b{ color:var(--ux-ink); font-weight:600; }/* ===== LIFECYCLE ===== */
+  .uxcs .mstep-o b{ color:var(--ux-ink); font-weight:600; }
 
   
   .uxcs .life-track{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin-top:22px; position:relative; }
@@ -2442,7 +2276,7 @@
   .uxcs .lc.gap{ background:var(--ux-surface); box-shadow:inset 0 0 0 1.5px var(--ux-line2); border:none; }
   .uxcs .lc.gap::before{ background:var(--ux-surface); box-shadow:0 0 0 4px var(--ux-surface), inset 0 0 0 2px var(--ux-dark); }
   .uxcs .lc.gap .lc-p span{ background:var(--soft); }
-  .uxcs .lc.gap .lc-m b{ color:#c8102e; }/* ===== NEED → PLACE WEB ===== */
+  .uxcs .lc.gap .lc-m b{ color:#c8102e; }
 
   
   .uxcs .web-wrap{ margin-top:18px; }
@@ -2474,11 +2308,10 @@
   .uxcs .wl-q{ font-size:12.5px; color:var(--dim); font-style:italic; margin-top:2px; }
   .uxcs .wl-p{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
   .uxcs .wl-p span{ font-size:12px; font-weight:600; color:var(--ux-text); background:var(--soft); border-radius:999px; padding:4px 10px; }
-  .uxcs .web-list li.top .wl-p span{ background:var(--blue-soft); color:var(--ux-blue-deep); }/* ===== NAV ROWS ===== */
+  .uxcs .web-list li.top .wl-p span{ background:var(--blue-soft); color:var(--ux-blue-deep); }
 
   
   .uxcs .nav-rows{ margin-top:22px; }
-  /* navigation: the five menus drawn as plain columns of their real links */
   .uxcs .menus{ display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:0; margin-top:22px; }
   .uxcs .menu{ padding:0 14px; border-left:1px solid var(--hairline); min-width:0; }
   .uxcs .menu:first-child{ padding-left:0; border-left:none; }
@@ -2506,7 +2339,7 @@
   .uxcs .name-strip-k{ font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--dim); }
   .uxcs .names{ display:flex; flex-wrap:wrap; gap:4px 0; }
   .uxcs .names span{ font-size:13.5px; font-weight:600; color:var(--ux-blue-deep); }
-  .uxcs .names span + span::before{ content:'/'; color:var(--mute); font-weight:400; margin:0 10px; }/* ===== QUOTES ===== */
+  .uxcs .names span + span::before{ content:'/'; color:var(--mute); font-weight:400; margin:0 10px; }
 
   
   .uxcs .quotes{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin-top:22px; }
@@ -2515,11 +2348,9 @@
   .uxcs .quote blockquote{ font-family:var(--display); font-size:18px; font-weight:600; letter-spacing:-0.012em; line-height:1.4; color:var(--ux-ink); text-wrap:pretty; }
   .uxcs .quote:first-child{ background:var(--ux-dark); }
   .uxcs .quote:first-child .q-tag{ color:#F1BE48; }
-  .uxcs .quote:first-child blockquote{ color:#fff; }/* ===== JOURNEY ===== */
+  .uxcs .quote:first-child blockquote{ color:#fff; }
 
   
-  /* journey: a vertical, left-aligned timeline; each step has a slim
-     confidence bar (gold when the student is stuck) */
   .uxcs .jr2{ margin-top:24px; }
   .uxcs .jr2-steps{ list-style:none; margin:0; padding:0; }
   .uxcs .jr2-steps li{ position:relative; display:grid; grid-template-columns:minmax(0, 1fr) 190px; gap:6px 32px; align-items:start; padding:0 0 22px 30px; }
@@ -2551,7 +2382,7 @@
   .uxcs .money-note{ display:grid; grid-template-columns:180px minmax(0, 1fr); gap:18px; align-items:baseline; margin-top:14px; padding-top:14px; border-top:1px solid var(--hairline); }
   .uxcs .money-note-k{ font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--dim); }
   .uxcs .money-note-d{ font-size:13.5px; line-height:1.45; color:var(--ux-text); }
-  .uxcs .money-note-d b{ color:var(--ux-ink); }/* ===== NATIONAL STRIP ===== */
+  .uxcs .money-note-d b{ color:var(--ux-ink); }
 
   
   .uxcs .nat{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin-top:22px; padding:20px 0; border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); }
@@ -2567,7 +2398,7 @@
   .uxcs .idea-k{ font-size:12px; font-weight:600; color:var(--dim); margin-bottom:6px; }
   .uxcs .idea-t{ font-size:15.5px; font-weight:600; color:var(--ux-ink); letter-spacing:-0.012em; line-height:1.3; margin-bottom:5px; }
   .uxcs .idea-d{ font-size:13.5px; line-height:1.5; color:var(--ux-text2); text-wrap:pretty; }
-  .uxcs .idea.isu{ background:var(--blue-soft); border-color:transparent; }/* ===== SHIPPED ===== */
+  .uxcs .idea.isu{ background:var(--blue-soft); border-color:transparent; }
 
   
   .uxcs .flow{ margin-top:26px; }
@@ -2593,7 +2424,7 @@
   .uxcs .visit svg{ width:16px; height:16px; }
   .uxcs .visit:hover{ transform:translateY(-2px); background:#a50d26; box-shadow:0 10px 24px rgba(200,16,46,0.45); }
   .uxcs .visit:hover .visit-ic{ transform:translateX(4px) rotate(-45deg); }
-  .uxcs .visit small{ font-size:12px; font-weight:500; color:rgba(255,255,255,0.75); margin-left:-4px; }/* ===== TEST PLAN ===== */
+  .uxcs .visit small{ font-size:12px; font-weight:500; color:rgba(255,255,255,0.75); margin-left:-4px; }
 
   
   .uxcs .plan-pill{ font-size:12px; font-weight:600; color:var(--ux-bar); background:var(--soft); border:1px dashed #a1a1a6; border-radius:999px; padding:5px 12px; white-space:nowrap; }
@@ -2607,11 +2438,10 @@
   .uxcs .ts{ font-size:13px; color:var(--body); }
   .uxcs .metrics{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin-top:14px; }
   .uxcs .metric{ min-width:0; border:1px solid var(--hairline); border-radius:16px; padding:16px 16px 14px; }
-  /* no icons: same short ISU-gold bar as the "If I did it again" cards */
   .uxcs .metric::before{ content:''; display:block; width:26px; height:3px; border-radius:2px; background:#F1BE48; margin-bottom:12px; }
   .uxcs .m-t{ font-size:14.5px; font-weight:600; color:var(--ux-ink); }
   .uxcs .m-d{ font-size:12.5px; line-height:1.45; color:var(--ux-text2); margin-top:4px; text-wrap:pretty; }
-  .uxcs .m-dir{ font-size:12px; font-weight:600; color:var(--blue); margin-top:8px; }/* ===== LIMITATIONS + NEXT ===== */
+  .uxcs .m-dir{ font-size:12px; font-weight:600; color:var(--blue); margin-top:8px; }
 
   
   .uxcs .limits{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin-top:22px; }
@@ -2624,7 +2454,6 @@
   .uxcs .next-t{ font-family:var(--display); font-size:clamp(19px, 1.8vw, 24px); font-weight:600; letter-spacing:-0.015em; line-height:1.35; max-width:720px; text-wrap:balance; }
   .uxcs .next-grid{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin-top:22px; }
   .uxcs .nx{ min-width:0; border-radius:16px; padding:18px 18px 16px; background:#2c2c2e; display:flex; flex-direction:column; }
-  /* no icons: a short ISU-gold bar tops each card instead */
   .uxcs .nx::before{ content:''; display:block; width:26px; height:3px; border-radius:2px; background:#F1BE48; margin-bottom:14px; }
   .uxcs .nx-tag{ font-size:10.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#F1BE48; margin-bottom:6px; }
   .uxcs .nx-t{ font-size:15.5px; font-weight:600; letter-spacing:-0.012em; line-height:1.3; color:#fff; text-wrap:balance; }
@@ -2665,8 +2494,7 @@
     .uxcs .lesson{ padding:24px 20px; }
     .uxcs .visit small{ display:none; }
     .uxcs .visit{ font-size:14.5px; padding-left:18px; }
-  }/* ===== card grids follow the content column, not the window =====
-     big screens: 4 across · 13"/14" and tablets: 2×2 · phones: 1 column */
+  }
 
   @container main (max-width:940px){
     .uxcs .limits, .uxcs .next-grid, .uxcs .metrics, .uxcs .method-strip{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
@@ -2706,9 +2534,6 @@
     color:var(--dim);
   }
   .uxcs .eyebrow b{ margin-right:8px; color:var(--ux-ink); }
-  /* READING TIME (UX popup header) — one quiet line in a warm amber,
-     so it stands apart from the grey labels without looking like a link.
-     It slides in just after the popup opens. */
   .story-readtime{
     display:block;
     margin-top:14px;
@@ -2728,10 +2553,6 @@
     .story-overlay.open .story-readtime{ animation:none; }
   }
 
-  /* HOVER OVERLAYS — 1982 Benz (car), ISU Graduate College (cursor tap)
-     and Game Design (gamepad). Drawn as simple overlays on top of the face,
-     so the old in-SVG effects for these three are switched off. Car and
-     gamepad flip with the theme: white on black, black on white. */
   .face-svg .fx-car, .face-svg .fx-note, .face-svg .fx-pad{ display:none !important; }
   .icon-box{ position:relative; }
   :root{
@@ -2750,15 +2571,12 @@
   .hfx .b{ fill:var(--hfx-body); }
   .hfx .d{ fill:var(--hfx-detail); }
 
-  /* 1982 Benz — a simple solid car drives across */
   .hfx-car .car{ position:absolute; left:0; bottom:8%; width:34%; filter:var(--hfx-shadow); transform:translateX(-120%); }
   .icon.hovering .hfx-car .car{ animation:hfxDrive 3s linear infinite; }
   .icon.hovering .hfx-car .car svg{ animation:hfxBounce 0.32s ease-in-out infinite; }
   @keyframes hfxDrive{ from{ transform:translateX(-120%); } to{ transform:translateX(310%); } }
   @keyframes hfxBounce{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5%); } }
 
-  /* ISU Graduate College — a cursor moves in and taps the face.
-     It follows the theme: white on black, black on white. */
   .hfx-click .cur{ position:absolute; left:60%; top:58%; width:17%; filter:var(--hfx-shadow); transform:translate(18%,22%); }
   .hfx-click .cur path{ stroke:var(--hfx-detail); stroke-width:2.5; stroke-linejoin:round; }
   .icon.hovering .hfx-click .cur{ animation:hfxTap 1.6s ease-in-out infinite; }
@@ -2769,7 +2587,6 @@
     60%     { transform:translate(0,0); }
   }
 
-  /* Game Design — a simple solid gamepad pops up and gently bobs */
   .hfx-pad .pad{ position:absolute; right:8%; bottom:8%; width:32%; filter:var(--hfx-shadow); opacity:0; transform:translateY(40%) scale(0.4); }
   .icon.hovering .hfx-pad .pad{
     animation:hfxPadIn 0.45s cubic-bezier(0.34, 1.5, 0.64, 1) forwards, hfxPadBob 1.6s ease-in-out 0.45s infinite;
@@ -2785,10 +2602,6 @@
     .icon.hovering .hfx-car .car{ transform:translateX(50%); }
     .icon.hovering .hfx-pad .pad{ opacity:1; transform:none; }
   }
-  /* WHITE THEME CONTRAST — gives the light theme the same steps of
-     light and dark the black theme gets from its photo and shadows:
-     a toned page, brighter glass on top, deeper icon shadows, crisp
-     labels, soft off-white popups and a clearer selection ring. */
   html[data-theme="white"]{
     --stage-bg:#ebebed;
     --theme-switch-bg: rgba(255,255,255,0.86);
@@ -2799,12 +2612,11 @@
     --dock-shadow: 0 12px 32px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.06);
     --icon-box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 10px 24px rgba(0,0,0,0.16);
     --icon-label-shadow: none;
-    --story-sheet:#fbfbfd;   /* soft Apple off-white, not pure white */
+    --story-sheet:#fbfbfd;
     --story-card:#f2f2f4;
     --sel-ring: rgba(0,0,0,0.35);
   }
   html[data-theme="white"] body.is-focused .stage{ filter:brightness(0.92); }
-  /* top-right switcher uses exactly the dock's glass */
   html[data-theme="white"] .theme-switcher{
     background:linear-gradient(180deg, var(--dock-grad-1), var(--dock-grad-2));
     border-color:var(--dock-border);
@@ -2812,9 +2624,6 @@
     backdrop-filter:blur(30px) saturate(180%);
     -webkit-backdrop-filter:blur(30px) saturate(180%);
   }
-  /* DISPLAY FONT — big titles use Nohemi,
-     the free look-alike of unity.com's wide headline font. Body text,
-     icon names and long headings stay in Inter / the system font. */
   :root{ --font-display:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
   .story-hero h1,
   .story-section h2,
@@ -2829,12 +2638,9 @@
     font-weight:600;
     letter-spacing:-0.02em;
   }
-  /* ICON NAMES — the same Nohemi as the popup titles, at medium
-     weight like unity.com's top menu, with crisp rendering and, on the
-     dark theme, a tight shadow so the names read over the photo. */
   :root{ --icon-label-shadow: 0 1px 2px rgba(0,0,0,0.65), 0 0 1px rgba(0,0,0,0.5); }
   .icon-label{
-    font-family:var(--font-display);   /* Nohemi, like unity.com's headline font */
+    font-family:var(--font-display);
     font-stretch:normal;
     font-weight:500;
     font-size:clamp(12px, 1.05vw, 15px);
@@ -2845,9 +2651,6 @@
   }
   @media (max-width:640px){ .icon-label{ font-size:12px; } }
   @media (max-width:640px) and (max-height:700px){ .icon-label{ font-size:11px; } }
-  /* DOCK LABELS — the hover labels (About Me, Voyage, Contact Me,
-     Instagram, LinkedIn) use the same Nohemi as the icon names.
-     The hidden measuring copy gets it too, so the bubble sizes right. */
   .dock-tip-text,
   .dock-tip-measure{
     font-family:var(--font-display);
@@ -2855,21 +2658,15 @@
     font-weight:500;
     letter-spacing:0;
   }
-  /* ABOUT ME DETAILS — the NAME / POSITION / MAIL labels and their values
-     use the same Nohemi as the titles and icon names */
   .about-label,
   .about-value{
     font-family:var(--font-display);
     font-stretch:normal;
     letter-spacing:0;
   }
-  .about-label{ font-weight:600; font-size:12px; width:78px; }   /* wider column for the display-font caps */
+  .about-label{ font-weight:600; font-size:12px; width:78px; }
   @media (max-width:640px){ .about-label{ width:auto; font-size:11px; } }
   .about-value{ font-weight:500; }
-  /* "HEADING OUT?" WINDOW (Instagram / LinkedIn) — unity.com-style:
-     a pure black (or clean white) sheet, bright body text at a bigger,
-     comfortable size, a deep indigo-blue main button, an outlined
-     secondary button, and squarer 8px corners on both buttons. */
   :root{
     --leave-bg:#000000;
     --leave-text:rgba(255,255,255,0.90);
@@ -2916,13 +2713,6 @@
     box-shadow:inset 0 0 0 1px var(--leave-outline);
   }
   .leaving-cancel:hover{ background:var(--leave-outline-hover); filter:none; }
-  /* =========================================================
-     UNITY-STYLE POLISH — one shared look for every window,
-     after unity.com: pure black (Charcoal) or clean off-white
-     (Chalk) sheets, brighter and larger reading text with a
-     calmer 1.45–1.5 line height, one indigo-blue for buttons,
-     links and highlights, and squarer 8px buttons everywhere.
-     ========================================================= */
   :root{
     --story-sheet:#000000;
     --story-card:#151517;
@@ -2941,30 +2731,25 @@
     --link:#2f4fd4;
     --sel-pill:#2f4fd4;
   }
-  /* the Voyage window keeps its fade so the portrait's dark hair shows */
   html:not([data-theme="white"]) #journeyWindow{
     background:linear-gradient(180deg, #000 0%, #000 38%, #1e1e22 78%, #2a2a2e 100%);
   }
 
-  /* READING TEXT — bigger, brighter, calmer line height */
   .story-tagline{ font-size:clamp(18px, 1.35vw, 21px); line-height:1.4; letter-spacing:0; }
   .story-lead,
   .uxcs .lead{ font-size:clamp(17px, 1.2vw, 18px); line-height:1.5; letter-spacing:0; }
   .story-note{ line-height:1.45; }
   .about-bio p{ font-size:16px; line-height:1.5; }
-  .journey-text{ font-size:16px; line-height:1.5; }   /* same as About, Contact and Heading out? */
+  .journey-text{ font-size:16px; line-height:1.5; }
   .contact-intro{ font-size:16px; line-height:1.5; }
   .story-pub-venue{ line-height:1.45; }
   html:not([data-theme="white"]) .uxcs{ --body:rgba(255,255,255,0.86); --soft:#17171a; --ux-surface:#0e0e10; }
 
-  /* LINKS — one link color, from the same indigo family */
   .about-value.about-link,
   html[data-theme="white"] .about-value.about-link,
   .story-pub-link,
   html[data-theme="white"] .story-pub-link{ color:var(--link); }
 
-  /* BUTTONS — every main button is the indigo CTA, every second
-     choice is an outline, all with 8px corners */
   .onboard-next,
   .contact-send{
     background:var(--cta);
@@ -2992,7 +2777,6 @@
   .contact-field input:focus,
   .contact-field textarea:focus{ border-color:var(--cta); }
 
-  /* WELCOME TUTORIAL — same sheet, text and accent as the windows */
   .onboard-tip,
   html:not([data-theme="white"]) .onboard-tip,
   html[data-theme="white"] .onboard-tip{
@@ -3011,49 +2795,26 @@
   .onboard-dot.is-active,
   html:not([data-theme="white"]) .onboard-dot.is-active{ background:var(--cta); }
 
-  /* small accents follow the same indigo */
   .theme-swatch.is-active{ box-shadow:0 0 0 2px var(--theme-switch-bg), 0 0 0 4px var(--cta); }
   .story-readtime{ color:#F1BE48; }
-  /* tutorial: bold words in a step's text (the charcoal / chalk step) */
   .onboard-desc strong{ font-weight:600; color:var(--story-title); }
-  /* tutorial card a little wider, same as the other pages' pop-ups */
   @media (min-width:641px){ .onboard-tip{ width:360px; padding:26px 28px 22px; } }
   @media (min-width:1800px){ .onboard-tip{ width:400px; } }
-  .onboard-title, .leaving-content h1{ text-wrap:balance; }   /* titles split into even lines */
-  /* tutorial: one-word labels (Start / Next / Done) with a small shared
-     minimum width, so the button stays put without being oversized */
+  .onboard-title, .leaving-content h1{ text-wrap:balance; }
   .onboard-next{ min-width:84px; text-align:center; }
-  /* text sits at the bottom of the fixed-height text area, so a shorter
-     step (like the last one) gets its extra room above the text, and
-     every step has the same comfortable gap above the buttons */
   .onboard-body{ display:flex; flex-direction:column; justify-content:flex-end; }
   .onboard-body .onboard-desc{ margin-bottom:24px; }
-  /* TITLE SIZES — scale with the screen: About Me, Voyage, Connect.
-     Collaborate. and the welcome card's titles grow a little on larger
-     screens, stay as before on laptops, and step down on phones */
   .about-content h1, #journeyWindow .about-content h1{ font-size:clamp(30px, 2.4vw, 38px); }
   .onboard-title, html:not([data-theme="white"]) .onboard-title{ font-size:clamp(21px, 1.6vw, 24px); }
-  /* the card itself grows to 400px from 1800px wide, so the title can too */
   @media (min-width:1800px){ .onboard-title, html:not([data-theme="white"]) .onboard-title{ font-size:26px; } }
   @media (max-width:640px){
     .about-content h1, #journeyWindow .about-content h1{ font-size:26px; }
     .onboard-title, html:not([data-theme="white"]) .onboard-title{ font-size:21px; }
   }
-  /* PHONES — stop iPhone Safari's "text autosizing" from enlarging long
-     paragraphs (it made the Voyage text bigger than About Me and Connect),
-     so every window shows exactly the sizes set here */
   html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
-  /* "Off to Instagram?" / "Off to LinkedIn?" — its own title size, so the
-     larger window-title sizes above don't make it wrap onto two lines */
   .about-content.leaving-content h1{ font-size:clamp(24px, 1.8vw, 28px); text-wrap:nowrap; }
   @media (max-width:640px){ .about-content.leaving-content h1{ font-size:24px; } }
 
-  /* =========================================================
-     UNITY DARK SURFACES — Charcoal popups use Unity's own dark
-     theme: #2A2A2A modal on a dimmed page, #333 cards inside,
-     #EEE titles and #B4B4B4 secondary text, so each window
-     clearly lifts off the page like it does in Chalk.
-     ========================================================= */
   html:not([data-theme="white"]){
     --story-sheet:#2a2a2a;
     --story-card:#333333;
@@ -3079,10 +2840,7 @@
     --ux-surface:#333333; --soft:#3c3c3e; --ux-dark:#4a4a4e;
     --ux-line:#48484a; --ux-line2:#565659; --track:rgba(255,255,255,0.12);
   }
-  /* landing page labels: pure white like unity.com (Charcoal only) */
   html:not([data-theme="white"]){ --icon-label-color:#ffffff; }
-  /* unity.com match (Charcoal): #262626 cards, pure white titles,
-     subtitles and reading text; grey kept only for tiny captions */
   html:not([data-theme="white"]){
     --story-sheet:#262626;
     --leave-bg:#262626;
@@ -3097,19 +2855,12 @@
     background:linear-gradient(180deg, #262626 0%, #262626 38%, #2e2e30 78%, #363638 100%);
   }
   html:not([data-theme="white"]) .uxcs{ --ux-surface:#303030; --soft:#393939; }
-  /* CALMER READING (project popups): one-step-lighter section headings,
-     airier line spacing and ~62-character lines; in Charcoal the long
-     reading text is 80% white so titles lead and paragraphs don't glare */
   .story-section h2{ font-weight:500; letter-spacing:-0.01em; line-height:1.12; }
   .story-lead,
   .uxcs .lead{ line-height:1.65; max-width:62ch; }
   html:not([data-theme="white"]) .story-lead{ color:rgba(255,255,255,0.80); }
   html:not([data-theme="white"]) .uxcs{ --body:rgba(255,255,255,0.80); }
 
-  /* FILL THE WIDTH — same layout as before; on wide screens the reading
-     text now runs the full width of the popup instead of stopping at
-     62 characters, and grows slightly with the popup so long lines
-     stay comfortable to read. */
   .story-lead,
   .uxcs .lead{ max-width:none; }
   @container (min-width:1000px){
@@ -3117,9 +2868,6 @@
     .uxcs .lead{ font-size:clamp(17px, 1.3cqw, 20px); }
   }
 
-  /* SUBTITLE under each popup title — same font, size and color as the
-     reading text, so only the title is bright and the line under it
-     steps back a little */
   .story-tagline,
   html:not([data-theme="white"]) .story-tagline{
     font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -3137,13 +2885,6 @@
   }
 
 
-  /* PHONES — FIT THE SCREEN YOU CAN ACTUALLY SEE.
-     On iPhone Safari (and Chrome on Android), 100vh means the height with
-     the address bar and bottom toolbar hidden, which is taller than what is
-     really visible, so the last row of characters ended up behind the dock.
-     100dvh is the visible height, and it updates as the toolbars show/hide.
-     The characters are now spaced to fit between the theme switch at the
-     top and the dock at the bottom, on any phone size. */
   .stage{ --vh:100vh; height:100vh; }
   @supports (height:100dvh){
     .stage{ --vh:100dvh; height:100dvh; }
@@ -3151,17 +2892,13 @@
   @media (max-width:640px){
     .stage{
       min-height:0;
-      --zone-top:74px;                               /* just under the theme switch */
-      --zone-bot:calc(var(--vh) - 96px);             /* just above the dock */
+      --zone-top:74px;
+      --zone-bot:calc(var(--vh) - 96px);
       --row:clamp(80px, calc((var(--zone-bot) - var(--zone-top) - 100px) / 3.45), 128px);
       --mid:calc((var(--zone-top) + var(--zone-bot)) / 2 - var(--row) * 0.1);
     }
   }
 
-  /* FOLDABLES & SHORT LANDSCAPE SCREENS — e.g. iPhone Duo opened sideways,
-     tablets in landscape, small laptop windows. Too short for the desktop
-     scatter, so the characters sit in two loose rows of four between the
-     theme switch and the dock, with the same small nudges and tilts. */
   @media (min-width:641px) and (max-width:1100px) and (max-height:700px){
     .stage{
       min-height:0;
@@ -3169,32 +2906,26 @@
       --zone-bot:calc(var(--vh) - 100px);
       --band:calc((var(--zone-bot) - var(--zone-top)) / 2);
     }
-    .icon.p2{ top:calc(var(--zone-top) + var(--band) * 0.44); left:19%; }  /* Howl's Moving Castle */
-    .icon.p1{ top:calc(var(--zone-top) + var(--band) * 0.56); left:39%; }  /* A Thousand Li */
-    .icon.p3{ top:calc(var(--zone-top) + var(--band) * 0.42); left:61%; }  /* 1982 Benz */
-    .icon.p8{ top:calc(var(--zone-top) + var(--band) * 0.58); left:81%; }  /* Game Design */
-    .icon.p6{ top:calc(var(--zone-top) + var(--band) * 1.42); left:21%; }  /* Publications */
-    .icon.p4{ top:calc(var(--zone-top) + var(--band) * 1.58); left:41%; }  /* Papel */
-    .icon.p5{ top:calc(var(--zone-top) + var(--band) * 1.44); left:60%; }  /* Digital Works */
-    .icon.p7{ top:calc(var(--zone-top) + var(--band) * 1.56); left:80%; }  /* ISU Grad College */
+    .icon.p2{ top:calc(var(--zone-top) + var(--band) * 0.44); left:19%; }
+    .icon.p1{ top:calc(var(--zone-top) + var(--band) * 0.56); left:39%; }
+    .icon.p3{ top:calc(var(--zone-top) + var(--band) * 0.42); left:61%; }
+    .icon.p8{ top:calc(var(--zone-top) + var(--band) * 0.58); left:81%; }
+    .icon.p6{ top:calc(var(--zone-top) + var(--band) * 1.42); left:21%; }
+    .icon.p4{ top:calc(var(--zone-top) + var(--band) * 1.58); left:41%; }
+    .icon.p5{ top:calc(var(--zone-top) + var(--band) * 1.44); left:60%; }
+    .icon.p7{ top:calc(var(--zone-top) + var(--band) * 1.56); left:80%; }
     .icon-box{ width:clamp(54px, 7vw, 72px); height:clamp(54px, 7vw, 72px); }
     .icon-label{ white-space:normal; text-align:center; max-width:18vw; line-height:1.25; }
 
-    /* project popups fill the space between the top row and the dock,
-       like on phones, instead of shrinking to a small square */
     .story-overlay{ padding:66px 20px 108px; --sheet-h:100%; }
-    .story-frame{ width:min(100%, 640px); height:100%; }   /* not too wide: centered, room on both sides */
+    .story-frame{ width:min(100%, 640px); height:100%; }
     .story-sheet{ width:100%; height:100%; min-width:0; border-radius:16px; }
     .story-close{ top:-52px; left:2px; right:auto; width:38px; height:38px; }
     .story-close svg{ width:14px; height:14px; }
     .story-content{ padding:36px 36px 72px; }
   }
 
-  /* SOFIA PRO — body text uses the Adobe Fonts kit (Regular 400, Medium 500,
-     Semi Bold 600). Bold words use Semi Bold too, so nothing is faked. */
   b, strong{ font-weight:600; }
-  /* APPLE-STYLE READING — titles stay bright; reading text steps back to a
-     soft grey so titles lead and long paragraphs don't glare. */
   html:not([data-theme="white"]){
     --story-body: rgba(255,255,255,0.72);
     --leave-text: rgba(255,255,255,0.72);
@@ -3207,15 +2938,11 @@
   html:not([data-theme="white"]) .story-screenings{ color:rgba(255,255,255,0.72); }
   html:not([data-theme="white"]) .uxcs{ --body:rgba(255,255,255,0.72); }
   html[data-theme="white"] .uxcs{ --body:#424245; }
-  /* subtitle and small label above titles: quieter grey, like apple.com */
   .story-tagline,
   html:not([data-theme="white"]) .story-tagline{ color:rgba(255,255,255,0.56); }
   html[data-theme="white"] .story-tagline{ color:#6e6e73; }
   html:not([data-theme="white"]) .story-eyebrow{ color:#a1a1a6; }
   html[data-theme="white"] .story-eyebrow{ color:#6e6e73; }
-  /* LIGHTER TEXT (after niallhoran.com) — one calm weight for content,
-     smooth font rendering so light-on-dark text doesn't look bold,
-     and a touch of letter spacing so Sofia Pro breathes. */
   html, body{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
   b, strong{ font-weight:500; }
 
@@ -3224,10 +2951,8 @@
   .story-pub-venue, .story-screenings, .uxcs .takeaway, .uxcs .source{
     font-weight:400; letter-spacing:0.01em;
   }
-  /* small labels and meta lines: Regular instead of Medium */
   .project-meta-value, .story-credits-value, .story-pub-meta, .story-pub-link,
   .uxcs .lc-src, .uxcs .menu-h span{ font-weight:400; }
-  /* former Semi Bold labels: Medium, so only titles and buttons are heavy */
   .story-eyebrow, .story-readtime, .story-pub-authors, .journey-label,
   .uxcs .ch-name, .uxcs .eyebrow, .uxcs .breakdown-title, .uxcs .wl-h,
   .uxcs .lc-p span, .uxcs .wl-p span, .uxcs .names span, .uxcs .ti,
@@ -3241,9 +2966,6 @@
   .uxcs .quote blockquote{ font-weight:500; }
 
 
-  /* JOURNEY POINTS (A Thousand Li popup) — the trip as points along a
-     river line. Tap a point (or use the arrows / arrow keys) to read it;
-     the ride and the stops have their own small choices to try. */
   .jf{ margin-top:36px; }
   .jf-track{ overflow-x:auto; scrollbar-width:none; padding:2px 2px 4px; }
   .jf-rail{ position:relative; display:flex; justify-content:space-between; gap:4px; min-width:100%; width:max-content; }
@@ -3299,12 +3021,9 @@
     .jf-line-fill, .jf-dot{ transition:none; }
   }
 
-  /* JOURNEY PANEL — one column; the choices sit under the point */
   .jf-body{ display:block; }
   .jf-side .jf-opts{ margin-top:18px; }
 
-  /* THE BOAT — a little rowboat rides the line and glides to the picked
-     point, bobbing gently on the water. */
   .jf-rail{ padding-top:18px; }
   .jf-line{ top:31px; }
   .jf-boat{ position:absolute; left:0; top:10px; width:56px; height:27px; color:var(--story-title); pointer-events:none; transform:translateX(var(--jf-x, 0px)); transition:transform 0.7s cubic-bezier(0.45, 0, 0.2, 1); }
@@ -3321,8 +3040,6 @@
     .jf-boat svg{ animation:none; }
   }
 
-  /* NO DOTS — the boat is the marker: it sits on the river line at the
-     picked point. The labels are what people tap. */
   .jf-dot, .jf-pt.on .jf-dot, .jf-pt.done .jf-dot{ background:none; box-shadow:none; transform:none; }
   .jf-dot::after, .jf-pt.on .jf-dot::after, .jf-pt.done .jf-dot::after{ display:none; }
   .jf-pt:hover .jf-dot{ transform:none; }
@@ -3333,13 +3050,9 @@
   .jf-line{ top:26px; }
   .jf-boat{ top:6px; }
 
-  /* PAINTING PALETTE — the journey uses the scroll's own mineral
-     blue-green (azurite and malachite) instead of the site's indigo. */
   #liFlow{ --li-accent:#8fc9bd; --li-on:#10201d; --li-faint:rgba(255,255,255,0.16); }
   html[data-theme="white"] #liFlow{ --li-accent:#2f7a6f; --li-on:#ffffff; --li-faint:rgba(0,0,0,0.12); }
 
-  /* RIVER — a soft wavy line drawn to fit; the stretch already travelled
-     fills in with the mineral green as the boat moves */
   .jf-rail{ padding-top:26px; }
   .jf-river{ position:absolute; left:0; top:27px; height:16px; overflow:visible; pointer-events:none; }
   .jf-river path{ fill:none; stroke-linecap:round; stroke-width:2.2; }
@@ -3348,7 +3061,6 @@
   .jf-boat{ top:9px; width:68px; height:34px; }
   @media (prefers-reduced-motion: reduce){ .jf-river-fg{ transition:none; } }
 
-  /* TEXT RIGHT ON THE PAGE — no grey box */
   .jf-panel{ background:none; border-radius:0; padding:0; margin-top:26px; }
   .jf-opt[aria-pressed="true"]{ background:var(--li-accent); color:var(--li-on); }
   .jf-pt:focus-visible .jf-lab{ outline-color:var(--li-accent); }
@@ -3357,8 +3069,6 @@
     .jf-panel{ padding:0; }
   }
 
-  /* PLAIN TABS — no line, no boat: the stage names are the tabs, the
-     current one bright with a short mineral-green bar under it */
   .jf-rail{ padding-top:0; }
   .jf-dot{ display:none; }
   .jf-pt{ gap:0; padding:8px 0 12px; }
@@ -3368,9 +3078,6 @@
   .jf-pt.on .jf-lab::after{ opacity:1; transform:none; }
   .jf-track{ border-bottom:1px solid var(--story-edge); }
 
-  /* PLAYER FLOW CHART (A Thousand Li popup) — boxes and arrows, in the
-     popup's own theme colours; rows stack into one column on narrow
-     screens and the arrows turn to point down. */
   .lif{ --lif-accent:#8fc9bd; margin-top:32px; display:flex; flex-direction:column; align-items:stretch; }
   html[data-theme="white"] .lif{ --lif-accent:#2f7a6f; }
   .lif-row{ display:flex; align-items:stretch; gap:10px; }
@@ -3422,9 +3129,6 @@
     .lif .lif-solo > .lif-node{ flex:none; }
   }
 
-  /* PLAYER FLOW BOARD (A Thousand Li popup) — the whiteboard layout,
-     drawn on a 1000-unit-wide board that scales with the popup like a
-     picture. Every size is in board units (--u = 1/1000 of the width). */
   .lb-wrap{ container-type:inline-size; margin-top:32px; }
   .lb{ --u:0.1cqw; --lb-accent:#8fc9bd; position:relative; width:100%; height:calc(900 * var(--u)); }
   html[data-theme="white"] .lb{ --lb-accent:#2f7a6f; }
@@ -3456,7 +3160,6 @@
   .lb-arrow-lab{ font-size:calc(12 * var(--u)); }
   .lb-right{ text-align:right; }
 
-  /* FLOW BOARD v2 — site blue, left-aligned text, bigger type */
   .lb{ --lb-accent:var(--cta); height:calc(1030 * var(--u)); }
   html[data-theme="white"] .lb{ --lb-accent:var(--cta); }
   .lb-n{ font-size:calc(16.5 * var(--u)); text-align:left; align-items:flex-start; padding:calc(12 * var(--u)) calc(15 * var(--u)); }
@@ -3473,8 +3176,6 @@
   .lb-note{ font-size:calc(14 * var(--u)); }
   .lb{ height:calc(1090 * var(--u)); }
 
-  /* FLOW BOARD v3 — numbered stages read top to bottom; rounded arrows in
-     the same stroke style as the site's icons; one-line stop titles */
   .lb{ height:calc(960 * var(--u)); }
   .lb-arrows path{ stroke-width:1.8; }
   .lb-num{ display:inline-flex; align-items:center; justify-content:center; width:calc(22 * var(--u)); height:calc(22 * var(--u)); margin-right:calc(8 * var(--u)); border-radius:50%; background:var(--cta); color:#ffffff; font-family:var(--font-display); font-weight:600; font-size:calc(12.5 * var(--u)); line-height:1; flex:none; }
@@ -3486,9 +3187,6 @@
   .lb-arrow-lab{ color:var(--story-gray); }
   .lb-ask{ font-weight:600; box-shadow:inset 0 0 0 1.5px var(--cta); }
 
-  /* FLOW BOARD — geometric / Apple pass: solid arrows (thick bar, filled
-     triangle head), Nohemi titles, rounder cards, no section outlines,
-     and one solid blue block for the choice */
   .lb-arrows{ color:var(--story-gray); opacity:0.75; }
   .lb-arrows path{ stroke-width:4; vector-effect:none; stroke-linecap:butt; }
   .lb-sec{ border:0; background:none; }
@@ -3502,8 +3200,6 @@
   .lb-arrows{ opacity:0.55; }
   .lb-arrows path{ fill:currentColor; stroke:none; }
 
-  /* FLOW BOARD — titles in Sofia Pro (the Adobe font) like the rest of
-     the reading text, with typed stage numbers 01–05 in blue */
   .lb-stage, .lb-title, .lb-opt b, .lb-opt em, .lb-ask{ font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing:0; }
   .lb-k{ color:var(--cta); font-weight:600; margin-right:calc(8 * var(--u)); font-variant-numeric:tabular-nums; }
   .lb-ask .lb-k{ color:#ffffff; }
@@ -3515,10 +3211,6 @@
   .lb{ height:calc(1104 * var(--u)); }
   .lb .lb-stage{ height:calc(32 * var(--u)); }
 
-  /* FLOW CHART (normal flow) — every card sizes to its own text, so the
-     space above and below the words is always the same. All sizes are in
-     board units (--u = 1/1000 of the chart's width), so the chart scales
-     like a picture. */
   .lbf-wrap{ container-type:inline-size; margin-top:32px; }
   .lbf{ --u:0.1cqw; display:flex; flex-direction:column; color:var(--story-title); font-family:"sofia-pro", "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
   .lbf-stage{ display:flex; align-items:center; gap:calc(10 * var(--u)); margin-bottom:calc(12 * var(--u)); font-size:calc(17 * var(--u)); font-weight:600; color:var(--story-title); }
@@ -3540,24 +3232,14 @@
   .lbf-def{ font-size:calc(11.5 * var(--u)); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--cta); }
   .lbf-note{ margin:calc(10 * var(--u)) 0 0; font-size:calc(14 * var(--u)); line-height:1.45; color:var(--story-gray); }
 
-  /* BIGGER TITLES — Sofia Pro reads smaller than Nohemi did, so page
-     titles step up about 15%. Bold (700) is used once it's added to the
-     Adobe kit; until then the browser keeps Semi Bold instead of faking it. */
   .story-hero h1{ font-size:clamp(38px, 5.6vw, 64px); font-weight:700; letter-spacing:-0.025em; font-synthesis-weight:none; }
   .about-content h1, #journeyWindow .about-content h1{ font-size:clamp(34px, 2.8vw, 44px); font-weight:700; letter-spacing:-0.02em; font-synthesis-weight:none; }
   @media (max-width:480px){ .about-content h1, #journeyWindow .about-content h1{ font-size:30px; } }
 
-  /* HOMEPAGE ICON NAMES — Semi Bold and a touch bigger so the eight
-     project names read clearly over the photo */
   .icon-label{ font-weight:600; font-size:clamp(13px, 1.15vw, 16px); letter-spacing:0.005em; }
   @media (max-width:640px){ .icon-label{ font-size:12.5px; } }
   @media (max-width:640px) and (max-height:700px){ .icon-label{ font-size:11.5px; } }
 
-  /* SIZES THAT SCALE WITH THE SCREEN — 13" laptop up to 20"+ monitors.
-     Project names under the eight icons: about 15px on a 13" laptop,
-     up to 19px on a big monitor. Dock hover labels (About Me, Voyage…):
-     Semi Bold, about 15px on a laptop up to 17px on a big monitor, in a
-     slightly taller bubble. */
   .icon-label{ font-size:clamp(14px, 0.6vw + 7px, 19px); font-weight:600; }
   .dock-tip{ height:clamp(34px, 0.3vw + 30px, 38px); }
   .dock-tip-drop{ top:calc(24px + clamp(34px, 0.3vw + 30px, 38px) - 8px); }
@@ -3567,14 +3249,11 @@
 
   :root{ --font-display:"sofia-pro", 'Nohemi', "Nunito Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
 
-  /* Game Design popup: shows game.html edge to edge */
   #gameStory .story-sheet{ background:#fcf2cd; }
   #gameStory .story-progress{ display:none; }
   #gameStory .story-scroll{ overflow:hidden; }
   .game-frame, .game-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
 
-  /* PHONES: About me, Voyage, Let's Connect and Heading out? stop above the
-     dock (20px + 60px high + a gap), so the dock never covers their content */
   @media (max-width:640px){
     .about-overlay{ padding:64px 20px 94px; }
     .about-overlay .about-window,
@@ -3582,18 +3261,13 @@
     .about-overlay .about-scroll{ min-height:0; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
   }
 
-  /* GAME DESIGN popup: close button in the scene's own colors (wall red and
-     sky cream), the same in the black and white versions */
   #gameStory .story-close{ background:#76261a; border-color:transparent; }
   #gameStory .story-close:hover{ background:#8a3022; }
   #gameStory .story-close:focus-visible{ outline-color:#fcf2cd; }
   #gameStory .story-close svg{ stroke:#fcf2cd; }
 
-  /* visitors who arrive on a share link see the popup first, not the tip */
   body.from-link .onboard-tip{ display:none; }
 
-  /* Larger computers: the reading text in every popup grows a little with the screen.
-     1 = the original sizes. game.html copies these sizes by itself. */
   :root{ --read:1; }
   @media (min-width:1280px){ :root{ --read:1.09; } }
   @media (min-width:1500px){ :root{ --read:1.15; } }
@@ -3607,10 +3281,6 @@
     .story-overlay .uxcs .source{ font-size:calc(13px * var(--read)) !important; }
   }
 
-  /* iMac and 4K screens: the windows that open from the dock (About Me, Voyage,
-     Contact, Instagram, LinkedIn) are shown larger as a whole, so their design
-     and proportions stay the same, and the dock's labels grow too.
-     Laptops are not affected. */
   @media (min-width:1800px) and (min-height:850px){
     .about-overlay .about-window{ zoom:1.08; }
     .dock-tip{ height:40px; }
@@ -3628,7 +3298,6 @@
 </head>
 <body>
 
-<!-- THEME SWITCHER — off (dark, default) / white -->
 <div class="theme-switcher" role="group" aria-label="Theme">
   <button type="button" class="theme-swatch is-active" id="themeOff" data-theme-option="off" aria-label="Charcoal theme" title="Charcoal" aria-pressed="true">
     <span class="theme-swatch-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg></span>
@@ -3638,11 +3307,7 @@
   </button>
 </div>
 
-<!-- ONBOARDING TIP — short first-visit walkthrough: theme switcher, project
-     icons, dock. Skippable at any step, remembers it's been seen. -->
 <div class="onboard-tip" id="onboardTip" role="dialog" aria-live="polite">
-  <!-- text area: kept the same height on every step (see lockBodyHeight),
-       so the buttons below never move and visitors can keep clicking -->
   <div class="onboard-body" id="onboardBody">
   <div class="onboard-step-label" id="onboardStepLabel"></div>
   <div class="onboard-title" id="onboardTitle">Hey, I'm Hang!</div>
@@ -3660,15 +3325,12 @@
       <button type="button" class="onboard-next" id="onboardNext">Start</button>
     </div>
   </div>
-  <!-- cartoon portrait (same one as in Voyage), standing at the bottom
-       edge of the card on the intro step only -->
   <div class="onboard-face visible" id="onboardAvatar">
     <img src="assets/faces/hy.svg" alt="Hang Yuan illustrated portrait" data-live-face>
   </div>
 </div>
 
 <div class="stage">
-  <!-- Insert a background <video> or background-image on .stage when ready -->
 
   <div class="icon p1" data-project="vr">
     <div class="icon-float">
@@ -3734,7 +3396,6 @@
   <button type="button" class="dock-item brand" id="linkedinTrigger" data-tip="LinkedIn" data-leaving-url="https://www.linkedin.com/in/-hangyuan-" data-leaving-platform="LinkedIn">
     <img src="assets/LinkedIn.png" alt="LinkedIn"><span class="icon-gloss"></span>
   </button>
-  <!-- liquid hover label, shared by all dock icons -->
   <div class="dock-tip" aria-hidden="true">
     <div class="dock-tip-goo"><span class="dock-tip-blob"></span><span class="dock-tip-drop"></span></div>
     <span class="dock-tip-text"></span>
@@ -3742,8 +3403,6 @@
   </div>
 </div>
 
-<!-- "gooey" filter: blurs the label's bubble and drop together, then sharpens
-     the edge again, so the two melt into one liquid shape -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <filter id="dockGoo" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
     <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
@@ -3752,7 +3411,6 @@
   </filter>
 </svg>
 
-<!-- ABOUT ME MODAL -->
 <div class="about-overlay" id="aboutOverlay" aria-hidden="true">
   <div class="about-window" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
     <div class="about-titlebar">
@@ -3790,7 +3448,6 @@
   </div>
 </div>
 
-<!-- JOURNEY MODAL -->
 <div class="about-overlay" id="journeyOverlay" aria-hidden="true">
   <div class="about-window" id="journeyWindow" role="dialog" aria-modal="true" aria-labelledby="journeyTitle">
     <div class="about-titlebar" id="journeyTitlebar">
@@ -3832,7 +3489,6 @@
   </div>
 </div>
 
-<!-- CONTACT ME MODAL -->
 <div class="about-overlay" id="contactOverlay" aria-hidden="true">
   <div class="about-window" id="contactWindow" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
     <div class="about-titlebar" id="contactTitlebar">
@@ -3866,8 +3522,6 @@
   </div>
 </div>
 
-<!-- LEAVING SITE MODAL — a friendly heads-up before handing off to a
-     third-party login-walled platform (Instagram, LinkedIn) -->
 <div class="about-overlay" id="leavingOverlay" aria-hidden="true">
   <div class="about-window" id="leavingWindow" role="dialog" aria-modal="true" aria-labelledby="leavingTitle">
     <div class="about-titlebar" id="leavingTitlebar">
@@ -3886,9 +3540,6 @@
   </div>
 </div>
 
-<!-- PROJECT WINDOW TEMPLATE — cloned once per opened project, so several can be open at once -->
-<!-- STORY OVERLAY — Howl's Moving Castle (AR). The iframes get their src
-     only when the overlay opens, and lose it on close so the video stops. -->
 <div class="story-overlay" id="arStory" role="dialog" aria-modal="true" aria-label="Howl's Moving Castle (AR)" aria-hidden="true">
   <div class="story-frame">
   <button class="story-close" type="button" aria-label="Close">
@@ -4176,7 +3827,6 @@
 
 
     <div class="uxcs">
-<!-- 01 THE PROBLEM -->
   <section id="problem" class="chapter">
     <div>
       <div class="ch-head"><span class="ch-num">01</span><span class="ch-name">The problem</span></div>
@@ -4225,7 +3875,6 @@
     </div>
   </section>
 
-  <!-- 02 RESEARCH -->
   <section id="research" class="chapter">
     <div>
       <div class="ch-head"><span class="ch-num">02</span><span class="ch-name">Research</span></div>
@@ -4253,7 +3902,6 @@
     </div>
   </section>
 
-  <!-- 03 WHAT I FOUND -->
   <section id="found" class="chapter">
     <div>
       <div class="ch-head"><span class="ch-num">03</span><span class="ch-name">What I found</span></div>
@@ -4366,7 +4014,6 @@
     </div>
   </section>
 
-  <!-- 04 IS IT JUST ISU? -->
   <section id="peers" class="chapter">
     <div>
       <div class="ch-head"><span class="ch-num">04</span><span class="ch-name">Is it just ISU?</span></div>
@@ -4460,7 +4107,6 @@
     </div>
   </section>
 
-  <!-- 05 WHAT I SHIPPED -->
   <section id="shipped" class="chapter">
     <div>
       <div class="ch-head"><span class="ch-num">05</span><span class="ch-name">What I shipped</span></div>
@@ -4509,7 +4155,6 @@
     </div>
   </section>
 
-  <!-- 06 IMPACT & REFLECTION -->
   <section id="impact" class="chapter">
     <div>
       <div class="ch-head"><span class="ch-num">06</span><span class="ch-name">Impact &amp; reflection</span></div>
@@ -4598,7 +4243,6 @@
   <div class="story-progress" aria-hidden="true"><div class="story-progress-fill"></div></div>
 
   <div class="story-scroll">
-  <!-- the game page lives in game.html and is loaded here when the popup opens -->
     <div class="game-frame" id="gameFrame"></div>
   </div>
   </div>
@@ -4629,9 +4273,6 @@
 </template>
 
 <script>
-  // THEME SWITCHER — off (dark, default) / white, like Apple's Dark and Light.
-  // Applies data-theme on <html> so every CSS variable above repoints at
-  // once, and remembers the visitor's choice for next time.
   (function(){
     const root = document.documentElement;
     const STORAGE_KEY = 'site-theme';
@@ -4642,7 +4283,7 @@
 
     function applyTheme(theme){
       if (theme === 'off') {
-        root.removeAttribute('data-theme'); // "off" is the default :root palette
+        root.removeAttribute('data-theme');
       } else {
         root.setAttribute('data-theme', theme);
       }
@@ -4654,15 +4295,11 @@
       });
     }
 
-    // DEFAULT — black ("off") for every visitor, whatever their computer's
-    // Light/Dark setting. White is only used once a visitor clicks it, and
-    // that choice is remembered for their next visit.
     let saved = null;
-    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { /* ignore */ }
-    // unknown values (e.g. the old grey theme) fall back to black
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { }
     if (saved && !swatches[saved]) {
       saved = null;
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) { }
     }
     applyTheme(saved || 'off');
 
@@ -4670,17 +4307,14 @@
       if (!btn) return;
       btn.addEventListener('click', () => {
         applyTheme(key);
-        try { localStorage.setItem(STORAGE_KEY, key); } catch (e) { /* ignore */ }
+        try { localStorage.setItem(STORAGE_KEY, key); } catch (e) { }
       });
     });
   })();
 
-  // ONBOARDING TIP — a quick unnumbered intro card, then a 3-step walkthrough
-  // (theme, icons, dock) under the theme switcher. Skippable at any point;
-  // once dismissed (skip or finishing the last step) it won't show again.
   const ONBOARD_STORAGE_KEY = 'onboard-tip-seen';
   let onboardWasAlreadySeenOnLoad = false;
-  try { onboardWasAlreadySeenOnLoad = localStorage.getItem(ONBOARD_STORAGE_KEY) === '1'; } catch (e) { /* ignore */ }
+  try { onboardWasAlreadySeenOnLoad = localStorage.getItem(ONBOARD_STORAGE_KEY) === '1'; } catch (e) { }
 
   (function(){
     const tip = document.getElementById('onboardTip');
@@ -4695,15 +4329,10 @@
     const skipBtn = document.getElementById('onboardSkip');
     if (!tip) return;
 
-    // step 0 is the intro card (no number, no dots, "Start" button).
-    // steps 1–2 are the real walkthrough, numbered "Step 1 of 2" etc. The
-    // theme switcher isn't a numbered step, it's just a quiet footnote on
-    // the last screen since the swatches are already visible up top.
     const steps = [
       { title: "Hey, I'm Hang!", desc: "Thanks for stopping by, let's take a quick look around.", avatar: true, intro: true },
       { title: 'Poke the floating icons', desc: 'Each one is a project waiting to show off. Click and it pops open.' },
       { title: 'The dock has your back', desc: 'About, Voyage, Contact, plus social links, all parked down below.' },
-      // its own short step, right under the swatches it talks about
       { title: '', html: 'Oh, and the swatches up top let you pick your vibe: <strong>charcoal</strong> or <strong>chalk</strong>.' }
     ];
     const totalRealSteps = steps.length - 1;
@@ -4727,12 +4356,9 @@
 
     function dismiss(){
       tip.classList.remove('visible');
-      try { localStorage.setItem(ONBOARD_STORAGE_KEY, '1'); } catch (e) { /* ignore */ }
+      try { localStorage.setItem(ONBOARD_STORAGE_KEY, '1'); } catch (e) { }
     }
 
-    // STEADY BUTTONS — measure every step's text, then give the text area
-    // the tallest of those heights, so Start / Next / Next / Done all
-    // sit in exactly the same spot and the mouse never has to move.
     const bodyEl = document.getElementById('onboardBody');
     function lockBodyHeight(){
       if (!bodyEl) return;
@@ -4766,16 +4392,12 @@
     skipBtn.addEventListener('click', dismiss);
   })();
 
-  // Global z-index counter shared by ALL floating windows (About, Journey,
-  // Contact, and every project window), so whichever one was opened/clicked
-  // most recently always renders on top of the others.
   let topZIndex = 60;
   function bringOverlayToFront(el){
     topZIndex += 1;
     el.style.zIndex = topZIndex;
   }
 
-  // Makes each .icon draggable within .stage, using mouse or touch.
   const stage = document.querySelector('.stage');
   const icons = document.querySelectorAll('.icon');
 
@@ -4792,14 +4414,12 @@
       const stageRect = stage.getBoundingClientRect();
       const iconRect = icon.getBoundingClientRect();
 
-      // convert current center position to px within the stage
       startLeftPx = iconRect.left - stageRect.left + iconRect.width / 2;
       startTopPx = iconRect.top - stageRect.top + iconRect.height / 2;
 
       startX = e.clientX;
       startY = e.clientY;
 
-      // switch from % to px so dragging is smooth
       icon.style.left = startLeftPx + 'px';
       icon.style.top = startTopPx + 'px';
     });
@@ -4809,13 +4429,12 @@
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
       moved = Math.max(moved, Math.abs(dx), Math.abs(dy));
-      if (moved >= 10) icon.classList.remove('pressing'); // dragging, not pressing
+      if (moved >= 10) icon.classList.remove('pressing');
 
       const stageRect = stage.getBoundingClientRect();
       let newLeft = startLeftPx + dx;
       let newTop = startTopPx + dy;
 
-      // keep icon roughly within the stage bounds
       newLeft = Math.max(20, Math.min(stageRect.width - 20, newLeft));
       newTop = Math.max(20, Math.min(stageRect.height - 20, newTop));
 
@@ -4829,7 +4448,6 @@
       icon.classList.remove('dragging', 'pressing');
       icon.releasePointerCapture(e.pointerId);
 
-      // treat as a click (select + open) only if it barely moved
       if (moved < 10) {
         const alreadySelected = icon.classList.contains('selected');
         icons.forEach(i => i.classList.remove('selected'));
@@ -4845,20 +4463,16 @@
 
   });
 
-  // coming back from Digital Works or 1982 Benz (browser Back button):
-  // clear any icon left selected from before leaving
   window.addEventListener('pageshow', () => {
     icons.forEach(i => i.classList.remove('selected', 'hovering', 'pressing'));
   });
 
-  // clicking empty stage area deselects all icons
   stage.addEventListener('pointerdown', (e) => {
     if (e.target === stage) {
       icons.forEach(i => i.classList.remove('selected'));
     }
   });
 
-  // ABOUT ME MODAL logic
   const aboutTrigger = document.getElementById('aboutTrigger');
   const aboutOverlay = document.getElementById('aboutOverlay');
   const aboutClose = document.getElementById('aboutClose');
@@ -4866,11 +4480,9 @@
   const aboutTitlebar = aboutOverlay.querySelector('.about-titlebar');
 
   function openAbout(){
-    // if another modal is open, swap directly instead of requiring two clicks
     closeContact();
     closeJourney();
     closeLeaving();
-    // reset any previous drag position/size so it always reopens centered at its normal width
     aboutWindow.style.position = '';
     aboutWindow.style.left = '';
     aboutWindow.style.top = '';
@@ -4898,12 +4510,11 @@
     if (e.key === 'Escape') closeAbout();
   });
 
-  // Drag the About Me window around by its titlebar
   let aboutDragging = false, aboutMoved = 0;
   let dragStartX, dragStartY, winStartLeft, winStartTop;
 
   aboutTitlebar.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('#aboutClose')) return; // don't drag when closing
+    if (e.target.closest('#aboutClose')) return;
     aboutDragging = true;
     aboutMoved = 0;
     aboutTitlebar.classList.add('dragging');
@@ -4915,16 +4526,8 @@
     dragStartX = e.clientX;
     dragStartY = e.clientY;
 
-    // freeze transitions first: switching from the flex-centered layout
-    // (plus its entrance transform) to a fixed pixel position must happen
-    // instantly, otherwise the transform transition animates the window
-    // from its old transform down to none, which reads as a jump to the
-    // top-left before snapping back to where it should be
     aboutWindow.style.transition = 'none';
 
-    // switch to fixed positioning at the current visual spot, and LOCK the
-    // rendered pixel size so it can't stretch to the full viewport width
-    // once it's no longer sized by the flex overlay
     aboutWindow.style.position = 'fixed';
     aboutWindow.style.margin = '0';
     aboutWindow.style.width = rect.width + 'px';
@@ -4934,8 +4537,6 @@
     aboutWindow.style.top = winStartTop + 'px';
     aboutWindow.style.transform = 'none';
 
-    // force a reflow so the transition:none is applied before we restore
-    // the transition property, then restore it for future open/close animations
     void aboutWindow.offsetHeight;
     aboutWindow.style.transition = '';
   });
@@ -4950,7 +4551,6 @@
     let newLeft = winStartLeft + dx;
     let newTop = winStartTop + dy;
 
-    // keep a bit of the titlebar reachable within the viewport
     const margin = 24;
     newLeft = Math.max(margin - rect.width, Math.min(window.innerWidth - margin, newLeft));
     newTop = Math.max(0, Math.min(window.innerHeight - margin, newTop));
@@ -4969,7 +4569,6 @@
   aboutTitlebar.addEventListener('pointerup', endAboutDrag);
   aboutTitlebar.addEventListener('pointercancel', endAboutDrag);
 
-  // JOURNEY MODAL — same window chrome/drag pattern as About Me, just a larger window
   const journeyTrigger = document.getElementById('journeyTrigger');
   const journeyOverlay = document.getElementById('journeyOverlay');
   const journeyClose = document.getElementById('journeyClose');
@@ -4977,7 +4576,6 @@
   const journeyTitlebar = document.getElementById('journeyTitlebar');
 
   function openJourney(){
-    // if another modal is open, swap directly instead of requiring two clicks
     closeAbout();
     closeContact();
     closeLeaving();
@@ -5008,7 +4606,6 @@
     if (e.key === 'Escape') closeJourney();
   });
 
-  // Drag the Journey window around by its titlebar — identical pattern to About Me
   let journeyDragging = false, journeyMoved = 0;
   let jDragStartX, jDragStartY, jWinStartLeft, jWinStartTop;
 
@@ -5067,7 +4664,6 @@
   journeyTitlebar.addEventListener('pointerup', endJourneyDrag);
   journeyTitlebar.addEventListener('pointercancel', endJourneyDrag);
 
-  // CONTACT ME MODAL — same window chrome/drag behavior as About Me, plus a form
   const contactTrigger = document.getElementById('contactTrigger');
   const contactOverlay = document.getElementById('contactOverlay');
   const contactClose = document.getElementById('contactClose');
@@ -5078,7 +4674,6 @@
   const contactStatus = document.getElementById('contactStatus');
 
   function openContact(){
-    // if another modal is open, swap directly instead of requiring two clicks
     closeAbout();
     closeJourney();
     closeLeaving();
@@ -5109,7 +4704,6 @@
     if (e.key === 'Escape') closeContact();
   });
 
-  // drag the Let's Connect window by its titlebar — identical pattern to About Me
   let contactDragging = false, contactMoved = 0;
   let cDragStartX, cDragStartY, cWinStartLeft, cWinStartTop;
 
@@ -5168,8 +4762,6 @@
   contactTitlebar.addEventListener('pointerup', endContactDrag);
   contactTitlebar.addEventListener('pointercancel', endContactDrag);
 
-  // LEAVING SITE MODAL — friendly heads-up before handing off to a
-  // third-party login-walled platform, triggered by Instagram/LinkedIn
   const leavingOverlay = document.getElementById('leavingOverlay');
   const leavingWindow = document.getElementById('leavingWindow');
   const leavingTitlebar = document.getElementById('leavingTitlebar');
@@ -5197,7 +4789,6 @@
     leavingContinue.href = url;
     leavingContinue.textContent = `Take me to ${platform}`;
 
-    // if another modal is open, swap directly instead of requiring two clicks
     closeAbout();
     closeJourney();
     closeContact();
@@ -5238,7 +4829,6 @@
     if (e.key === 'Escape') closeLeaving();
   });
 
-  // drag the Leaving modal by its titlebar — identical pattern to About Me
   let leavingDragging = false, leavingMoved = 0;
   let lDragStartX, lDragStartY, lWinStartLeft, lWinStartTop;
 
@@ -5297,8 +4887,6 @@
   leavingTitlebar.addEventListener('pointerup', endLeavingDrag);
   leavingTitlebar.addEventListener('pointercancel', endLeavingDrag);
 
-  // form submit — posts directly to Formspree, so the message lands in the inbox
-  // even if the visitor has no mail app configured on their device
   contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
@@ -5339,8 +4927,6 @@
     }
   });
 
-  // PROJECT WINDOWS — each opened project spawns its own independent, draggable window.
-  // Several can be open at once. Re-opening an already-open project just brings it to front.
   const projectData = {
     'vr': {
       title: 'A Thousand Li (VR)',
@@ -5447,15 +5033,12 @@
   };
 
   const projectTemplate = document.getElementById('projectWindowTemplate');
-  const openProjectWindows = {}; // key -> window element currently open
+  const openProjectWindows = {};
 
   function bringToFront(win){
     bringOverlayToFront(win);
   }
 
-  // STORY OVERLAYS — AR, VR, animation and publications open as a floating
-  // sheet that scrolls top to bottom; close with the button, a click outside,
-  // or the Escape key. Embeds load on open and are dropped on close.
   const storyMap = { ar: 'arStory', vr: 'vrStory', vfx: 'vfxStory', publications: 'pubStory', game: 'gameStory', ux: 'uxStory' };
   let storyOpen = null;
   let storyLastFocus = null;
@@ -5523,29 +5106,21 @@
   window.addEventListener('resize', () => { storyOpen && storyOpen._updateProgress(); });
 
   function openProject(key){
-    // AR, VR, animation and publications open the story sheet
     if (storyMap[key]) {
       openStory(key);
       return;
     }
 
-    // Digital Arts lives on its own dedicated gallery page, not a popup window
     if (key === 'digital-art') {
       window.location.href = 'digital-works.html';
       return;
     }
-
-    // 1982 Benz (Computer Graphics) lives on its own dedicated 3D viewer
-    // page, not a popup window
-    // ISU Graduate College (UX Research) lives on its own dedicated page,
-    // not a popup window
 
     if (key === 'cm') {
       window.location.href = 'https://hangyuen.github.io/1982mb.html';
       return;
     }
 
-    // if this project's window is already open, just focus it instead of duplicating
     if (openProjectWindows[key]) {
       bringToFront(openProjectWindows[key]);
       return;
@@ -5579,8 +5154,6 @@
     }
 
     if (data.entries && data.entries.length) {
-      // publication-style content: hide the plain description and image,
-      // render a clean list of citation entries instead
       descEl.style.display = 'none';
       mediaEl.style.display = 'none';
       listEl.style.display = 'flex';
@@ -5608,9 +5181,6 @@
     }
 
     if (data.interleaveVideo && (data.video || data.videos || data.sketchfab)) {
-      // custom order: first paragraph, then video(s), then the remaining
-      // paragraph(s), then an image gallery (if provided) or a 3D model —
-      // all inside the normal .project-desc flow, original single-column frame
       const paragraphs = Array.isArray(data.desc) ? data.desc : [data.desc];
       const videoIds = data.videos || (data.video ? [data.video] : []);
       let html = '';
@@ -5669,9 +5239,6 @@
       }
       embedsEl.innerHTML = embedsHtml;
 
-      // by default the embeds block stays in its natural template position,
-      // which is after the description text. Only projects that opt in via
-      // data.embedsFirst get the video/3D-model moved above the text.
       if (data.embedsFirst) {
         const contentEl = win.querySelector('.project-content');
         contentEl.insertBefore(embedsEl, descEl);
@@ -5683,8 +5250,6 @@
       embedsEl.innerHTML = '';
     }
 
-    // cascade each newly opened window slightly so multiple stacks are visible,
-    // rather than perfectly overlapping in the exact center
     const openCount = Object.keys(openProjectWindows).length;
     const cascade = (openCount % 6) * 26;
     win.style.marginLeft = cascade + 'px';
@@ -5694,7 +5259,6 @@
     openProjectWindows[key] = win;
     bringToFront(win);
 
-    // trigger the open transition on the next frame
     requestAnimationFrame(() => {
       win.classList.add('open');
     });
@@ -5705,7 +5269,6 @@
   function closeProjectWindow(win, key){
     win.classList.remove('open');
     delete openProjectWindows[key];
-    // remove from the DOM after the closing transition finishes
     setTimeout(() => {
       if (win.parentNode) win.parentNode.removeChild(win);
     }, 200);
@@ -5715,7 +5278,6 @@
     const titlebar = win.querySelector('.project-titlebar');
     const closeBtn = win.querySelector('.project-dot.red');
 
-    // bring to front whenever this window is interacted with
     win.addEventListener('pointerdown', () => bringToFront(win));
 
     closeBtn.addEventListener('click', (e) => {
@@ -5723,10 +5285,6 @@
       closeProjectWindow(win, key);
     });
 
-    // drag by the titlebar. On desktop this repositions the window freely,
-    // same pattern as the About Me window. On narrow/mobile screens it
-    // instead becomes a swipe-down-to-dismiss gesture, closer to how a
-    // native bottom sheet behaves.
     let dragging = false, moved = 0, isMobileDrag = false, swipeDy = 0;
     let dragStartX, dragStartY, winStartLeft, winStartTop;
 
@@ -5744,7 +5302,6 @@
       dragStartY = e.clientY;
 
       if (isMobileDrag) {
-        // reset to the normal centered transform before tracking the swipe
         swipeDy = 0;
         win.style.transition = 'none';
         win.style.transform = 'translate(-50%, -50%)';
@@ -5757,17 +5314,8 @@
       winStartLeft = rect.left;
       winStartTop = rect.top;
 
-      // freeze the transition first: the window is centered with
-      // left:50%/top:50% PLUS transform:translate(-50%,-50%), so swapping
-      // to a fixed left/top with transform:none must happen instantly.
-      // Otherwise the transform transition (0.2s ease) animates away from
-      // the -50%/-50% offset while left/top have already jumped to their
-      // final pixel values, which looks like a snap to the top-left corner
-      // that then eases back to the middle.
       win.style.transition = 'none';
 
-      // lock the current rendered size/position in px so switching away from
-      // the centered transform can't cause it to jump or stretch
       win.style.width = rect.width + 'px';
       win.style.height = rect.height + 'px';
       win.style.maxWidth = rect.width + 'px';
@@ -5776,8 +5324,6 @@
       win.style.top = winStartTop + 'px';
       win.style.transform = 'none';
 
-      // force a reflow so transition:none takes effect before we restore it,
-      // then restore the transition for future opacity/close animations
       void win.offsetHeight;
       win.style.transition = '';
     });
@@ -5789,7 +5335,6 @@
       moved = Math.max(moved, Math.abs(dx), Math.abs(dy));
 
       if (isMobileDrag) {
-        // only downward pulls count; rubber-band anything upward back to 0
         swipeDy = Math.max(0, dy);
         win.style.transition = 'none';
         win.style.transform = `translate(-50%, calc(-50% + ${swipeDy}px))`;
@@ -5834,10 +5379,6 @@
     titlebar.addEventListener('pointercancel', endDrag);
   }
 
-  // TAP OUTSIDE TO CLOSE — tapping anywhere that isn't a project window,
-  // the dock, theme switcher, onboarding tip, another modal, or a floating
-  // icon closes the topmost (most recently focused) project window, like
-  // tapping outside a native app's sheet to dismiss it.
   document.addEventListener('pointerdown', (e) => {
     const ignoreSelector = '.project-window, .dock, .theme-switcher, .onboard-tip, .about-overlay, .icon, .story-overlay';
     if (e.target.closest(ignoreSelector)) return;
@@ -5855,15 +5396,11 @@
     if (topWin) closeProjectWindow(topWin, topKey);
   });
 
-  // LIVE FACES — eyes follow the cursor, smile on hover.
-  // Each SVG has <g class="eye"> groups clipped to the eye-white shape, so a
-  // pupil can never be drawn outside the white. data-hx/hy/hw/hh describe
-  // the eye opening, data-r the pupil radius, data-cx/cy its resting spot.
   (function(){
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const faces = [];
-    let mouse = null;          // last pointer position (screen px)
-    let lastMouseMove = 0;     // timestamp of last real mouse movement
+    let mouse = null;
+    let lastMouseMove = 0;
     let running = false;
 
     async function inlineFace(icon){
@@ -5882,7 +5419,7 @@
         svg.removeAttribute('width');
         svg.removeAttribute('height');
         svg.setAttribute('class', 'face-svg');
-        svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); // same as object-fit:cover
+        svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
         svg.setAttribute('role', 'img');
         svg.setAttribute('aria-label', img.alt || '');
         img.replaceWith(svg);
@@ -5894,13 +5431,9 @@
           return {
             pupil: el.querySelector('.pupil'),
             hx: +d.hx, hy: +d.hy,
-            // how far the pupil centre travels from the eye's centre. These
-            // put the pupil right against the rim (slightly tucked under the
-            // lid), never floating in the middle; the clip-path guarantees
-            // nothing ever shows outside the white
             ax: Math.max(2, +d.hw / 2 - r * 0.4),
             ay: Math.max(2, +d.hh / 2 - r * 0.2),
-            restX: +d.cx, restY: +d.cy, // original drawn position
+            restX: +d.cx, restY: +d.cy,
             x: +d.cx, y: +d.cy
           };
         });
@@ -5910,13 +5443,12 @@
           icon, svg, eyes,
           cx: eyes.reduce((s, e) => s + e.hx, 0) / eyes.length,
           cy: eyes.reduce((s, e) => s + e.hy, 0) / eyes.length,
-          ux: 0, uy: 0, hasDir: false, // last look direction
+          ux: 0, uy: 0, hasDir: false,
           hasSquint: !!svg.querySelector('.squint')
         };
         faces.push(face);
         start();
       } catch (err) {
-        // leave the static <img> in place
       }
     }
 
@@ -5931,13 +5463,10 @@
         if (mouse) {
           const ctm = face.svg.getScreenCTM();
           if (ctm) {
-            // face centre (between the eyes) in screen pixels
             const sx = ctm.a * face.cx + ctm.c * face.cy + ctm.e;
             const sy = ctm.b * face.cx + ctm.d * face.cy + ctm.f;
             const dx = mouse.x - sx, dy = mouse.y - sy;
             const dist = Math.hypot(dx, dy);
-            // when the pointer is right on the eyes, keep the last direction
-            // instead of snapping to the centre (that's what looks scared)
             if (dist > 6 || !face.hasDir) {
               face.ux = dist ? dx / dist : 0;
               face.uy = dist ? dy / dist : 1;
@@ -5947,12 +5476,8 @@
         }
 
         const ease = reduceMotion ? 1 : 0.18;
-        // squinting faces (cg, ani) lift their pupils while smiling so the
-        // rising lower lid doesn't cover them
         const lift = face.hasSquint && face.icon.classList.contains('hovering');
         face.eyes.forEach(eye => {
-          // no pointer (page just loaded, or finger lifted on a phone):
-          // go back to the pose exactly as drawn
           const tx = mouse ? eye.hx + face.ux * eye.ax : eye.restX;
           let ty = mouse ? eye.hy + face.uy * eye.ay : eye.restY;
           if (lift) ty = eye.hy - eye.ay * 0.85;
@@ -5965,8 +5490,6 @@
       requestAnimationFrame(tick);
     }
 
-    // mouse: follow it everywhere. touch: follow the finger while it's down,
-    // then relax back to the original pose a moment after it lifts.
     let releaseTimer = null;
     const setPointer = (e) => {
       clearTimeout(releaseTimer);
@@ -5988,9 +5511,6 @@
     window.addEventListener('pointerup', touchRelease, { passive: true });
     window.addEventListener('pointercancel', touchRelease, { passive: true });
 
-    // smile + effects only for a real mouse hover. Phones have no hover,
-    // so a tap just opens the project (and iOS's "sticky" tap-hover can't
-    // leave a character stuck smiling).
     document.querySelectorAll('.icon').forEach(icon => {
       icon.addEventListener('pointerenter', (e) => {
         if (e.pointerType === 'mouse' || e.pointerType === 'pen') icon.classList.add('hovering');
@@ -5999,10 +5519,6 @@
       inlineFace(icon);
     });
   })();
-  // DOCK MAGNIFICATION — like macOS. Each icon grows by how close the
-  // pointer is (a smooth cosine falloff), so the icon under the cursor is
-  // biggest and its neighbours rise with it. Mouse/trackpad only; phones and
-  // touch screens, and visitors who prefer reduced motion, keep a still dock.
   (function(){
     const dock = document.querySelector('.dock');
     if (!dock) return;
@@ -6010,8 +5526,6 @@
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const narrow = window.matchMedia('(max-width:640px)');
-    // magnification scales with the screen: full on a big iMac, a little
-    // gentler on 13"/14" laptops so the icons don't crowd the page
     let MAX = 1.65, RANGE = 150;
     function tune(){
       const w = window.innerWidth, h = window.innerHeight;
@@ -6053,9 +5567,6 @@
     narrow.addEventListener && narrow.addEventListener('change', reset);
   })();
 
-  // DOCK LABEL — one shared liquid label (see .dock-tip in the CSS). It
-  // follows the hovered icon as it magnifies, and when you slide to the
-  // next icon the drop is left behind for a moment and stretches back.
   (function(){
     const dock = document.querySelector('.dock');
     const tip = dock && dock.querySelector('.dock-tip');
@@ -6064,7 +5575,7 @@
     const measure = tip.querySelector('.dock-tip-measure');
     const drop = tip.querySelector('.dock-tip-drop');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const GAP = 14;      // space between the drop's tip and the icon
+    const GAP = 14;
     let active = null, frame = null, lastLeft = null;
 
     function place(){
@@ -6076,7 +5587,7 @@
       tip.style.left = left.toFixed(1) + 'px';
       tip.style.top = top.toFixed(1) + 'px';
       lastLeft = left;
-      frame = requestAnimationFrame(place);   // keep tracking while icons grow
+      frame = requestAnimationFrame(place);
     }
 
     function show(item){
@@ -6089,7 +5600,6 @@
       tip.style.width = Math.ceil(measure.offsetWidth + 32) + 'px';
 
       if (!wasVisible) {
-        // appear right where it belongs, then drip in
         tip.classList.add('snap');
         place();
         void tip.offsetWidth;
@@ -6098,7 +5608,6 @@
         void tip.offsetWidth;
         tip.classList.add('show');
       } else if (!reduce.matches && oldLeft !== null) {
-        // slid to a neighbour: leave the drop behind, then let it catch up
         const r = item.getBoundingClientRect();
         const d = dock.getBoundingClientRect();
         const dx = (r.left + r.width / 2 - d.left) - oldLeft;
@@ -6125,17 +5634,14 @@
         if (item.matches(':focus-visible')) show(item);
       });
       item.addEventListener('blur', () => { if (active === item) hide(); });
-      item.addEventListener('pointerdown', hide);   // clicking hides it, like macOS
+      item.addEventListener('pointerdown', hide);
     });
     dock.addEventListener('pointerleave', hide);
     window.addEventListener('blur', hide);
   })();
 
-  // UX CASE STUDY CHARTS — built once; each chart animates in the first
-  // time it scrolls into view inside the popup, and replays on reopen.
   (function(){
 
-  // ---- need → place web ----
   const places = ['Grad College site','Department pages','Graduate Catalog','ISSO (international office)','Workday','CyHire job board'];
   const needs = [
     { t:'Funding & what it covers',  q:'"Am I funded over the summer?"',  p:[0,1,2,3], top:true },
@@ -6187,7 +5693,6 @@
       <div class="wl-p">${n.p.map(j => `<span>${places[j]}</span>`).join('')}</div></li>`).join('');
   })();
 
-  // ---- student journey (feeling 1 = stuck … 5 = confident) ----
   const steps = [
     { t:'Offer letter',     d:'Funding offered by the department or a professor.',      p:['Department'],                     f:4.6 },
     { t:'Decode the offer', d:'"My letter covers fall and spring. What about summer?"', p:['Grad College','Catalog','Dept.'], f:1.7, fix:'→ Plain-language funding guide' },
@@ -6214,7 +5719,6 @@
       </li>`).join('');
   })();
 
-  // ---- ISU main navigation (f = funding, i = international, d = forms/deadlines/Workday) ----
   const nav = [
     ['Future Students',  [['Graduate Programs'],['Application Information'],['Graduate Research'],['Online Students'],['Funding Opportunities','f'],['International Students','i'],['Additional Resources'],['Apply Here']]],
     ['Current Students', [['Important Deadlines','d'],['Academic Milestones'],['New Student'],['Degree Requirements'],['Graduate Financing','f'],['Graduate Awards'],['Student Forms','d'],['Thesis/Dissertation'],['You & Your Major Professor'],['Additional Resources'],['No International link','miss']]],
@@ -6242,12 +5746,6 @@
     }).observe(story, { attributes:true, attributeFilter:['class'] });
   })();
 
-  // LIVE PORTRAIT — the illustrated portrait (About Me and Voyage) is
-  // inlined like the landing-page characters, so its pupils follow the
-  // mouse (or finger) while its window is open, and relax back to the
-  // drawn pose when the pointer leaves. Same data-hx/hy/hw/hh/r/cx/cy
-  // attributes as the icon faces. If inlining fails (e.g. opened straight
-  // from disk) the plain <img> stays and simply looks static.
   (function(){
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const faces = [];
@@ -6286,7 +5784,7 @@
           cy: eyes.reduce((s, e) => s + e.hy, 0) / eyes.length
         });
         if (overlay) new MutationObserver(start).observe(overlay, { attributes: true, attributeFilter: ['class'] });
-      } catch (err) { /* keep the static image */ }
+      } catch (err) { }
     }
 
     function tick(){
@@ -6337,14 +5835,11 @@
     };
     window.addEventListener('pointerup', touchRelease, { passive: true });
     window.addEventListener('pointercancel', touchRelease, { passive: true });
-    // the mouse leaving the browser window: drift back to the drawn pose
     document.addEventListener('mouseleave', () => { pointer = null; });
 
     document.querySelectorAll('img[data-live-face]').forEach(inline);
   })();
 
-  // FOCUS DIM — watch every window and story; while any is open, the
-  // landing page dims (see .is-focused in the CSS)
   (function(){
     const panes = document.querySelectorAll('.about-overlay, .story-overlay');
     const update = () => {
@@ -6356,10 +5851,6 @@
     update();
   })();
 
-  // ONE WINDOW AT A TIME — clicking anything in the dock (About Me,
-  // Voyage, Contact, Instagram, LinkedIn) while a project popup is open
-  // closes that popup first, so the new window never opens underneath it.
-  // Same rule the dock windows already follow with each other.
   (function(){
     const dock = document.querySelector('.dock');
     if (!dock) return;
@@ -6369,7 +5860,6 @@
   })();
 
 
-  // GAME DESIGN popup: put game.html in when it opens, take it out when it closes
   (function(){
     const story = document.getElementById('gameStory'), box = document.getElementById('gameFrame');
     let timer;
@@ -6380,7 +5870,6 @@
         const f = document.createElement('iframe');
         f.title = 'Love at First Sight';
         box.appendChild(f);
-        // ask which version is on the server, so a newly uploaded game.html shows at once instead of a saved copy
         const open = v => { if (!f.src) f.src = 'game.html' + v; }; setTimeout(open, 1500, '');
         fetch('game.html', { method:'HEAD', cache:'no-store' }).then(r => { const v = r.headers.get('etag') || r.headers.get('last-modified'); open(v ? '?v=' + encodeURIComponent(v.replace(/[^\w]/g, '')) : ''); }).catch(() => open(''));
       } else timer = setTimeout(() => box.replaceChildren(), 700);
@@ -6393,15 +5882,11 @@
   })();
 
 
-  // SHARE LINKS — every popup has its own address. Opening a popup puts its
-  // name in the URL (…/#ar), and visiting that URL opens the popup right away.
-  // The browser's Back button closes it again.
   (function(){
-    // tidy address: hangyuen.github.io/index.html#game becomes hangyuen.github.io/#game
     if (/^https?:$/.test(location.protocol) && /\/index\.html$/i.test(location.pathname))
       history.replaceState(history.state, '', location.pathname.replace(/index\.html$/i, '') + location.search + location.hash);
 
-    const PAGES = {   // name in the URL: [the popup's id, how to open it, how to close it]
+    const PAGES = {
       ar:           ['arStory',        () => openStory('ar'),           () => closeStory()],
       vr:           ['vrStory',        () => openStory('vr'),           () => closeStory()],
       animation:    ['vfxStory',       () => openStory('vfx'),          () => closeStory()],
@@ -6412,19 +5897,17 @@
       voyage:       ['journeyOverlay', () => openJourney(),             () => closeJourney()],
       contact:      ['contactOverlay', () => openContact(),             () => closeContact()]
     };
-    const ALSO = { vfx:'animation', papel:'animation', journey:'voyage' };   // other spellings that work too
+    const ALSO = { vfx:'animation', papel:'animation', journey:'voyage' };
     const names = Object.keys(PAGES), pane = n => document.getElementById(PAGES[n][0]);
     const inUrl = () => { const h = location.hash.slice(1).toLowerCase(); return ALSO[h] || (names.includes(h) ? h : ''); };
     const onScreen = () => names.find(n => pane(n).classList.contains('open')) || '';
 
-    // address -> popup
     function follow(){
       const want = inUrl(), now = onScreen();
       if (want === now) return;
       if (now) PAGES[now][2]();
       if (want) PAGES[want][1]();
     }
-    // popup -> address (waits a moment, so swapping two popups counts as one step)
     let timer;
     function record(){
       clearTimeout(timer);
@@ -6440,7 +5923,7 @@
     names.forEach(n => watcher.observe(pane(n), { attributes:true, attributeFilter:['class'] }));
     window.addEventListener('popstate', follow);
     window.addEventListener('hashchange', follow);
-    if (inUrl()){ document.body.classList.add('from-link'); follow(); }   // the welcome tip waits until the popup is closed
+    if (inUrl()){ document.body.classList.add('from-link'); follow(); }
   })();
 
 </script>
