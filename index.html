@@ -1368,6 +1368,18 @@
   }
   .icon.hovering .face-svg .squint{ transform:translateY(0); }
 
+  /* characters reacting to each other */
+  .icon .icon-float{ translate:var(--lean-x, 0) var(--lean-y, 0); transition:translate 0.45s cubic-bezier(0.34, 1.4, 0.64, 1); }
+  .face-svg .shy-blush{ opacity:0; mix-blend-mode:multiply; transition:opacity 0.9s ease; }
+  .icon.mood-shy .face-svg .shy-blush{ opacity:0.34; }
+  .icon.mood-smile .face-svg .mouth-open{ opacity:1; }
+  .icon.mood-smile .face-svg .mouth-closed{ opacity:0; }
+  .icon.mood-smile .face-svg .squint{ transform:translateY(0); }
+  .icon.mood-shy .face-svg .mouth-open,
+  .icon.mood-cool .face-svg .mouth-open{ opacity:0; }
+  .icon.mood-shy .face-svg .mouth-closed,
+  .icon.mood-cool .face-svg .mouth-closed{ opacity:1; }
+
   .fx-flash .flash-glow,
   .fx-flash .flash-star{ opacity:0; }
   .icon.hovering .fx-flash .flash-glow{
@@ -5400,8 +5412,152 @@
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const faces = [];
     let mouse = null;
-    let lastMouseMove = 0;
     let running = false;
+
+    /* ---- characters noticing each other ---- */
+    const IDLE_MS = 2000;            // mouse still this long -> they look at each other
+    const GAP_MS = [4000, 7000];    // pause between two glances
+    const NEAR = 1.6, FAR = 2;       // drag distance, in icon widths
+    const MOODS = {                  // smile | shy | cool
+      vr: 'smile', ar: 'shy', cm: 'cool', vfx: 'cool',
+      'digital-art': 'shy', publications: 'smile', ux: 'smile', game: 'shy'
+    };
+    let lastActive = performance.now();
+    let idle = false;
+    let pair = null;                 // [dragged, neighbour]
+    let timers = [];
+
+    const later = (ms, fn) => {
+      const id = setTimeout(() => { timers = timers.filter(t => t !== id); fn(); }, ms);
+      timers.push(id);
+    };
+    const isHeld = f => f.icon.classList.contains('dragging') && !f.icon.classList.contains('pressing');
+    const isBusy = () => document.hidden
+      || Object.keys(openProjectWindows).length > 0
+      || !!document.querySelector('.about-overlay.open, .story-overlay.open');
+
+    function addBlush(face){
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'shy-blush');
+      const gid = 'shy-' + face.icon.dataset.project;
+      g.innerHTML = `<defs><radialGradient id="${gid}"><stop offset="0" stop-color="#e0705c"/><stop offset="0.5" stop-color="#e0705c" stop-opacity="0.45"/><stop offset="1" stop-color="#e0705c" stop-opacity="0"/></radialGradient></defs>`;
+      face.eyes.forEach(e => {
+        const w = e.ax * 2;
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+        c.setAttribute('cx', e.hx); c.setAttribute('cy', e.hy + w * 1.05);
+        c.setAttribute('rx', w * 0.68); c.setAttribute('ry', w * 0.4);
+        c.setAttribute('fill', `url(#${gid})`);
+        g.appendChild(c);
+      });
+      face.svg.querySelector('.eyes').after(g);
+    }
+
+    function boxOf(face){
+      const r = face.icon.querySelector('.icon-box').getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width };
+    }
+    function between(a, b){
+      const p = boxOf(a), q = boxOf(b);
+      const dx = q.x - p.x, dy = q.y - p.y, dist = Math.hypot(dx, dy) || 1;
+      return { ux: dx / dist, uy: dy / dist, dist, w: p.w };
+    }
+    function lean(face, other, px){
+      if (reduceMotion) return;
+      const d = between(face, other);
+      face.icon.style.setProperty('--lean-x', (d.ux * px).toFixed(1) + 'px');
+      face.icon.style.setProperty('--lean-y', (d.uy * px).toFixed(1) + 'px');
+    }
+    const feel = (face, mood) => {
+      face.icon.classList.remove('mood-smile', 'mood-shy', 'mood-cool');
+      if (mood) face.icon.classList.add('mood-' + mood);
+    };
+    const lookAway = (face, other) => {
+      const d = between(face, other);
+      face.look = { ux: -Math.sign(d.ux || 1) * 0.9, uy: face.mood === 'cool' ? -0.7 : 0.6 };
+    };
+    function settle(face){
+      face.look = null;
+      feel(face, null);
+      face.icon.style.removeProperty('--lean-x');
+      face.icon.style.removeProperty('--lean-y');
+    }
+    function settleAll(){
+      timers.forEach(clearTimeout);
+      timers = [];
+      faces.forEach(settle);
+    }
+
+    /* each one meets the other's eyes, then answers in character */
+    function react(face, other){
+      face.look = other;
+      lean(face, other, face.mood === 'cool' ? -3 : 4);
+      later(450, () => {
+        feel(face, face.mood);
+        if (face.mood !== 'smile') lookAway(face, other);
+      });
+      if (face.mood !== 'smile') later(1500, () => { face.look = other; });
+    }
+
+    /* idle: one peeks, the other notices, someone gets shy */
+    function glance(){
+      const free = faces.filter(f => !f.icon.classList.contains('hovering'));
+      if (free.length > 1 && !isBusy()) {
+        const a = free[Math.floor(Math.random() * free.length)];
+        const near = free.filter(f => f !== a)
+          .sort((m, n) => between(a, m).dist - between(a, n).dist).slice(0, 3);
+        const b = near[Math.floor(Math.random() * near.length)];
+        a.look = b;
+        lean(a, b, 3);
+        later(1100, () => { b.look = a; });
+        later(2000, () => { feel(a, 'shy'); lookAway(a, b); lean(a, b, -3); });
+        later(2500, () => { feel(b, b.mood === 'cool' ? null : 'smile'); });
+        later(3500, () => { a.look = b; });
+        later(4200, () => { settle(a); settle(b); });
+      }
+      later(4200 + GAP_MS[0] + Math.random() * (GAP_MS[1] - GAP_MS[0]), glance);
+    }
+
+    function wake(){
+      lastActive = performance.now();
+      if (!idle) return;
+      idle = false;
+      settleAll();
+    }
+
+    function updateSocial(now){
+      const held = faces.find(isHeld);
+      if (held) {
+        wake();
+        if (pair && (pair[0] !== held || between(held, pair[1]).dist > boxOf(held).w * FAR)) {
+          const [a, b] = pair;
+          pair = null;
+          settleAll();
+          if (a === held) { a.look = b; later(900, () => { a.look = null; }); }
+        }
+        if (!pair) {
+          const limit = boxOf(held).w * NEAR;
+          const next = faces.filter(f => f !== held)
+            .map(f => ({ f, d: between(held, f).dist }))
+            .sort((m, n) => m.d - n.d)[0];
+          if (next && next.d < limit) {
+            settleAll();
+            pair = [held, next.f];
+            react(held, next.f);
+            react(next.f, held);
+          }
+        }
+        return;
+      }
+      if (pair) {                    // dropped side by side: linger, then let go
+        pair = null;
+        later(2400, settleAll);
+      }
+      if (isBusy()) { wake(); return; }
+      if (!idle && now - lastActive > IDLE_MS && !timers.length && !reduceMotion) {
+        idle = true;
+        later(150, glance);
+      }
+    }
 
     async function inlineFace(icon){
       const box = icon.querySelector('.icon-box');
@@ -5444,8 +5600,11 @@
           cx: eyes.reduce((s, e) => s + e.hx, 0) / eyes.length,
           cy: eyes.reduce((s, e) => s + e.hy, 0) / eyes.length,
           ux: 0, uy: 0, hasDir: false,
-          hasSquint: !!svg.querySelector('.squint')
+          hasSquint: !!svg.querySelector('.squint'),
+          mood: MOODS[icon.dataset.project] || 'smile',
+          look: null
         };
+        addBlush(face);
         faces.push(face);
         start();
       } catch (err) {
@@ -5458,9 +5617,18 @@
       requestAnimationFrame(tick);
     }
 
-    function tick(){
+    function tick(now){
+      updateSocial(now);
       faces.forEach(face => {
-        if (mouse) {
+        const hovered = face.icon.classList.contains('hovering');
+        const look = face.look;
+        const follow = look || (mouse && (!idle || hovered));
+        if (look) {
+          const d = look.svg ? between(face, look) : look;
+          face.ux = d.ux;
+          face.uy = d.uy;
+          face.hasDir = true;
+        } else if (follow) {
           const ctm = face.svg.getScreenCTM();
           if (ctm) {
             const sx = ctm.a * face.cx + ctm.c * face.cy + ctm.e;
@@ -5476,10 +5644,10 @@
         }
 
         const ease = reduceMotion ? 1 : 0.18;
-        const lift = face.hasSquint && face.icon.classList.contains('hovering');
+        const lift = face.hasSquint && hovered && !look;
         face.eyes.forEach(eye => {
-          const tx = mouse ? eye.hx + face.ux * eye.ax : eye.restX;
-          let ty = mouse ? eye.hy + face.uy * eye.ay : eye.restY;
+          const tx = follow ? eye.hx + face.ux * eye.ax : eye.restX;
+          let ty = follow ? eye.hy + face.uy * eye.ay : eye.restY;
           if (lift) ty = eye.hy - eye.ay * 0.85;
           eye.x += (tx - eye.x) * ease;
           eye.y += (ty - eye.y) * ease;
@@ -5493,7 +5661,11 @@
     let releaseTimer = null;
     const setPointer = (e) => {
       clearTimeout(releaseTimer);
-      mouse = { x: e.clientX, y: e.clientY };
+      // ignore tiny jitters so a resting hand doesn't break the moment
+      if (!idle || !mouse || Math.hypot(e.clientX - mouse.x, e.clientY - mouse.y) > 4) {
+        mouse = { x: e.clientX, y: e.clientY };
+        wake();
+      }
     };
     window.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch' && !e.isPrimary) return;
